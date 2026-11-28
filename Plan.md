@@ -220,7 +220,7 @@ Sources: EVcreate blogs, I&W document, trade press (Nov 2026) — confirm with R
 ## Openness (A20, A37, A36)
 - No patents of our own; everything published openly as prior art (A20).
 - Licences (A37): documents, paper, drawings CC BY 4.0; hardware designs CERN-OHL-P v2; code MIT. See LICENSE.
-- Design rules from a first screening of third-party patents (A36): slip control from slip against a vehicle reference speed; regen blended from pedal travel and wheel state, not from brake pressure; energy dump into coolant triggered by the battery's charge limit only; fail-safe winding short from its own supply; brake as a sealed cassette that leaves the wheel only with the static centre; for some markets outside Europe, inverters outside the motor casing.
+- Design rules from a first screening of third-party patents (A36): slip control from slip against a vehicle reference speed; regen blended from pedal travel and wheel state, not from brake pressure; energy dump into coolant triggered by the battery's charge limit only; fail-safe winding short from its own supply; brake as a sealed cassette that leaves the wheel only with the static centre; for some markets (e.g. UK, US), inverters outside the motor casing.
 
 ## Figures
 - docs/wheel-motor.svg — cutaway of the wheel unit (concept sketch, approx. to scale).
