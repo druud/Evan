@@ -217,6 +217,10 @@ Sources: EVcreate blogs, I&W document, trade press (Nov 2026) — confirm with R
 | Pilot | 24–36 | 20–50 cars |
 | Scale | 36+ | More platforms, motor generations via interface |
 
+## Viability (A44, docs/analysis/A44_viability.md)
+- Range levers: aero kit (A47) and low-rolling-resistance tyres (A48) matter most; with mass cuts (A49, A50) and a more efficient drive: ~+20 % range (100 km/h: ~294 → ~355 km), or the same range from ~58 kWh.
+- Drive options: [A44] front e-axle + 2 rear in-wheel motors; [A45] front e-axle only; [A46] keep 4 in-wheel motors. Motor improvements (A51); lighter, more aerodynamic donors (A52).
+
 ## Openness (A20, A37, A36)
 - No patents of our own; everything published openly as prior art (A20).
 - Licences (A37): documents, paper, drawings CC BY 4.0; hardware designs CERN-OHL-P v2; code MIT. See LICENSE.

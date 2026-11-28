@@ -11,7 +11,7 @@ Status: concept study. First car: Renault Grand Espace IV (2002–2015); second:
 - [History.md](History.md): technical decisions, newest last.
 - [docs/paper/evan_paper.pdf](docs/paper/evan_paper.pdf): concept paper (LaTeX source and figure script alongside).
 - [docs/wheel-motor.svg](docs/wheel-motor.svg): cutaway of the wheel unit; sources in [docs/cutaway/](docs/cutaway/).
-- [docs/analysis/](docs/analysis/): brake heat check (A05), reuse of donor parts (A22), conversion kit (A29).
+- [docs/analysis/](docs/analysis/): brake heat check (A05), reuse of donor parts (A22), conversion kit (A29), viability levers (A44).
 
 Labels like A10 mark options and decisions; `[A10]` marks where a label is introduced. Some labels are introduced in project documents that are not published.
 
