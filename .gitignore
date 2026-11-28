@@ -1,0 +1,31 @@
+# macOS (exact names; text clippings by extension, their name is the dragged text)
+*.textClipping
+.DS_Store
+._*
+__MACOSX/
+.AppleDouble
+.LSOverride
+# Icon must end with two \r (git drops one)
+Icon
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.apdisk
+
+# Local-only folders: every _*/ (_keep/, _old/, _tmp/)
+_*/
+
+
+# LaTeX build products
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python bytecode
+__pycache__/

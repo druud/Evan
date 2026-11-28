@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840" role="img" aria-label="Cross-section of the Evan in-wheel motor: a static centre bolted to the car's knuckle carries the stator, cables and the cooled brake plates; a rotor shell with magnets turns around it and carries the rim, tyre and brake discs.">
+      <style>@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap");/* drawing parts */
+.p-static{fill:#b7c7db;stroke:#4f6b8f;stroke-width:1.4}
+.p-stator{fill:#b7c7db;stroke:#4f6b8f;stroke-width:1.4}
+.p-caliper{fill:#4f6b8f;stroke:#4f6b8f;stroke-width:1}
+.p-pad{fill:#16202b}
+.p-copper{fill:#c0713a}
+.p-cool{fill:#5aa9e6;opacity:.75}
+.p-stop{fill:#4f6b8f}
+.p-rot{fill:#a9dcd4;stroke:#22897c;stroke-width:1.4}
+.p-magnet{fill:#b3394a}
+.p-ring{fill:#22897c;stroke:#22897c;stroke-width:1}
+.p-insul{fill:#f2e7c9;stroke:#22897c;stroke-width:1}
+.p-shield{fill:#e6e9ed;stroke:#566273;stroke-width:.8}
+.p-bearing{fill:#f4f6f9;stroke:#16202b;stroke-width:1.2}
+.p-ball{fill:#16202b}
+.p-rim{fill:#a9dcd4;stroke:#22897c;stroke-width:1.4}
+.p-bolt{fill:#16202b}
+.p-tyre{fill:#2c3138}
+.p-groove{fill:#f4f6f9}
+.p-knuckle{fill:#d7dbe0;stroke:#566273;stroke-width:1.2}
+.p-hatch{fill:url(#hatch)}
+.hatch-line{stroke:#566273;stroke-width:1}
+.p-cable{fill:none;stroke:#c0713a;stroke-width:2.2;stroke-dasharray:6 4}
+.p-coolline{fill:none;stroke:#5aa9e6;stroke-width:2.2;stroke-dasharray:6 4}
+.axis{stroke:#566273;stroke-width:1;stroke-dasharray:14 4 3 4}
+.l-line{fill:none;stroke:#16202b;stroke-width:1}
+.l-dot{fill:#16202b}
+.l-name{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:700;font-size:17px;fill:#16202b;letter-spacing:.02em}
+.l-sub{font-family:"Source Serif 4", Georgia, "Times New Roman", serif;font-size:12.5px;fill:#566273}
+.dir{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:600;font-size:15px;fill:#566273;letter-spacing:.08em;text-transform:uppercase}
+.zone{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em}
+.zone-s{fill:#4f6b8f} .zone-r{fill:#22897c}
+.bracket-s{fill:none;stroke:#4f6b8f;stroke-width:1.6}
+.bracket-r{fill:none;stroke:#22897c;stroke-width:1.6}
+.l-line{fill:none;stroke:#16202b;stroke-width:1}.l-dot{fill:#16202b}.l-name{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:700;font-size:17px;fill:#16202b}.l-sub{font-family:"Source Serif 4", Georgia, "Times New Roman", serif;font-size:12.5px;fill:#566273}.dir{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:600;font-size:15px;fill:#566273;letter-spacing:.08em}.lg{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:600;font-size:15px;fill:#16202b}.axis{stroke:#566273;stroke-width:1;stroke-dasharray:14 4 3 4}</style><rect width="960" height="840" fill="#f4f6f9"/><defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" class="hatch-line"/>
+        </pattern>
+      </defs>
+      <g id="half">
+<rect x="278" y="230" width="26" height="150" class="p-knuckle"/>
+<rect x="278" y="230" width="26" height="150" class="p-hatch"/>
+<rect x="304" y="260" width="14" height="120" class="p-static"/>
+<rect x="318" y="320" width="198" height="22" class="p-static"/>
+<rect x="422" y="272" width="16" height="48" class="p-static"/>
+<rect x="358" y="215" width="69" height="57" class="p-stator"/>
+<rect x="433" y="215" width="69" height="57" class="p-stator"/>
+<rect x="364" y="220" width="57" height="32" class="p-copper"/>
+<rect x="439" y="220" width="57" height="32" class="p-copper"/>
+<rect x="348" y="222" width="10" height="28" class="p-copper"/>
+<rect x="502" y="222" width="10" height="28" class="p-copper"/>
+<rect x="427" y="222" width="6" height="28" class="p-copper"/>
+<rect x="364" y="260" width="132" height="8" class="p-cool"/>
+<rect x="351" y="214" width="6" height="6" class="p-stop"/>
+<rect x="503" y="214" width="6" height="6" class="p-stop"/>
+<rect x="358" y="204" width="69" height="9" class="p-magnet"/>
+<rect x="433" y="204" width="69" height="9" class="p-magnet"/>
+<rect x="346" y="192" width="176" height="12" class="p-rot"/>
+<rect x="514" y="192" width="8" height="113" class="p-rot"/>
+<rect x="498" y="294" width="24" height="11" class="p-rot"/>
+<rect x="338" y="192" width="8" height="113" class="p-rot"/>
+<rect x="332" y="294" width="24" height="11" class="p-rot"/>
+<rect x="333" y="195" width="18" height="5" class="p-bolt"/>
+<rect x="346" y="276" width="42" height="4" class="p-rot"/>
+<rect x="352" y="280" width="5" height="28" class="p-ring"/>
+<rect x="352" y="280" width="1" height="28" class="p-pad"/>
+<rect x="356" y="280" width="1" height="28" class="p-pad"/>
+<rect x="361" y="280" width="5" height="28" class="p-ring"/>
+<rect x="361" y="280" width="1" height="28" class="p-pad"/>
+<rect x="365" y="280" width="1" height="28" class="p-pad"/>
+<rect x="370" y="280" width="5" height="28" class="p-ring"/>
+<rect x="370" y="280" width="1" height="28" class="p-pad"/>
+<rect x="374" y="280" width="1" height="28" class="p-pad"/>
+<rect x="379" y="280" width="5" height="28" class="p-ring"/>
+<rect x="379" y="280" width="1" height="28" class="p-pad"/>
+<rect x="383" y="280" width="1" height="28" class="p-pad"/>
+<rect x="348" y="314" width="46" height="6" class="p-static"/>
+<rect x="348" y="284" width="4" height="30" class="p-static"/>
+<rect x="357" y="284" width="4" height="30" class="p-static"/>
+<rect x="358" y="288" width="2" height="22" class="p-cool"/>
+<rect x="366" y="284" width="4" height="30" class="p-static"/>
+<rect x="367" y="288" width="2" height="22" class="p-cool"/>
+<rect x="375" y="284" width="4" height="30" class="p-static"/>
+<rect x="376" y="288" width="2" height="22" class="p-cool"/>
+<rect x="384" y="284" width="4" height="30" class="p-static"/>
+<rect x="385" y="288" width="2" height="22" class="p-cool"/>
+<rect x="388" y="284" width="6" height="26" class="p-caliper"/>
+<rect x="394" y="280" width="6" height="40" class="p-static"/>
+<rect x="395" y="286" width="4" height="28" class="p-cool"/>
+<rect x="334" y="305" width="18" height="15" class="p-bearing"/>
+<circle cx="337.0" cy="312.5" r="3.6" class="p-ball"/>
+<circle cx="343.0" cy="312.5" r="3.6" class="p-ball"/>
+<circle cx="349.0" cy="312.5" r="3.6" class="p-ball"/>
+<rect x="500" y="305" width="18" height="15" class="p-bearing"/>
+<circle cx="503.0" cy="312.5" r="3.6" class="p-ball"/>
+<circle cx="509.0" cy="312.5" r="3.6" class="p-ball"/>
+<circle cx="515.0" cy="312.5" r="3.6" class="p-ball"/>
+<rect x="341" y="177" width="178" height="13" class="p-rim"/>
+<path d="M341 190 L341 177 Q338 166 331 158 L335 190 Z" class="p-rim"/>
+<path d="M519 190 L519 177 Q522 166 529 158 L525 190 Z" class="p-rim"/>
+<rect x="522" y="190" width="10" height="40" class="p-rim"/>
+<rect x="510" y="216" width="28" height="6" class="p-bolt"/>
+<path d="M341 177 C326 140 312 110 316 80 C318 54 330 42 350 42 L510 42 C530 42 542 54 544 80 C548 110 534 140 519 177 L507 173 C522 140 532 108 530 82 C528 64 520 57 502 57 L358 57 C340 57 332 64 330 82 C328 108 338 140 353 173 Z" class="p-tyre"/>
+<rect x="356" y="42" width="8" height="6" class="p-groove"/>
+<rect x="376" y="42" width="8" height="6" class="p-groove"/>
+<rect x="396" y="42" width="8" height="6" class="p-groove"/>
+<rect x="416" y="42" width="8" height="6" class="p-groove"/>
+<rect x="436" y="42" width="8" height="6" class="p-groove"/>
+<rect x="456" y="42" width="8" height="6" class="p-groove"/>
+<rect x="476" y="42" width="8" height="6" class="p-groove"/>
+<rect x="496" y="42" width="8" height="6" class="p-groove"/>
+<polyline points="255,362 424,362 424,256" class="p-cable"/>
+<polyline points="255,352 434,352 434,266" class="p-coolline"/>
+      </g>
+      <use href="#half" transform="translate(0,760) scale(1,-1)"/>
+      <line x1="236" y1="380" x2="586" y2="380" class="axis"/>
+      <text x="590" y="400" class="l-sub">wheel axis</text>
+<circle cx="490" cy="50" r="2.6" class="l-dot"/>
+<polyline points="490,50 600,58 612,58" class="l-line"/>
+<text x="618" y="56" class="l-name">Tyre 225/60 R16</text>
+<text x="618" y="72" class="l-sub">taller sidewall for comfort</text>
+<circle cx="527" cy="166" r="2.6" class="l-dot"/>
+<polyline points="527,166 600,104 612,104" class="l-line"/>
+<text x="618" y="102" class="l-name">Rim</text>
+<text x="618" y="118" class="l-sub">car's own rim, bolts to the rotor</text>
+<circle cx="522" cy="198" r="2.6" class="l-dot"/>
+<polyline points="522,198 600,150 612,150" class="l-line"/>
+<text x="618" y="148" class="l-name">Rotor carrier</text>
+<text x="618" y="164" class="l-sub">turns with the wheel</text>
+<circle cx="470" cy="208" r="2.6" class="l-dot"/>
+<polyline points="470,208 600,192 612,192" class="l-line"/>
+<text x="618" y="190" class="l-name">Magnets</text>
+<text x="618" y="206" class="l-sub">two rows, on the inside of the rotor</text>
+<circle cx="460" cy="214" r="2.6" class="l-dot"/>
+<polyline points="460,214 600,234 612,234" class="l-line"/>
+<text x="618" y="232" class="l-name">Air gap</text>
+<text x="618" y="248" class="l-sub">1–2 mm, drawn wider here</text>
+<circle cx="506" cy="217" r="2.6" class="l-dot"/>
+<polyline points="506,217 600,276 612,276" class="l-line"/>
+<text x="618" y="274" class="l-name">Gap stop ring</text>
+<text x="618" y="290" class="l-sub">last-resort contact if the gap closes</text>
+<circle cx="475" cy="236" r="2.6" class="l-dot"/>
+<polyline points="475,236 600,318 612,318" class="l-line"/>
+<text x="618" y="316" class="l-name">Stator, 2 rows</text>
+<text x="618" y="332" class="l-sub">segmented 3-phase windings, water-cooled</text>
+<circle cx="510" cy="312" r="2.6" class="l-dot"/>
+<polyline points="510,312 600,360 612,360" class="l-line"/>
+<text x="618" y="358" class="l-name">Bearings</text>
+<text x="618" y="374" class="l-sub">rotor runs on the static centre</text>
+<circle cx="342" cy="197" r="2.6" class="l-dot"/>
+<polyline points="342,197 236,150 224,150" class="l-line"/>
+<text x="218" y="148" class="l-name" text-anchor="end">Split joint</text>
+<text x="218" y="164" class="l-sub" text-anchor="end">bolted; static centre slides out</text>
+<circle cx="290" cy="240" r="2.6" class="l-dot"/>
+<polyline points="290,240 236,192 224,192" class="l-line"/>
+<text x="218" y="190" class="l-name" text-anchor="end">Car's knuckle</text>
+<text x="218" y="206" class="l-sub" text-anchor="end">unchanged; ~26 mm closer</text>
+<circle cx="311" cy="280" r="2.6" class="l-dot"/>
+<polyline points="311,280 236,234 224,234" class="l-line"/>
+<text x="218" y="232" class="l-name" text-anchor="end">Knuckle adapter</text>
+<text x="218" y="248" class="l-sub" text-anchor="end">one per car model</text>
+<circle cx="373" cy="284" r="2.6" class="l-dot"/>
+<polyline points="373,284 236,276 224,276" class="l-line"/>
+<text x="218" y="274" class="l-name" text-anchor="end">Brake discs</text>
+<text x="218" y="290" class="l-sub" text-anchor="end">turn with the rotor, sealed cassette</text>
+<circle cx="368" cy="300" r="2.6" class="l-dot"/>
+<polyline points="368,300 236,318 224,318" class="l-line"/>
+<text x="218" y="316" class="l-name" text-anchor="end">Cooled brake plates</text>
+<text x="218" y="332" class="l-sub" text-anchor="end">static, water-cooled, hydraulic piston</text>
+<circle cx="290" cy="357" r="2.6" class="l-dot"/>
+<polyline points="290,357 236,360 224,360" class="l-line"/>
+<text x="218" y="358" class="l-name" text-anchor="end">Cables &amp; coolant</text>
+<text x="218" y="374" class="l-sub" text-anchor="end">through the hollow spindle</text>
+      <text x="250" y="760" class="dir">◄ car side</text>
+      <text x="530" y="760" class="dir">outside ►</text>
+    <g transform="translate(20,800)"><rect width="22" height="14" fill="#b7c7db" stroke="#4f6b8f"/><text x="30" y="12" class="lg">Static: bolted to the car</text><rect x="230" width="22" height="14" fill="#a9dcd4" stroke="#22897c"/><text x="260" y="12" class="lg">Rotating: turns with the wheel</text><rect x="500" width="22" height="14" fill="#c0713a"/><text x="530" y="12" class="lg">Copper windings</text><rect x="680" width="22" height="14" fill="#b3394a"/><text x="710" y="12" class="lg">Magnets</text></g><text x="20" y="832" class="l-sub">Evan in-wheel motor, half-section through the wheel axis, approx. to scale (mm), air gap exaggerated. Concept sketch, not an engineering design.</text></svg>

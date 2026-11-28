@@ -1,0 +1,168 @@
+<title>Evan Wheel Motor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: magazine spread — kicker + headline, one large cutaway, then a to-scale braking bar and three short explainers. */
+:root{
+  --paper:#f4f6f9; --ink:#16202b; --muted:#566273; --rule:#cdd5df;
+  --static:#4f6b8f; --static-lt:#b7c7db; --rot:#22897c; --rot-lt:#a9dcd4;
+  --magnet:#b3394a; --copper:#c0713a; --tyre:#2c3138; --tyre-groove:#4b525b;
+  --knuckle:#d7dbe0; --shield:#e6e9ed; --insul:#f2e7c9; --cool:#5aa9e6;
+  --display:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10151c; --ink:#e7ecf2; --muted:#9aa6b5; --rule:#2c3643;
+  --static:#8ea8c9; --static-lt:#34455c; --rot:#4cc5b4; --rot-lt:#1e5952;
+  --magnet:#e46676; --copper:#dd8c52; --tyre:#4a525c; --tyre-groove:#2d333a;
+  --knuckle:#2a323d; --shield:#56606c; --insul:#6e6448; --cool:#6cb6ee; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#10151c; --ink:#e7ecf2; --muted:#9aa6b5; --rule:#2c3643;
+  --static:#8ea8c9; --static-lt:#34455c; --rot:#4cc5b4; --rot-lt:#1e5952;
+  --magnet:#e46676; --copper:#dd8c52; --tyre:#4a525c; --tyre-groove:#2d333a;
+  --knuckle:#2a323d; --shield:#56606c; --insul:#6e6448; --cool:#6cb6ee; color-scheme:dark }
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;gap:28px}
+.kicker{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--rot);font-size:15px;margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,64px);line-height:1;margin:6px 0 12px;text-wrap:balance}
+.dek{max-width:62ch;margin:0;color:var(--muted);font-size:19px}
+figure{margin:0}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.cut{min-width:640px}
+figcaption{font-size:15px;color:var(--muted);max-width:75ch;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.03em}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:14px;display:inline-block;border:1px solid var(--ink)}
+.sw-s{background:var(--static-lt);border-color:var(--static)}
+.sw-r{background:var(--rot-lt);border-color:var(--rot)}
+.sw-c{background:var(--copper)} .sw-m{background:var(--magnet)}
+/* drawing parts */
+.p-static{fill:var(--static-lt);stroke:var(--static);stroke-width:1.4}
+.p-stator{fill:var(--static-lt);stroke:var(--static);stroke-width:1.4}
+.p-caliper{fill:var(--static);stroke:var(--static);stroke-width:1}
+.p-pad{fill:var(--ink)}
+.p-copper{fill:var(--copper)}
+.p-cool{fill:var(--cool);opacity:.75}
+.p-stop{fill:var(--static)}
+.p-rot{fill:var(--rot-lt);stroke:var(--rot);stroke-width:1.4}
+.p-magnet{fill:var(--magnet)}
+.p-ring{fill:var(--rot);stroke:var(--rot);stroke-width:1}
+.p-insul{fill:var(--insul);stroke:var(--rot);stroke-width:1}
+.p-shield{fill:var(--shield);stroke:var(--muted);stroke-width:.8}
+.p-bearing{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.p-ball{fill:var(--ink)}
+.p-rim{fill:var(--rot-lt);stroke:var(--rot);stroke-width:1.4}
+.p-bolt{fill:var(--ink)}
+.p-tyre{fill:var(--tyre)}
+.p-groove{fill:var(--paper)}
+.p-knuckle{fill:var(--knuckle);stroke:var(--muted);stroke-width:1.2}
+.p-hatch{fill:url(#hatch)}
+.hatch-line{stroke:var(--muted);stroke-width:1}
+.p-cable{fill:none;stroke:var(--copper);stroke-width:2.2;stroke-dasharray:6 4}
+.p-coolline{fill:none;stroke:var(--cool);stroke-width:2.2;stroke-dasharray:6 4}
+.axis{stroke:var(--muted);stroke-width:1;stroke-dasharray:14 4 3 4}
+.l-line{fill:none;stroke:var(--ink);stroke-width:1}
+.l-dot{fill:var(--ink)}
+.l-name{font-family:var(--display);font-weight:700;font-size:17px;fill:var(--ink);letter-spacing:.02em}
+.l-sub{font-family:var(--body);font-size:12.5px;fill:var(--muted)}
+.dir{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.zone{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em}
+.zone-s{fill:var(--static)} .zone-r{fill:var(--rot)}
+.bracket-s{fill:none;stroke:var(--static);stroke-width:1.6}
+.bracket-r{fill:none;stroke:var(--rot);stroke-width:1.6}
+/* braking bar */
+.b-motor{fill:var(--rot)} .b-fric{fill:var(--static)}
+.b-in{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--paper)}
+.b-lab{font-family:var(--display);font-weight:500;font-size:14px;fill:var(--muted)}
+.b-tick{stroke:var(--muted);stroke-width:1}
+.b-mark{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;margin:0 0 6px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-block:2px solid var(--ink)}
+.spec{padding:14px 16px;border-left:1px solid var(--rule)}
+.spec:first-child{border-left:0}
+.spec b{display:block;font-family:var(--display);font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.spec span{font-size:14px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.cols h3{font-family:var(--display);font-weight:700;font-size:21px;margin:0 0 4px}
+.cols h3.s{color:var(--static)} .cols h3.r{color:var(--rot)}
+.cols p{margin:0;font-size:16px}
+.note{font-size:13px;color:var(--muted);margin:0}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">Inside the wheel</p>
+    <h1>The motor that lives in the wheel</h1>
+    <p class="dek">Evan replaces a car's engine, gearbox and driveshafts with four motors, one inside each 16-inch wheel. Cut the wheel in half and this is what you see.</p>
+  </header>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw sw-s"></i>Static: bolted to the car</span>
+    <span><i class="sw sw-r"></i>Rotating: turns with the wheel</span>
+    <span><i class="sw sw-c"></i>Copper windings</span>
+    <span><i class="sw sw-m"></i>Magnets</span>
+  </div>
+
+  <figure>
+    <div class="scroll">
+    <svg class="cut" viewBox="0 0 960 770" role="img" aria-label="Cross-section of the Evan in-wheel motor: a static centre bolted to the car's knuckle carries the stator, cables and the cooled brake plates; a rotor shell with magnets turns around it and carries the rim, tyre and brake discs.">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" class="hatch-line"/>
+        </pattern>
+      </defs>
+      <g id="half">
+%%HALF%%
+      </g>
+      <use href="#half" transform="translate(0,760) scale(1,-1)"/>
+      <line x1="236" y1="380" x2="586" y2="380" class="axis"/>
+      <text x="590" y="400" class="l-sub">wheel axis</text>
+%%LABELS%%
+      <text x="250" y="760" class="dir">◄ car side</text>
+      <text x="530" y="760" class="dir">outside ►</text>
+    </svg>
+    </div>
+    <figcaption>Half-section through the wheel axis, drawn roughly to scale in millimetres (16-inch wheel, 225/60 R16 tyre). The air gap is exaggerated. Blue parts never turn: the spindle, stator and brake plates hang off the car's own steering knuckle, so cables and coolant reach the motor without sliding contacts. Green parts turn: the rotor shell with its magnets carries the rim and the brake discs. The brake sits inside the stator, which frees about 26 mm between the knuckle and the motor in this drawing.</figcaption>
+  </figure>
+
+  <section class="specs" aria-label="Key figures per wheel">
+    <div class="spec"><b>800 Nm</b><span>peak torque per wheel</span></div>
+    <div class="spec"><b>~350 Nm</b><span>continuous torque</span></div>
+    <div class="spec"><b>60 kW</b><span>peak power per wheel</span></div>
+    <div class="spec"><b>~+30 kg</b><span>extra weight per corner (estimate)</span></div>
+    <div class="spec"><b>0</b><span>gears, driveshafts, differentials</span></div>
+  </section>
+
+  <section>
+    <h2>Who does the braking</h2>
+    <p class="note">Deceleration of a 2.6-tonne Espace, to scale. Above 0.37 g the motors are at their torque limit and the friction brake takes over the rest.</p>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 680 140" role="img" aria-label="Bar from 0 to 0.8 g: motors handle braking up to 0.37 g, the friction brake adds the rest up to 0.8 g. A normal city stop is about 0.15 g.">
+%%BRAKE%%
+      </svg>
+      </div>
+    </figure>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h3 class="s">The static centre</h3>
+      <p>A hollow spindle bolts to the car's knuckle through an adapter made for each car model. It holds the stator: two rows of copper windings, cooled by water, split into segments so the electronics can also nudge the rotor back to centre if the air gap starts to close.</p>
+    </div>
+    <div>
+      <h3 class="r">The rotating shell</h3>
+      <p>The rotor is a shell lined with magnets that runs on two bearings around the stator. The car's own rim bolts straight onto it, so the original hub disappears. There is no gearbox: the wheel turns at motor speed.</p>
+    </div>
+    <div>
+      <h3 class="s">The hidden disc brake</h3>
+      <p>Most stops never touch it: the motors brake and send the energy back to the battery. For hard stops, a hydraulic piston clamps discs that turn with the rotor between water-cooled plates on the static centre. The whole pack is a sealed cassette inside the stator, where dirt and salt can't reach it, and its heat goes straight into the motor's cooling water. Because it is used so rarely, it is designed to last as long as the motor, and gets a short squeeze once a day to stay clean.</p>
+    </div>
+    <div>
+      <h3 class="r">Built to come apart</h3>
+      <p>The rotor's inner cover is bolted on. Undo it and the whole static centre (spindle, stator, brake cassette) slides out of the rotor on a guide fixture, which holds it against the magnets' pull. Bearings, brake cassette and stator segments can then be swapped one by one.</p>
+    </div>
+  </section>
+</div>
