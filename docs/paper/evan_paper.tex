@@ -15,15 +15,17 @@
 \usepackage{textcomp}
 \usepackage{amsmath}
 \usepackage{float}
+\usepackage{etoolbox}
 
-% Space check without the \penalty-100 of needspace: a new page only when the space is short.
+% Space check without the \penalty-100 of needspace: a new page only when the space is short
+% (not when the page is already overfull: its overflow starts the next page anyway).
 \makeatletter
 \newcommand{\needspace}[1]{\par\begingroup\dimen@=\dimexpr#1\relax
-  \ifdim\pagetotal>\z@ \ifdim\dimen@>\dimexpr\pagegoal-\pagetotal\relax \newpage\fi\fi\endgroup}
+  \ifdim\pagetotal>\z@ \ifdim\pagetotal<\pagegoal
+    \ifdim\dimen@>\dimexpr\pagegoal-\pagetotal\relax \newpage\fi\fi\fi\endgroup}
 \makeatother
 % Keep-with-next rule: a heading only starts on the current page if the first
-% paragraph after it fits on what is left of that page; a first paragraph longer than
-% 12 lines needs only its first 6 lines there.
+% paragraph after it, or at least its first 6 lines, fits on what is left of that page.
 \newtoks\pendingheads
 \newdimen\pendinghd
 \newcommand{\Head}[2]{\pendingheads=\expandafter{\the\pendingheads #2}\advance\pendinghd by #1\baselineskip\relax}
@@ -41,18 +43,28 @@
 \newcommand{\FirstPar}[1]{%
   \setbox0=\vbox{\hsize=\linewidth\noindent\hspace*{\parindent}#1\par}%
   \dimen0=\dimexpr\ht0+\dp0\relax
-  \ifdim\dimen0>12\baselineskip \dimen0=6\baselineskip\fi
+  \ifdim\dimen0>6\baselineskip \dimen0=6\baselineskip\fi
   \needspace{\dimexpr\dimen0+\pendinghd\relax}%
   \the\pendingheads\global\pendingheads={}\global\pendinghd=0pt
   #1\par}
 \captionsetup{font=small,labelfont=bf}
 \setlist{itemsep=2pt,topsep=4pt}
+% List rule: the last 3 items of a list stay on one page (item counts via the .aux file).
+\makeatletter
+\newcounter{evlist}
+\setlist{before={\stepcounter{evlist}\edef\ev@lid{\arabic{evlist}}\def\ev@n{0}%
+  \@ifundefined{evlist@\ev@lid}{\def\ev@tot{999}}{\edef\ev@tot{\@nameuse{evlist@\ev@lid}}}}}
+\pretocmd{\@item}{\ifdefined\ev@n
+  \edef\ev@n{\the\numexpr\ev@n+1}\ifnum\ev@n>\numexpr\ev@tot-2\relax \@itempenalty\@M\fi\fi}{}{}
+\pretocmd{\endlist}{\ifdefined\ev@n
+  \immediate\write\@auxout{\string\global\string\@namedef{evlist@\ev@lid}{\ev@n}}\fi}{}{}
+\makeatother
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcommand{\unit}[1]{\,\mbox{#1}}
 
 \title{\textbf{Evan: retrofitting passenger cars with a front e-axle\\and rear in-wheel motors}\\[4pt]\large Concept study}
 \author{Evan project}
-\newcommand{\DraftNo}{9}% incremented per publication round
+\newcommand{\DraftNo}{10}% incremented per publication round
 \date{29 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
