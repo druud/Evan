@@ -1,9 +1,9 @@
-# Evan — in-wheel retrofit electrification (plan)
+# Evan — retrofit electrification with e-axle and in-wheel motors (plan)
 
-Technical plan. Labels like A10 mark options and decisions; `[A10]` marks where a label is introduced.
+Technical plan. Drive layout (A44, decided 2026-11-28): front e-axle on the car's own driveshafts + 2 rear in-wheel motors. Labels like A10 mark options and decisions; `[A10]` marks where a label is introduced.
 
 ## Scope
-- Full BEV conversion of existing vehicles. ICE, gearbox, driveshafts, fuel, exhaust removed.
+- Full BEV conversion of existing vehicles. ICE, gearbox, fuel, exhaust removed; front driveshafts kept (front e-axle, A44).
 - First and only platform for now: Renault (Grand) Espace IV (J81 / JK, 2002–2015), M1 passenger car, FWD, transverse engine.
   | | Espace | Grand Espace |
   |---|---|---|
@@ -17,62 +17,72 @@ Technical plan. Labels like A10 mark options and decisions; `[A10]` marks where 
   - Donors: poor reliability reputation (gearbox/engine) → cheap cars with sound bodies.
 - Sources: [WP] Wikipedia "Renault Espace"; [AD] auto-data.net; [AE] autoevolution.com (via search; page blocks automated reading); [CF] carfolio.com; [AZ] autozine.co.uk.
 - 2nd model (decided, after Espace): Audi A6 Avant C7 quattro (2011–2018). Figures from memory, to verify:
-  - Longitudinal engine; quattro removes engine, gearbox, propshaft, rear diff → tunnel, diff space, fuel tank, exhaust, engine bay for battery (~60–75 kWh, rough).
-  - 5-link front, trapezoidal-link rear (wheel unit bolts to knuckles).
+  - Longitudinal engine; quattro has front and rear driveshafts → front + rear e-axle (no in-wheel motors needed); removes engine, gearbox, propshaft → tunnel, fuel tank, exhaust, part of the engine bay for battery (~60–75 kWh, rough).
+  - 5-link front, trapezoidal-link rear.
+  - Saloon (Cd ~0.26, verify) as aerodynamic variant next to the Avant (A52).
   - Kerb ~1.8–1.9 t, converted ~2.2 t; CdA ~0.7.
-  - 16" on base versions; our unit brings its own brake, so OE minimum rim size for brake clearance does not apply.
-  - Estimates (70 kWh, 2.2 t, 160 kW): 0–100 ~8.3 s; ~460 / ~370 / ~290 km at 80 / 100 / 120 km/h; motors alone ~0.44 g.
+  - 16" on base versions; OEM brakes kept with e-axles, so OE minimum rim size applies.
+  - Estimates (70 kWh, 2.2 t, 160 kW): 0–100 ~8.3 s; ~460 / ~370 / ~290 km at 80 / 100 / 120 km/h; motors alone ~0.4 g (two e-axles, to recompute).
 - Parked: VW Transporter T3–T6 (vans).
 - Not targeted: > 3.5 t (torque), off-road.
 
-## Wheel unit
-- 4 × identical direct-drive in-wheel motors, AWD, per-wheel torque control.
-- 16" wheels: 225/60 R16 (≈ same rolling diameter as OE 225/55 R17, taller sidewall for comfort); load index to suit raised mass.
-- Static centre (stator, cooling, HV/sensor/brake lines, no rotary joints) bolted to knuckle / axle end.
+## Drive layout (A44)
+- Front: e-axle (motor, inverter, reduction gear, differential) on the front subframe, driving the car's own driveshafts and hubs; OEM front brakes, hubs and wheel bearings unchanged; ~100–150 kW. Sources: Bosch eAxle (ask small-volume availability) or units salvaged from production EVs (e.g. Renault Zoe, Nissan Leaf, Tesla).
+- Rear: 2 in-wheel motors (Espace IV has no rear driveshafts) → AWD and rear torque vectoring.
+- Base version: front e-axle only, FWD (replaces the 2-motor base version of A28).
+- Precedent for rear in-wheel on a FWD vehicle: Bedeo RE-100 (2 Protean motors, rear).
+
+## Wheel unit (rear)
+- 2 × in-wheel motors, rear axle, per-wheel torque control.
+- 16" wheels: 225/60 R16 (≈ same rolling diameter as OE 225/55 R17, taller sidewall for comfort); load index to suit raised mass. Front: OEM rims and hubs.
+- Static centre (stator, cooling, HV/sensor/brake lines, no rotary joints) bolted to the rear hub carrier / axle end.
 - Rotating outer: rotor carrier + magnets; the car's own rim bolts on (A24: OEM bolt pattern and centre bore on the rotor).
-- Motor topologies in the motor tender: outer-rotor radial flux (baseline); stator-mounted-PM (thermal option).
+- Motor topologies in the motor tender: outer-rotor radial flux direct drive (baseline); geared in-wheel motor or axial flux (A51: lighter per Nm, better part-load efficiency); stator-mounted-PM (thermal option).
 - Gap control: passive (bearing at magnet radius, or floating rotor ring + guide bearing + torsion-stiff/radially-soft coupling) + active gap correction (segmented multi-3-phase winding, 2 axial rows) + mechanical gap stop ring.
 - Design for disassembly: rotor "can" (shell + outboard face) with bolted inboard cover (split joint). Undo the cover → static centre (spindle, stator, brake plates) slides out on a guide fixture that holds it against the magnets' pull → bearings, brake cassette and stator segments replaceable individually (at a central workshop; garages swap complete units, A32).
 - Wheel-unit interface is own standard: knuckle flange, connectors, brake unit, rim flange, scrub radius/offset = OEM.
 
 ## Motor spec
+Rear in-wheel motor (per wheel, targets; to confirm with a load-transfer and braking-share calculation):
 | | Value |
 |---|---|
-| Peak torque | 800 Nm / 3 s, 780 Nm / 10 s |
-| Continuous torque | ~350 Nm |
-| Peak power | 60 kW per wheel |
-| Added unsprung mass | ~+30 kg net per corner expected (unit incl. brake ≤ 30 kg target); 20–25 kg was optimistic (Pd18 alone 39 kg) |
-| Tender extras | short-term braking torque, idle losses at 80/100/130 km/h, kerb-strike resistance, segmented winding |
+| Peak torque | ~400–500 Nm / 10 s |
+| Continuous torque | ~200 Nm |
+| Peak power | ~40 kW per wheel |
+| Added unsprung mass | ~+15–20 kg net per rear corner (target; unit incl. brake ≤ 20 kg) |
+| Tender extras | short-term braking torque, idle losses at 80/100/130 km/h, kerb-strike resistance, segmented winding, geared/axial-flux alternatives (A51) |
+
+Front e-axle: ~100–150 kW peak, ~2–2.5 kNm at the wheels (gear ratio ~9–10, verify per unit). System peak ~160 kW (battery path), 240 kW option.
 
 ## Braking
-1. Regen (4 wheels, front-biased per load transfer).
+1. Regen: front e-axle + 2 rear in-wheel motors, front-biased per load transfer.
 2. Brake resistor in the body (not in the wheels), on the DC link, liquid-cooled; heat out through the retained front radiator. Size ~50 kW continuous (was 15–20 kW): long descent with full battery, net braking after rolling/air drag: ~36 kW (10 %, 60 km/h, 2.6 t), ~51 kW (12 %, 70 km/h, 2.6 t), ~57 kW (12 %, 70 km/h, 2.9 t). Electrical path → needs working motors/inverters; friction stays the backup.
 3. Winding short-circuit (fail-safe contactor) — speed-limiting drag without power.
-4. Friction (A10 decided): enclosed water-cooled disc brake inside the stator bore (between spindle and stator, car side of the spider). Lined discs keyed to the rotor's inboard cover (rotating), clamped between static steel plates on the stator coolant loop; annular hydraulic piston for service, spring-applied for park; OEM master cylinder, vacuum booster (electric vacuum pump) and ABS/ESP unit kept (A23), piston displacement matched to the OEM caliper; regen blended from pedal travel and wheel state. Sized for R13-H / Type-I fade, not daily wear; designed for motor life.
-   - Gains vs. ring on the inboard face: ~25–40 mm axial space freed (longer motor or easier OEM offset/scrub radius), enclosed (dirt, salt, corrosion), radius ≤ ~100 mm keeps it away from the magnets (≥ 167 mm), simple parking brake. Clamping ~32 kN (one disc) or ~16 kN (two) at ~85 mm for ~2.2 kNm.
+4. Friction: front OEM disc brakes unchanged (approved for the 2600 kg max. permissible mass). Rear (A10 decided): enclosed water-cooled disc brake inside the stator bore (between spindle and stator, car side of the spider). Lined discs keyed to the rotor's inboard cover (rotating), clamped between static steel plates on the stator coolant loop; annular hydraulic piston for service, spring-applied for park; OEM master cylinder, vacuum booster (electric vacuum pump) and ABS/ESP unit kept (A23), rear piston displacement matched to the OEM rear caliper; regen blended from pedal travel and wheel state. Sized for R13-H / Type-I fade, not daily wear; designed for motor life.
+   - Gains vs. ring on the inboard face: ~25–40 mm axial space freed (longer motor or easier OEM offset/scrub radius), enclosed (dirt, salt, corrosion), radius ≤ ~100 mm keeps it away from the magnets (≥ 167 mm), simple parking brake. Rear needs less torque than the earlier front design (~2.2 kNm at 0.8 g front, rear ~1 kNm, verify) → fewer discs or less clamping force.
    - Sealed cassette; comes out only with the static centre.
-   - Thermal check A05 (docs/analysis/A05_drum_thermal.md): enclosed drum reaches ~800–900 °C in a friction-only fade test (needs ~7.8 kW heat rejection per front wheel, sheds ~1–2 kW) → options [A09] keep drum (only if regen counts) vs [A10] enclosed water-cooled disc brake (static cooled plates, ~230 °C) → A10 chosen.
+   - Thermal check A05 (docs/analysis/A05_drum_thermal.md): enclosed drum reaches ~800–900 °C in a friction-only fade test (front-wheel case: needs ~7.8 kW heat rejection, sheds ~1–2 kW) → options [A09] keep drum (only if regen counts) vs [A10] enclosed water-cooled disc brake (static cooled plates, ~230 °C) → A10 chosen. With A44 the cassette is rear-only, carrying the rear share (~30 %, verify) of the fade-test energy.
    - Risks: heat soak into windings during fade test (R13-H) → thermal FEA; plate-to-coolant heat path; drag of wet/dry discs. Shares bore with cables/coolant. Needs wear + temperature sensors.
-   - Motors alone (4 × 800 Nm, r ≈ 0.34 m) give ~0.37 g at 2.6 t, ~0.33 g at 2.9 t → friction carries all braking above that (0.8 g stop: ~2.1–2.3 kNm per front wheel).
+   - Motors alone (front e-axle ~2.3 kNm at the wheels + 2 × ~450 Nm rear, r ≈ 0.34 m) give ~0.37 g at 2.6 t (estimate) → friction carries all braking above that.
    - Cleaning: electronics apply the friction brake about once a day.
 - Repeated hard / sustained friction braking — when:
-  1. Approval fade test R13-H Type-I (from memory, check text): 15 stops, ~80 % vmax (≤ 120 km/h) → half, every 45 s, ~3 m/s². At 2.6 t ~1.1 MJ per stop, ~0.35 MJ per front brake, ~5 MJ per front brake in ~11 min. Within motor range (0.31 g < 0.37 g) → whether regen may count is the key question for the RDW.
+  1. Approval fade test R13-H Type-I (from memory, check text): 15 stops, ~80 % vmax (≤ 120 km/h) → half, every 45 s, ~3 m/s². At 2.6 t ~1.1 MJ per stop, ~0.35 MJ per front brake (OEM), ~5 MJ per front brake in ~11 min. Within motor range (0.31 g < ~0.37 g) → whether regen may count is the key question for the RDW.
   2. Long descent with full battery: covered by the ~50 kW resistor; without it ~20+ kW continuous into the friction brakes.
   3. Regen unavailable (cold battery, motor/inverter fault or derating, full battery at trip start): friction takes all braking, mostly light stops.
   4. Hard driving (several emergency stops, mountain roads): rare, short.
 - Measures:
-  - Brake-plate heat path into the stator coolant loop.
-  - Motors as heaters on full-battery descents: torque-free current in the windings, heat to coolant/radiator (a few kW per motor, to verify); triggered by the battery's charge limit only.
+  - Front: OEM brakes as approved. Rear: brake-plate heat path into the stator coolant loop.
+  - Motors as heaters on full-battery descents: torque-free current in the windings, heat to coolant/radiator (a few kW per motor, e-axle included, to verify); triggered by the battery's charge limit only.
   - Charge ceiling ~80–90 % when navigation shows a descent at trip start.
   - Resistor ~50 kW (see 2.).
 - Magnet protection: distance, high-temp magnet grade; PCM (solid–solid, e.g. TRIS ~130 °C) only if soak FEA requires.
 
-## Ride comfort (unsprung mass ~+30 kg per corner)
+## Ride comfort (unsprung mass ~+15–20 kg per rear corner, front unchanged)
 - Sprung mass rises (battery > removed ICE parts) → ratio partly restored.
 - 16" rims, 60-profile tyres (taller sidewall).
 - Dampers retuned to the lower wheel-hop frequency; preferably adaptive (electronically controlled).
 - Hydraulic bushings, softer top mounts.
-- Light wheel-unit parts (forged rim, light brake discs).
+- Light rear wheel-unit parts (light rotor, brake discs).
 - Research only: elastically mounted stator as dynamic absorber (Bridgestone concept; conflicts with gap control).
 - Verify by ride tests on a mule.
 
@@ -114,16 +124,18 @@ Technical plan. Labels like A10 mark options and decisions; `[A10]` marks where 
 | | kg |
 |---|---|
 | Kerb weight Grand Espace (sources) | 1790–1890 |
-| − engine, gearbox, fuel, exhaust, radiator, driveshafts | ~−320 |
-| + 4 wheel units, net | ~+120 |
+| − engine, gearbox, fuel, exhaust (driveshafts kept) | ~−300 |
+| + front e-axle | ~+80–100 |
+| + 2 rear wheel units, net | ~+30–40 |
 | + electronics, buffer, charger, thermal | ~+80 |
 | + thermal battery (PCM store) | ~+35 |
 | − 3rd-row seats | ~−40–50 |
 | + pack 70 kWh / 95 kWh (160–190 Wh/kg) | ~+370–440 / ~+500–600 |
-| Converted kerb weight | ~2035–2185 / ~2185–2385 |
+| Converted kerb weight | ~2060–2210 / ~2210–2410 |
 - Need for 5 seats: ~375 kg occupants + ~75–125 kg luggage ≈ 450–500 kg.
-- At 2600 kg max. permissible mass: payload ~415–565 kg (70 kWh) → fits at the light end, tight at the heavy end; ~215–415 kg (95 kWh) → short → raise to ~2.8–2.9 t (tyres, brakes, axle loads, approval).
-- Range (CdA 0.95, constant speed, flat):
+- At 2600 kg max. permissible mass: payload ~390–540 kg (70 kWh) → fits at the light end, tight at the heavy end; ~190–390 kg (95 kWh) → short → raise to ~2.8–2.9 t (tyres, brakes, axle loads, approval).
+- Viability measures (A47 aero kit, A48 tyres, A49 mass, A50 modules): see docs/analysis/A44_viability.md; ~+20 % range.
+- Range (CdA 0.95, constant speed, flat; before A47–A50):
 
   | Mass | Pack | 80 km/h | 100 km/h |
   |---|---|---|---|
@@ -134,13 +146,13 @@ Technical plan. Labels like A10 mark options and decisions; `[A10]` marks where 
 
 ## Controls
 - Torque control (open-diff behaviour), per-wheel reference speed for slip.
-- Front L/R torque equal; yaw vectoring on rear axle; steering-angle feed-forward.
-- Low-speed manoeuvring: front torque ~0; optional turning-circle assist.
-- Single-motor fault: fail-open, mirror-wheel torque cut, redistribution; ASIL D.
+- Front torque via e-axle differential (L/R equal); yaw vectoring on rear axle; steering-angle feed-forward.
+- Low-speed manoeuvring: optional turning-circle assist via rear wheels.
+- Single-motor fault: fail-open, mirror-wheel torque cut (rear), redistribution to the other axle; ASIL D.
 - Fail-safe winding short driven from its own supply.
 
 ## Performance (simulated)
-4 × 800 Nm peak, 60 kW per wheel; tyre radius 0.34 m; CdA 0.95; rolling resistance 0.009; drive efficiency 0.90; rotating mass +4 %.
+A44 layout: front e-axle 2.3 kNm at the wheels / 150 kW + 2 rear × 450 Nm / 40 kW (same results as the earlier 4 × 800 Nm layout: power-limited above ~55 km/h); tyre radius 0.34 m; CdA 0.95; rolling resistance 0.009; drive efficiency 0.90; rotating mass +4 %.
 
 | Mass | 160 kW: 0–60 / 0–100 km/h | 240 kW: 0–60 / 0–100 km/h |
 |---|---|---|
@@ -155,20 +167,22 @@ Market (Nov 2026, company-claimed figures):
 - Protean Pd18 (18"): 1500 Nm peak, 103 kW peak / 54 kW cont., 39 kg, integrated inverter; new generation in production 2026.
 - Elaphe: performance cars, 19–23" (L1500 19": 1500 Nm peak / 650 Nm cont.; Sonic X: ~1800 Nm, ~27 kg per corner).
 - Ziehl-Abegg ZAwheel: bus axle, 9000–17500 Nm (out of scope).
-- No off-the-shelf 16" / 800 Nm unit found.
+- No off-the-shelf 16" / 800 Nm unit found; rear needs only ~400–500 Nm.
+- E-axles: Bosch eAxle (OEM supplier, ask), salvaged production-EV units (Zoe, Leaf, Tesla; common in conversions).
 - Protean history: Dec 2013 deal with FAW-Volkswagen for 2 in-wheel motors in a RWD EV based on the Bora; motor "partitioned into sub-motors with individual power electronics" → same principle as our segmented winding. [GCR 2013]
-- Precedent: Bedeo (owns Protean) RE-100 — 2 Protean motors on rear wheels of FWD diesel vans, diesel kept as range extender, 37 kWh, from ~£25k, developed with Stellantis (warranty kept). Evan differs: full BEV, 4 motors.
+- Precedent: Bedeo (owns Protean) RE-100 — 2 Protean motors on rear wheels of FWD diesel vans, diesel kept as range extender, 37 kWh, from ~£25k, developed with Stellantis (warranty kept). Same rear layout as Evan (A44); Evan differs: full BEV, front e-axle.
 
 | Part | Buy | Build / commission |
 |---|---|---|
-| Wheel motor 16" / 800 Nm | — | Commission via tender (≥3 suppliers) or build |
-| Wheel motor 18" (mules) | Protean Pd18, torque-limited (18" rim/arch clearance on Espace to verify) | — |
+| Front e-axle | Bosch or salvaged production-EV unit | Mounts, adapters, software |
+| Rear wheel motor 16" / ~450 Nm | — | Commission via tender (≥3 suppliers) or build |
+| Rear wheel motor 18" (mules) | Protean Pd18, torque-limited (18" rim/rear arch clearance to verify) | — |
 | Inverter | Integrated (Pd18) or off-the-shelf SiC | — |
 | Active gap correction | — | Build (own development, published openly, A20) |
 | Battery | New R100-certified modules (working assumption) or modules from a production EV with R100.02 Sup 3 pack; supplier via tender; salvaged modules option (A26) | Pack (underfloor + engine bay) |
 | LIC power buffer | Cells | Module + housing |
 | DC-DC, brake resistor, OBC, charge inlet | Buy | — |
-| Enclosed disc brake | Linings / friction discs, seals, piston parts | Discs, cooled plates, housing: own design |
+| Enclosed disc brake (rear) | Linings / friction discs, seals, piston parts | Discs, cooled plates, housing: own design |
 | Electric vacuum pump, heat pump, e-compressor | Buy, salvaged where possible (A25) | — |
 | Brake hydraulics (master cylinder, booster, ABS/ESP) | OEM kept (A23) | — |
 | Power steering | OEM kept (A22) | — |
@@ -176,15 +190,15 @@ Market (Nov 2026, company-claimed figures):
 | Knuckle adapters, mounts, harness routing | — | Build |
 | Homologation | Technical service / test house | Own test plan |
 
-Approach: mules on Espace IV with 18" rims and bought Pd18 → build only software, brake unit, adapters, packs → decide on own 16" motor after the tender.
+Approach: mules on Espace IV with a front e-axle and bought Pd18 at the rear → build only software, brake unit, adapters, packs → decide on own 16" rear motor after the tender.
 
 ## Reuse (A22, docs/analysis/A22_reuse.md)
-- Decided: keep the donor car's parts wherever they still do the job (body electronics, instruments via CAN emulation, pedals, suspension, power steering, HVAC except the compressor, radiator, wheel-speed sensors); buy missing parts cheaply (salvaged EV parts, mass-market parts); sell removed engine/gearbox/catalyst parts.
-- Decided (A23–A28 all chosen): A23 (OEM brake hydraulics + vacuum pump), A24 (OEM rims on the rotor), A25 (salvaged non-safety EV parts), A26 (salvaged battery modules), A27 (base version without extras), A28 (2-motor base version offered next to the 4-motor main concept).
+- Decided: keep the donor car's parts wherever they still do the job (body electronics, instruments via CAN emulation, pedals, suspension, power steering, front brakes, hubs and driveshafts, HVAC except the compressor, radiator, wheel-speed sensors); buy missing parts cheaply (salvaged EV parts, mass-market parts); sell removed engine/gearbox/catalyst parts.
+- Decided (A23–A28 all chosen): A23 (OEM brake hydraulics + vacuum pump), A24 (OEM rims on the rotor), A25 (salvaged non-safety EV parts), A26 (salvaged battery modules), A27 (base version without extras), A28 (2-motor base version; with A44 replaced by the front-e-axle-only base version).
 
 ## Kit for garages (A29, docs/analysis/A29_kit.md)
 - Decided: conversion sold as a kit per model family; any general garage does most of the work (~33–53 h instead of 100–160 h).
-- Bolt-on only, no welding; sealed pre-tested wheel units, finished battery packs in transport state, pre-wired engine-bay power module; plug-in harness with OEM connectors; touch-safe HV connectors with interlock; preformed coolant hoses.
+- Bolt-on only, no welding; front e-axle on a bolt-on subframe bracket, sealed pre-tested rear wheel units, finished battery packs in transport state, pre-wired engine-bay power module; plug-in harness with OEM connectors; touch-safe HV connectors with interlock; preformed coolant hoses.
 - Garage works de-energised only; HV commissioning and self-test by an HV-qualified technician; digital work instructions that also form the approval record.
 - Decided (A30–A35 all chosen): A30 (mobile HV technician, pilot) → A31 (HV-qualified partner garages, series), A32 (exchange wheel units), A33 (packs always built by Evan), A34 (power module), A35 (kit dossier per model family).
 
@@ -195,31 +209,31 @@ Sources: EVcreate blogs, I&W document, trade press (Nov 2026) — confirm with R
 - Working assumption (to confirm with RDW): new modules with their own R100 certificate also count.
 - From 1 Jul 2027 R100.03 applies; reportedly not to conversion of older cars → Espace IV (2002–2015) and A6 C7 (2011–2018) stay on R100.02 Sup 3 (to confirm).
 - Further: EMC (R10), HV cabling, isolation and marking, emergency disconnect, pack placement.
-- Beyond a usual conversion: new brakes (R13-H), wheel units on knuckles, raised unsprung mass → RDW pre-meeting early (feasibility phase).
-- Ask RDW: may regenerative braking count in the R13-H Type-I fade test, or must friction pass it alone?
+- Beyond a usual conversion: new rear brakes (R13-H), rear wheel units, raised rear unsprung mass; front axle as a usual conversion (e-axle, OEM brakes) → RDW pre-meeting early (feasibility phase).
+- Ask RDW: may regenerative braking count in the R13-H Type-I fade test, or must friction pass it alone? (Front OEM brakes pass on their own; question now concerns the rear.)
 - Pilot series (20–50 cars): individual approvals; national small-series approval later if volume grows.
 - Kit route (A35): one kit dossier per model family, short inspection per car; HV commissioning by a NEN 9140-qualified person (to confirm).
 - Ask RDW: do salvaged modules keep their R100 certificate in a new pack (A26)?
 
 ## Test cars (mules)
-- Bought Protean Pd18 (18") until own 16" motor exists; 225/50 R18 XL (load index 99, 775 kg) ≈ OE 225/55 R17 rolling diameter (~682 vs ~679 mm).
+- Front e-axle from the start; rear: bought Protean Pd18 (18") until own 16" rear motor exists; 225/50 R18 XL (load index 99, 775 kg) ≈ OE 225/55 R17 rolling diameter (~682 vs ~679 mm).
 - Fit checks: Pd18 axial depth (~125 mm, 2018 sheet) vs arch, strut and spring; scrub radius; steering lock; Pd18 brake arrangement (road use needs approval or closed track).
 - Test cars are for software, drivetrain and energy management; not representative for ride comfort.
-- Fallback if Pd18 does not fit: 2 motors (front only), or earlier own 16" prototypes.
+- Fallback if Pd18 does not fit at the rear: front e-axle only (base version), or earlier own 16" prototypes.
 
 ## Phases
 | Phase | Months | Content |
 |---|---|---|
-| Feasibility | 0–4 | Platform teardown/scan (verify Espace IV rear suspension type: sources say multi-link or torsion beam; weigh a real car), motor tender (≥3 suppliers, independent dyno), battery tender, kit design, brake/thermal FEA, gap-control trade study, RDW pre-meeting, test-car fit check |
-| System design | 3–10 | Wheel unit, storage, power unit, controls, AGC |
-| Prototypes | 8–18 | Mules on available 17–18" motors, rigs |
+| Feasibility | 0–4 | Platform teardown/scan (verify Espace IV rear suspension type: sources say multi-link or torsion beam; weigh a real car), e-axle sourcing (Bosch, salvaged units), rear motor tender (≥3 suppliers, independent dyno), battery tender, kit design, brake/thermal FEA, gap-control trade study, RDW pre-meeting, test-car fit check |
+| System design | 3–10 | E-axle integration, rear wheel unit, storage, power unit, controls, AGC |
+| Prototypes | 8–18 | Mules: front e-axle + rear Pd18, rigs |
 | Validation & homologation | 16–30 | R13-H, R100, R10, R79, R14/R17, R94/R95 crash (M1) |
 | Pilot | 24–36 | 20–50 cars |
 | Scale | 36+ | More platforms, motor generations via interface |
 
 ## Viability (A44, docs/analysis/A44_viability.md)
-- Range levers: aero kit (A47) and low-rolling-resistance tyres (A48) matter most; with mass cuts (A49, A50) and a more efficient drive: ~+20 % range (100 km/h: ~294 → ~355 km), or the same range from ~58 kWh.
-- Drive options: [A44] front e-axle + 2 rear in-wheel motors; [A45] front e-axle only; [A46] keep 4 in-wheel motors. Motor improvements (A51); lighter, more aerodynamic donors (A52).
+- Decided 2026-11-28: A44 (front e-axle + 2 rear in-wheel motors); A47 aero kit, A48 low-rolling-resistance tyres, A49 mass cuts, A50 denser modules, A51 geared/axial-flux alternatives in the rear motor tender, A52 aerodynamic variants as platform criterion (A6 C7 saloon next to the Avant). A45 kept as base version; A46 dropped.
+- Range: ~+20 % (100 km/h: ~294 → ~355 km), or the same range from ~58 kWh.
 
 ## Openness (A20, A37, A36)
 - No patents of our own; everything published openly as prior art (A20).

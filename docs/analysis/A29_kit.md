@@ -5,7 +5,8 @@
 ## Design rules that follow
 1. **Bolt-on modules only.** Every kit part bolts to existing mounting points (subframe, tank straps, engine and gearbox mounts, crash-bar bolts) or to a kit bracket that does. No welding or cutting of the body; at most drilling with a template.
 2. **Pre-assembled, tested, sealed units:**
-   - 4 wheel units, each with its knuckle adapter, filled with coolant and closed. The garage never opens a unit and never handles loose magnets.
+   - Front e-axle with its subframe bracket and driveshaft adapters (A44).
+   - 2 rear wheel units, each with its hub-carrier adapter, filled with coolant and closed. The garage never opens a unit and never handles loose magnets.
    - Battery as finished packs (underfloor + engine bay), delivered in transport state (service disconnect removed).
    - Engine-bay "power module" (A34): DC-DC, charger, vehicle controller, capacitor buffer, brake resistor, coolant pump, electric vacuum pump, on one frame, pre-wired, pre-filled and tested.
 3. **Plug-in connections:**
@@ -28,9 +29,9 @@
 ## Work split (estimate per Espace IV)
 | Step | Who | Hours |
 |---|---|---|
-| Remove engine, gearbox, drive shafts, exhaust, fuel tank, starter, alternator, AC compressor | Garage | 10–14 |
+| Remove engine, gearbox, exhaust, fuel tank, starter, alternator, AC compressor | Garage | 10–14 |
 | Fit brackets, power module, battery packs (de-energised), harness | Garage | 10–16 |
-| Fit 4 wheel units with adapters, connect brake lines, bleed brakes | Garage | 6–10 |
+| Fit front e-axle, refit driveshafts; fit 2 rear wheel units with adapters, connect brake lines, bleed brakes | Garage | 6–10 |
 | Coolant fill and bleed, AC refill with electric compressor | Garage | 3–5 |
 | HV connection, commissioning, self-test, test drive | HV-qualified technician | 3–6 |
 | Inspection preparation, documents | Garage + Evan (app) | 1–2 |
@@ -45,7 +46,7 @@
 - [A35] Approval route as a kit dossier per model family, so each converted car needs only a short inspection. The French retrofit rules (2020) approve the conversion system per vehicle type and qualify the installer; Germany has part reports (Teilegutachten) with individual approval. NL route → question for RDW.
 
 ## Logistics
-- Kit per car: 4 wheel units (~4 × 30 kg), 2 battery packs (~400–450 kg in total), power module, brackets, harness, hoses: 2–3 pallets.
+- Kit per car: front e-axle (~80–100 kg), 2 rear wheel units (~2 × 20 kg), 2 battery packs (~400–450 kg in total), power module, brackets, harness, hoses: 2–3 pallets.
 - Lithium-ion batteries are dangerous goods (UN3480, class 9, ADR). They need UN 38.3-tested packs and transport packaging. Salvaged modules may need a separate status for transport.
 - Removed engine, gearbox and catalytic converter stay with the garage or go back through Evan for resale (A22).
 

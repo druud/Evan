@@ -43,7 +43,7 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcommand{\unit}[1]{\,\mbox{#1}}
 
-\title{\textbf{Evan: retrofitting passenger cars with four\\direct-drive in-wheel motors}\\[4pt]\large Concept study}
+\title{\textbf{Evan: retrofitting passenger cars with a front e-axle\\and rear in-wheel motors}\\[4pt]\large Concept study}
 \author{Evan project}
 \date{28 November 2026}
 
@@ -51,7 +51,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Evan converts existing combustion-engined passenger cars into battery-electric vehicles. The engine, gearbox, driveshafts, fuel system and exhaust are removed. Four identical direct-drive motors, one inside each 16-inch wheel, take their place on the car's own steering knuckles and axle ends. This paper describes the concept as it stands after the first study round. It covers the wheel unit and its enclosed disc brake, the motor specification, energy storage and thermal management, the first two platforms (Renault Grand Espace~IV and Audi A6 Avant C7 quattro), mass and range, performance, ride comfort, the buy-or-build split, reuse of the donor car's parts, conversion as a kit for ordinary garages, the Dutch approval route, open publication and the programme. All vehicle and performance figures are estimates from simple models or from secondary sources; the assumptions are stated where they are used.
+\noindent Evan converts existing combustion-engined passenger cars into battery-electric vehicles. The engine, gearbox, fuel system and exhaust are removed. An electric drive axle (e-axle) drives the front wheels through the car's own driveshafts, and two direct-drive motors inside the 16-inch rear wheels add all-wheel drive. This paper describes the concept as it stands after the first study round. It covers the drive layout and the measures that make the design more viable, the rear wheel unit and its enclosed disc brake, the motor specification, energy storage and thermal management, the first two platforms (Renault Grand Espace~IV and Audi A6 Avant C7 quattro), mass and range, performance, ride comfort, the buy-or-build split, reuse of the donor car's parts, conversion as a kit for ordinary garages, the Dutch approval route, open publication and the programme. All vehicle and performance figures are estimates from simple models or from secondary sources; the assumptions are stated where they are used.
 \end{abstract}
 
 \tableofcontents
@@ -62,18 +62,49 @@
 \Head{3.5}{\section{Introduction}}
 \FirstPar{Most cars on the road will keep a combustion engine for another decade or more. Converting part of that fleet to electric drive saves the energy and materials of building a new car, but conventional conversions keep the original gearbox and driveshafts, or fit a central motor in the engine bay. Both routes leave the battery competing with drivetrain parts for space.}
 
-Evan takes a different route. All propulsion moves into the wheels. That frees the engine bay, the transmission tunnel and the fuel-tank space for the battery, removes every mechanical joint between motor and road, and makes all-wheel drive with per-wheel torque control a standard feature. The same wheel unit, with a per-model adapter, is meant to fit several car models.
+Evan takes a different route. The front wheels are driven by a compact e-axle on the car's own driveshafts, and the rear wheels get in-wheel motors. That frees the transmission tunnel, the fuel-tank space and part of the engine bay for the battery, keeps the car's own front brakes and hubs, and makes all-wheel drive with rear torque vectoring a standard feature, also on cars that had front-wheel drive only. The same rear wheel unit, with a per-model adapter, is meant to fit several car models.
 
-The study answers four questions: what the wheel unit looks like, which cars suit it, what the converted car can do, and how it can be approved for the road in the Netherlands.
+The study answers four questions: what the drive and the wheel unit look like, which cars suit it, what the converted car can do, and how it can be approved for the road in the Netherlands.
 
 %-------------------------------------------------------------
 \SecBreak
-\Head{3.5}{\section{The wheel unit}}
+\Head{3.5}{\section{Drive layout and viability}\label{sec:layout}}
+\FirstPar{The first concept had four identical direct-drive motors, one in each wheel. A viability study replaced it with a front e-axle plus two rear in-wheel motors:
+\begin{itemize}
+\item \textbf{Front}: an e-axle (motor, inverter, reduction gear and differential in one unit, about 100--150\unit{kW}) on the front subframe drives the car's own driveshafts and hubs. The car's front brakes, hubs and wheel bearings stay unchanged. Sources are units from car-industry suppliers (for example the Bosch eAxle, small-volume availability to be asked) or units salvaged from production electric cars.
+\item \textbf{Rear}: the Grand Espace~IV has front-wheel drive and no rear driveshafts, so rear drive comes from two in-wheel motors. They need less torque than front motors (about 400--500\unit{Nm}), less brake, and add unsprung mass only at the rear.
+\item \textbf{Base version}: the front e-axle alone, with front-wheel drive as before.
+\item \textbf{Cars with rear driveshafts}, such as the Audi A6 quattro, get a front and a rear e-axle instead of in-wheel motors.
+\end{itemize}
+Compared with four in-wheel motors this removes the biggest risks: new front brakes, front unsprung mass and a front motor that still has to be commissioned. The geared front motor also runs in its efficient range when cruising, where a direct-drive motor runs at very low load.}
+
+\begin{table}[H]
+\centering
+\caption{Range levers, Grand Espace~IV, 63\unit{kWh} usable, constant speed, flat road (first-order estimates).}
+\label{tab:viability}
+\begin{tabularx}{\textwidth}{Lrrrrr}
+\toprule
+Step & Mass & C$_d$A & C$_{rr}$ & $\eta$ & 100\unit{km/h} \\
+\midrule
+Starting point & 2600\unit{kg} & 0.95\unit{m$^2$} & 0.009 & 0.90 & 294\unit{km} \\
++ aero kit: wheel covers, flat underbody, grille shutters, lower ride height & 2600\unit{kg} & 0.85\unit{m$^2$} & 0.009 & 0.90 & 315\unit{km} \\
++ low-rolling-resistance tyres & 2600\unit{kg} & 0.85\unit{m$^2$} & 0.007 & 0.90 & 341\unit{km} \\
++ mass cuts and denser battery modules ($-$150\unit{kg}) & 2450\unit{kg} & 0.85\unit{m$^2$} & 0.007 & 0.90 & 347\unit{km} \\
++ more efficient drive & 2450\unit{kg} & 0.85\unit{m$^2$} & 0.007 & 0.92 & 355\unit{km} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Together these give about 20\% more range, or today's range from a smaller pack of about 58\unit{kWh}. Tyres and aerodynamics matter most; mass matters least at constant speed. Geared and axial-flux in-wheel motors are asked for in the motor tender as lighter alternatives to direct drive, and lighter, more aerodynamic donor cars (for example saloon versions instead of estates) are preferred as next platforms.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{The rear wheel unit}}
 \Head{2.5}{\subsection{Architecture}}
-\KeepFig{Figure~\ref{fig:cutaway} shows a half-section through the wheel. The unit has two parts.
+\KeepFig{Figure~\ref{fig:cutaway} shows a half-section through a rear wheel. The unit has two parts.
 
 \begin{itemize}
-\item The \textbf{static centre} is bolted to the car's knuckle through an adapter made for each car model. It consists of a hollow spindle, a spider and the stator: two axial rows of water-cooled windings, split into segments. All high-voltage, sensor and coolant lines enter through the hollow spindle, so there are no rotary joints or sliding contacts.
+\item The \textbf{static centre} is bolted to the car's rear hub carrier through an adapter made for each car model. It consists of a hollow spindle, a spider and the stator: two axial rows of water-cooled windings, split into segments. All high-voltage, sensor and coolant lines enter through the hollow spindle, so there are no rotary joints or sliding contacts.
 \item The \textbf{rotating shell} is lined with magnets (outer rotor). It runs on two bearings on the spindle and carries the car's own rim directly; the original hub is removed.
 \end{itemize}}{width=\textwidth}{fig/wheel_motor.pdf}{Cutaway of the wheel unit (concept sketch, roughly to scale in millimetres; air gap exaggerated). Blue parts are static, green parts rotate.}{fig:cutaway}
 
@@ -89,33 +120,33 @@ The study answers four questions: what the wheel unit looks like, which cars sui
 \FirstPar{The rotor is a ``can'' (shell plus outboard face) with a bolted inboard cover. Undoing that split joint lets the complete static centre (spindle, stator, brake cassette) slide out axially on a guide fixture that holds it against the magnets' pull. Bearings, the brake cassette and stator segments can then be replaced one by one. In service a garage swaps the complete wheel unit; units are opened only at a central workshop (section~\ref{sec:kit}).}
 
 \Head{2.5}{\subsection{Interface}}
-\FirstPar{The wheel unit defines its own interface: knuckle flange, connectors, brake lines and rim flange. The rotor carries the car's original bolt pattern and centre bore, so the car's own 16-inch rims and tyres can stay (bolt pattern to be verified per model; cars delivered on 17-inch rims need 16-inch rims of the same model). Scrub radius and wheel offset are kept at the car maker's values through the adapter and rim offset, so steering feel is unchanged.}
+\FirstPar{The wheel unit defines its own interface: hub-carrier flange, connectors, brake lines and rim flange. The rotor carries the car's original bolt pattern and centre bore, so the car's own 16-inch rims and tyres can stay (bolt pattern to be verified per model; cars delivered on 17-inch rims need 16-inch rims of the same model, provided the front brakes clear them). Wheel offset is kept at the car maker's value through the adapter and rim offset.}
 
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Motor specification}}
-\FirstPar{Torque in a direct-drive motor is limited by the shear stress that the air gap can carry, times the gap area and radius. Inside a 16-inch wheel this puts the practical peak at about 600--800\unit{Nm} without a technological breakthrough. The study therefore caps the peak at 800\unit{Nm} (Table~\ref{tab:motor}).}
+\FirstPar{Torque in a direct-drive motor is limited by the shear stress that the air gap can carry, times the gap area and radius. Inside a 16-inch wheel this puts the practical peak at about 600--800\unit{Nm} without a technological breakthrough. At the rear, next to a front e-axle, about 400--500\unit{Nm} is enough (Table~\ref{tab:motor}); the earlier four-motor concept needed 800\unit{Nm}. The front e-axle gives about 2--2.5\unit{kNm} at the wheels through its reduction gear.}
 
 \begin{table}[H]
 \centering
-\caption{Motor specification per wheel (targets).}
+\caption{Rear motor specification per wheel (targets, to be confirmed by a load-transfer and braking-share calculation).}
 \label{tab:motor}
 \begin{tabularx}{\textwidth}{lL}
 \toprule
 Parameter & Value \\
 \midrule
-Peak torque & 800\unit{Nm} for 3\unit{s}; 780\unit{Nm} for 10\unit{s} \\
-Continuous torque & $\approx$350\unit{Nm} \\
-Peak power & 60\unit{kW} \\
+Peak torque & $\approx$400--500\unit{Nm} for 10\unit{s} \\
+Continuous torque & $\approx$200\unit{Nm} \\
+Peak power & $\approx$40\unit{kW} \\
 Maximum speed & $\approx$1250\unit{rpm} (160\unit{km/h} at 0.34\unit{m} tyre radius) \\
 DC-link voltage & 260--450\unit{V} \\
-Unit mass (motor and brake, excl.\ rim/tyre) & $\le$30\unit{kg} target; net unsprung mass $\approx$+30\unit{kg} per corner expected \\
+Unit mass (motor and brake, excl.\ rim/tyre) & $\le$20\unit{kg} target; net unsprung mass $\approx$+15--20\unit{kg} per rear corner \\
 Wheel and tyre & 16-inch rim, 225/60\,R16 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The earlier target of 20--25\unit{kg} added unsprung mass was optimistic: the Protean Pd18 alone weighs 39\unit{kg} without brake~\cite{protean}. The figure of +30\unit{kg} per corner is used throughout this paper until suppliers quote.
+For comparison, the Protean Pd18 (1500\unit{Nm}) weighs 39\unit{kg} without brake~\cite{protean}; a unit with a third of that torque should be much lighter. The figure of +15--20\unit{kg} per rear corner is used throughout this paper until suppliers quote.
 
 %-------------------------------------------------------------
 \SecBreak
@@ -123,39 +154,39 @@ The earlier target of 20--25\unit{kg} added unsprung mass was optimistic: the Pr
 \Head{2.5}{\subsection{Hierarchy}}
 \FirstPar{Braking energy goes, in order, to:
 \begin{enumerate}
-\item \textbf{Regeneration} through the four motors, front-biased according to load transfer.
+\item \textbf{Regeneration} through the front e-axle and the two rear motors, front-biased according to load transfer.
 \item A \textbf{brake resistor} in the body (not in the wheels), on the DC link, liquid-cooled through the retained front radiator, used when the energy stores are full.
 \item A \textbf{fail-safe winding short-circuit}: a contactor shorts the windings to give speed-limiting drag without any power supply.
-\item The \textbf{friction brake}: an enclosed, water-cooled disc brake inside the motor (section~\ref{sec:brake}).
+\item The \textbf{friction brake}: the car's own disc brakes at the front, and an enclosed, water-cooled disc brake inside each rear motor (section~\ref{sec:brake}).
 \end{enumerate}}
 
-\KeepFig{With 4~$\times$~800\unit{Nm} at a tyre radius of 0.34\unit{m}, the motors alone decelerate a 2.6\unit{t} car at about 0.37\unit{g} (0.33\unit{g} at 2.9\unit{t}). Everyday braking stays well below that, so almost all braking energy is recovered. Harder stops need the friction brake for the remainder (Figure~\ref{fig:split}). A 0.8\unit{g} stop requires about 2.1--2.3\unit{kNm} per front wheel.}{width=0.85\textwidth}{fig/braking_split.pdf}{Share of braking at 2.6\unit{t}: the motors cover deceleration up to 0.37\unit{g}; the friction brake adds the rest.}{fig:split}
+\KeepFig{With about 2.3\unit{kNm} from the front e-axle and 2~$\times$~450\unit{Nm} at the rear, at a tyre radius of 0.34\unit{m}, the motors alone decelerate a 2.6\unit{t} car at about 0.37\unit{g} (0.33\unit{g} at 2.9\unit{t}). Everyday braking stays well below that, so almost all braking energy is recovered. Harder stops need the friction brake for the remainder (Figure~\ref{fig:split}). A 0.8\unit{g} stop requires about 2.1--2.3\unit{kNm} per front wheel, which the car's own front brakes are approved for.}{width=0.85\textwidth}{fig/braking_split.pdf}{Share of braking at 2.6\unit{t}: the motors cover deceleration up to 0.37\unit{g}; the friction brake adds the rest.}{fig:split}
 
 \Head{2.5}{\subsection{Enclosed disc brake}\label{sec:brake}}
-\FirstPar{The friction brake sits inside the stator bore, between spindle and stator, on the car side of the spider. Lined discs are keyed to a basket on the rotor's inboard cover and turn with the wheel. They are clamped between static steel plates that are part of the stator's coolant loop, by an annular hydraulic piston. A spring applies the same pack as parking brake. The whole pack is a sealed cassette that comes out together with the static centre.}
+\FirstPar{The rear friction brake sits inside the stator bore, between spindle and stator, on the car side of the spider. Lined discs are keyed to a basket on the rotor's inboard cover and turn with the wheel. They are clamped between static steel plates that are part of the stator's coolant loop, by an annular hydraulic piston. A spring applies the same pack as parking brake. The whole pack is a sealed cassette that comes out together with the static centre.}
 
 \begin{itemize}
 \item \textbf{Heat}: the static plates are water-cooled, so brake heat goes straight into the motor's coolant and the radiator, instead of soaking into windings and magnets.
-\item \textbf{Space}: about 25--40\unit{mm} of axial length is freed between knuckle and motor compared with a brake ring on the inboard face. That length can go to a longer motor, or make it easier to keep the original wheel offset.
+\item \textbf{Space}: about 25--40\unit{mm} of axial length is freed between hub carrier and motor compared with a brake ring on the inboard face. That length can go to a longer motor, or make it easier to keep the original wheel offset.
 \item \textbf{Protection}: the cassette is closed against dirt, water and road salt, and corrodes less when used rarely.
-\item \textbf{Force}: at a mean radius of about 85\unit{mm}, about 32\unit{kN} clamping force with one disc or 16\unit{kN} with two gives the 2.2\unit{kNm} needed per front wheel; more discs lower the force further.
+\item \textbf{Force}: at a mean radius of about 85\unit{mm}, about 32\unit{kN} clamping force with one disc or 16\unit{kN} with two would give 2.2\unit{kNm}, the need of a front wheel; the rear needs about half that (to be verified), so fewer discs or less force suffice.
 \item \textbf{Magnets}: the brake works at a radius of at most about 100\unit{mm}, well inside the magnets (from 167\unit{mm}).
-\item \textbf{Hydraulics}: the piston displaces about as much fluid as the car's original caliper, so the original master cylinder, vacuum booster (with an electric vacuum pump) and ABS/ESP unit stay. Regeneration is blended from pedal travel and wheel state.
+\item \textbf{Hydraulics}: the piston displaces about as much fluid as the car's original rear caliper, so the original master cylinder, vacuum booster (with an electric vacuum pump) and ABS/ESP unit stay. Regeneration is blended from pedal travel and wheel state.
 \item \textbf{Risks}: the heat path from plates to coolant, drag of the disc pack, a shared bore with cables and coolant, and the need for wear and temperature sensors.
 \end{itemize}
 
-The first concept, an internal drum brake on the rotor, was dropped after a thermal check: in a fade test without regeneration each front brake must reject about 7.8\unit{kW} on average. An enclosed drum sheds only 1--2\unit{kW} and would reach about 800--900\unit{\textdegree C}; the water-cooled plates stay near 230\unit{\textdegree C} (first-order estimate; model in \texttt{docs/analysis}). The electronics apply the brake briefly about once a day to keep the friction surfaces clean.
+The first concept, an internal drum brake on the rotor, was dropped after a thermal check: in a fade test without regeneration a front brake of the four-motor concept had to reject about 7.8\unit{kW} on average. An enclosed drum sheds only 1--2\unit{kW} and would reach about 800--900\unit{\textdegree C}; the water-cooled plates stay near 230\unit{\textdegree C} (first-order estimate; model in \texttt{docs/analysis}). With the front e-axle the front wheels keep their own brakes, and the cassette carries only the rear share of the braking energy. The electronics apply the brake briefly about once a day to keep the friction surfaces clean.
 
 \Head{2.5}{\subsection{When the friction brake works hard}}
 \KeepFig{Repeated hard or sustained friction braking occurs in four situations:
 \begin{enumerate}
-\item \textbf{The approval fade test} (UN R13-H Type-I). From memory, to be checked against the regulation text: 15 stops from about 80\% of top speed (at most 120\unit{km/h}) to half that speed, every 45\unit{s}, at about 3\unit{m/s$^2$}. At 2.6\unit{t} each stop releases about 1.1\unit{MJ}, of which about 0.35\unit{MJ} goes into each front brake; over the sequence about 5\unit{MJ} per front brake in 11 minutes. The required deceleration (0.31\unit{g}) is within the motors' range, so whether regeneration may count is the key question for the approval authority.
+\item \textbf{The approval fade test} (UN R13-H Type-I). From memory, to be checked against the regulation text: 15 stops from about 80\% of top speed (at most 120\unit{km/h}) to half that speed, every 45\unit{s}, at about 3\unit{m/s$^2$}. At 2.6\unit{t} each stop releases about 1.1\unit{MJ}, of which about 0.35\unit{MJ} goes into each front brake (the car's own); over the sequence about 5\unit{MJ} per front brake in 11 minutes. The required deceleration (0.31\unit{g}) is within the motors' range, so whether regeneration may count is the key question for the approval authority.
 \item \textbf{A long descent with a full battery}. Figure~\ref{fig:descent} shows the steady braking power after rolling and air resistance: about 36\unit{kW} on a 10\% grade at 60\unit{km/h} and 51\unit{kW} on 12\% at 70\unit{km/h}. The brake resistor is therefore sized at 50\unit{kW} continuous, up from an initial 15--20\unit{kW}.
 \item \textbf{Regeneration unavailable}: a cold battery, a motor or inverter fault, or a full battery at the start of a trip. The friction brake then takes all braking, mostly light stops.
 \item \textbf{Hard driving}: several emergency stops or fast mountain driving; rare and short.
 \end{enumerate}}{width=0.85\textwidth}{fig/descent.pdf}{Steady braking power on a descent at 2.6\unit{t}, after rolling and air resistance, against the 50\unit{kW} brake resistor.}{fig:descent}
 
-Measures: the water-cooled brake plates; driving torque-free current through the windings so the motors act as heaters on full-battery descents (a few kW per motor, to be verified); a charge ceiling of 80--90\% when the navigation shows a descent at the start of the trip; and the 50\unit{kW} resistor.
+Measures: the water-cooled brake plates; driving torque-free current through the windings so the motors act as heaters on full-battery descents (a few kW per motor, e-axle included, to be verified); a charge ceiling of 80--90\% when the navigation shows a descent at the start of the trip; and the 50\unit{kW} resistor.
 
 %-------------------------------------------------------------
 \SecBreak
@@ -195,7 +226,7 @@ Solid-state (various) & 290--500 & prototype or cell-level claims~\cite{geely} \
 \SecBreak
 \Head{3.5}{\section{Platforms}}
 \Head{2.5}{\subsection{Selection criteria}}
-\FirstPar{The wheel unit suits vehicles of about 2--3.5\unit{t} with independent or knuckle-mounted wheels and 16--17-inch wheels. Heavier vehicles exceed the torque; lighter cars feel the unsprung mass more; off-road use exposes the unit to impacts and mud. Earlier candidates were studied and set aside: the Ford Transit Mk~I (boxy, twin rear wheels on the long version, too little payload for the battery), the VW Transporter T3--T6 (vans; parked), and the Renault Grand Espace~III (lighter body, but a lower permissible mass and thus no payload gain).}
+\FirstPar{The layout suits vehicles of about 2--3.5\unit{t} with independent rear suspension and 16--17-inch wheels. Heavier vehicles exceed the torque; lighter cars feel the unsprung mass more; lighter and more aerodynamic bodies are preferred for range; off-road use exposes the unit to impacts and mud. Earlier candidates were studied and set aside: the Ford Transit Mk~I (boxy, twin rear wheels on the long version, too little payload for the battery), the VW Transporter T3--T6 (vans; parked), and the Renault Grand Espace~III (lighter body, but a lower permissible mass and thus no payload gain).}
 
 \Head{2.5}{\subsection{First platform: Renault Grand Espace IV}}
 \FirstPar{The Grand Espace~IV (2002--2015, chassis J81/JK) is a large front-wheel-drive people carrier with a transverse engine and MacPherson front suspension (Table~\ref{tab:espace}). The converted car is a five-seater. The Espace~IV had a poor reliability reputation for its gearboxes and engines~\cite{wpespace}, so donor cars with sound bodies are cheap.}
@@ -217,16 +248,16 @@ Rear suspension & to verify on a car (sources conflict: trailing arm, torsion be
 \end{table}
 
 \Head{2.5}{\subsection{Second platform: Audi A6 Avant C7 quattro}}
-\FirstPar{The A6 Avant C7 quattro (2011--2018) has a longitudinal engine. Removing engine, gearbox, propshaft and rear differential frees the tunnel and differential space for 60--75\unit{kWh}. It has multi-link suspension front and rear, base versions on 16-inch wheels, and a drag area of about 0.7\unit{m$^2$}. Estimated at 2.2\unit{t} converted with 70\unit{kWh}: 0--100\unit{km/h} in about 8.3\unit{s} and about 460 / 370 / 290\unit{km} at 80 / 100 / 120\unit{km/h}. These figures are from memory and must be verified.}
+\FirstPar{The A6 Avant C7 quattro (2011--2018) has a longitudinal engine. It has front and rear driveshafts, so a front and a rear e-axle give all-wheel drive without in-wheel motors. Removing engine, gearbox and propshaft frees the tunnel and part of the engine bay for 60--75\unit{kWh}. The A6 saloon (drag coefficient about 0.26, to be verified) is a more aerodynamic variant. It has multi-link suspension front and rear, base versions on 16-inch wheels, and a drag area of about 0.7\unit{m$^2$}. Estimated at 2.2\unit{t} converted with 70\unit{kWh}: 0--100\unit{km/h} in about 8.3\unit{s} and about 460 / 370 / 290\unit{km} at 80 / 100 / 120\unit{km/h}. These figures are from memory and must be verified.}
 
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Mass, payload and range}\label{sec:mass}}
-\KeepFig{Figure~\ref{fig:mass} shows the mass budget for the Grand Espace~IV. Without the traction battery the conversion makes the car about 130\unit{kg} lighter; the battery alone decides the payload.}{width=0.85\textwidth}{fig/mass_budget.pdf}{Mass changes relative to a stock Grand Espace IV (estimates).}{fig:mass}
+\KeepFig{Figure~\ref{fig:mass} shows the mass budget for the Grand Espace~IV. Without the traction battery the conversion makes the car about 105\unit{kg} lighter; the battery alone decides the payload.}{width=0.85\textwidth}{fig/mass_budget.pdf}{Mass changes relative to a stock Grand Espace IV (estimates).}{fig:mass}
 
-The converted kerb weight is about 2035--2185\unit{kg}. Within the original 2600\unit{kg}, that leaves 415--565\unit{kg} payload. Five occupants plus luggage need about 450--500\unit{kg}, which fits at the light end and is tight at the heavy end. Weighing a real car early is therefore part of the feasibility phase. A 95\unit{kWh} pack would need the permissible mass raised to about 2.8--2.9\unit{t}.
+The converted kerb weight is about 2060--2210\unit{kg}. Within the original 2600\unit{kg}, that leaves 390--540\unit{kg} payload. Five occupants plus luggage need about 450--500\unit{kg}, which fits at the light end and is tight at the heavy end. Weighing a real car early is therefore part of the feasibility phase. A 95\unit{kWh} pack would need the permissible mass raised to about 2.8--2.9\unit{t}. The mass cuts and denser modules of section~\ref{sec:layout} recover about 150\unit{kg}.
 
-\KeepFig{Range is modelled at constant speed on a flat road with drag area 0.95\unit{m$^2$}, rolling resistance 0.009, drive efficiency 0.88 and 0.8\unit{kW} auxiliary load. Figure~\ref{fig:range} shows the effect of air conditioning.}{width=0.85\textwidth}{fig/range.pdf}{Range against constant speed for the 70\unit{kWh} pack at 2.6\unit{t}, with and without air-conditioning load.}{fig:range}
+\KeepFig{Range is modelled at constant speed on a flat road with drag area 0.95\unit{m$^2$}, rolling resistance 0.009, drive efficiency 0.88 and 0.8\unit{kW} auxiliary load. Figure~\ref{fig:range} shows the effect of air conditioning. These figures are before the measures of Table~\ref{tab:viability}.}{width=0.85\textwidth}{fig/range.pdf}{Range against constant speed for the 70\unit{kWh} pack at 2.6\unit{t}, with and without air-conditioning load.}{fig:range}
 
 \begin{table}[H]
 \centering
@@ -248,7 +279,7 @@ Mass & Pack & 80\unit{km/h} & 100\unit{km/h} \\
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Performance}}
-\KeepFig{Acceleration is simulated with 4~$\times$~800\unit{Nm}, 60\unit{kW} per wheel, a system power of 160\unit{kW} (240\unit{kW} option), drive efficiency 0.90 and 4\% added for rotating mass (Figure~\ref{fig:accel}, Table~\ref{tab:perf}). Up to about 60\unit{km/h} acceleration is torque-limited, so the power option only helps at higher speed.}{width=0.85\textwidth}{fig/acceleration.pdf}{Simulated acceleration at 160\unit{kW} system power for three vehicle masses.}{fig:accel}
+\KeepFig{Acceleration is simulated with a front e-axle (2.3\unit{kNm} at the wheels, 150\unit{kW}) and two rear motors (450\unit{Nm}, 40\unit{kW} each), a system power of 160\unit{kW} (240\unit{kW} option), drive efficiency 0.90 and 4\% added for rotating mass (Figure~\ref{fig:accel}, Table~\ref{tab:perf}). Up to about 60\unit{km/h} acceleration is torque-limited, so the power option only helps at higher speed.}{width=0.85\textwidth}{fig/acceleration.pdf}{Simulated acceleration at 160\unit{kW} system power for three vehicle masses.}{fig:accel}
 
 \begin{table}[H]
 \centering
@@ -268,11 +299,11 @@ Mass & 160\unit{kW} & 240\unit{kW} \\
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Ride comfort}}
-\FirstPar{About 30\unit{kg} of extra unsprung mass per corner lowers the wheel-hop frequency and passes more road disturbance to the body. Protean has stated that careful suspension tuning solves most of this~\cite{gcr2013}. Evan combines:
+\FirstPar{The front axle keeps its original unsprung mass. About 15--20\unit{kg} of extra unsprung mass per rear corner lowers the rear wheel-hop frequency and passes more road disturbance to the body. Protean has stated that careful suspension tuning solves most of this~\cite{gcr2013}. Evan combines:
 \begin{itemize}
 \item a heavier body (the battery outweighs the removed engine parts), which partly restores the ratio of sprung to unsprung mass;
 \item 16-inch rims with 60-profile tyres instead of the original 17-inch with 55 profile;
-\item dampers retuned to the lower wheel-hop frequency, preferably adaptive;
+\item rear dampers retuned to the lower wheel-hop frequency, preferably adaptive;
 \item hydraulic bushings and softer top mounts;
 \item light wheel-unit parts (light rotor and brake discs).
 \end{itemize}
@@ -281,22 +312,22 @@ An elastically mounted stator acting as a vibration absorber is a research optio
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Controls}}
-\FirstPar{Each wheel is torque-controlled, behaving like an open differential, with a per-wheel reference speed for slip control. Front left and right torques are kept equal to avoid torque steer; yaw is controlled on the rear axle, with feed-forward from the steering angle. At low speed the front torque is reduced to near zero, with optional turning-circle assistance. If one motor fails, it opens its circuit, the mirror wheel's torque is cut and the remaining torque is redistributed. The control chain is to be developed to ASIL~D.}
+\FirstPar{Each wheel is torque-controlled, behaving like an open differential, with a per-wheel reference speed for slip control. The front e-axle drives both front wheels through its differential, as before; yaw is controlled with the two rear motors, with feed-forward from the steering angle, and they can assist the turning circle at low speed. If a rear motor fails, it opens its circuit, the other rear wheel's torque is cut and the torque is moved to the front axle. The control chain is to be developed to ASIL~D.}
 
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Buy or build}}
 \Head{2.5}{\subsection{Market}}
-\FirstPar{No supplier offers a 16-inch, 800\unit{Nm} in-wheel motor. The closest products are:
+\FirstPar{E-axles are available from car-industry suppliers such as Bosch and as salvaged units from production electric cars; they are widely used in conversions. No supplier offers a 16-inch in-wheel motor of 400--800\unit{Nm}. The closest products are:
 \begin{itemize}
 \item \textbf{Protean Pd18} (18-inch): 1500\unit{Nm} peak, 103\unit{kW} peak, 54\unit{kW} continuous, 39\unit{kg}, inverter integrated; new generation in production in 2026~\cite{protean,proteanprod}.
 \item \textbf{Elaphe}: performance-car motors for 19--23-inch wheels; the L1500 gives 1500\unit{Nm} peak and 650\unit{Nm} continuous; the Sonic~X about 1800\unit{Nm} at about 27\unit{kg} per corner~\cite{elaphe,elaphel1500}.
 \item \textbf{Ziehl-Abegg ZAwheel}: bus axles of 9000--17500\unit{Nm}, out of scope~\cite{zawheel}.
 \end{itemize}
-Protean's parent company Bedeo sells the RE-100 retrofit: two Protean motors on the rear wheels of front-wheel-drive diesel vans, with the diesel kept as range extender, a 37\unit{kWh} pack and a price from about \pounds25\,000, developed with Stellantis~\cite{bedeo,autocar}. Evan differs as a full battery-electric conversion with four motors. In 2013 Protean signed with FAW-Volkswagen for two in-wheel motors in a Bora-based electric car; the motor was described as partitioned into sub-motors with individual power electronics~\cite{gcr2013}, a principle Evan's segmented winding shares.}
+Protean's parent company Bedeo sells the RE-100 retrofit: two Protean motors on the rear wheels of front-wheel-drive diesel vans, with the diesel kept as range extender, a 37\unit{kWh} pack and a price from about \pounds25\,000, developed with Stellantis~\cite{bedeo,autocar}. Evan uses the same rear layout, but as a full battery-electric conversion with a front e-axle. In 2013 Protean signed with FAW-Volkswagen for two in-wheel motors in a Bora-based electric car; the motor was described as partitioned into sub-motors with individual power electronics~\cite{gcr2013}, a principle Evan's segmented winding shares.}
 
 \Head{2.5}{\subsection{Split}}
-\FirstPar{Table~\ref{tab:buybuild} gives the split. Evan's own development is the control software, the active air-gap correction, the brake cassette, the adapters and the battery packs; all of it is published openly (section~\ref{sec:open}).}
+\FirstPar{Table~\ref{tab:buybuild} gives the split. Evan's own development is the control software, the active air-gap correction, the rear brake cassette, the adapters and e-axle mounts, and the battery packs; all of it is published openly (section~\ref{sec:open}).}
 
 \begin{table}[H]
 \centering
@@ -306,35 +337,36 @@ Protean's parent company Bedeo sells the RE-100 retrofit: two Protean motors on 
 \toprule
 Part & Buy & Build / commission \\
 \midrule
-Wheel motor 16", 800\unit{Nm} & -- & Commission via tender, or build \\
-Wheel motor 18" (test cars) & Protean Pd18, torque-limited & -- \\
+Front e-axle & Supplier unit or salvaged from a production electric car & Mounts, adapters, software \\
+Rear wheel motor 16", 400--500\unit{Nm} & -- & Commission via tender, or build \\
+Rear wheel motor 18" (test cars) & Protean Pd18, torque-limited & -- \\
 Inverter & Integrated or off-the-shelf SiC & -- \\
 Active air-gap correction & -- & Build (research) \\
 Battery & R100-certified modules, new or salvaged & Pack (housing, BMS, cooling) \\
 Capacitor buffer & Cells & Module and housing \\
 DC-DC, resistor, charger, inlet & Buy & -- \\
-Disc brake cassette & Friction discs, seals, piston parts & Basket, cooled plates, housing \\
-Brake hydraulics, power steering & Kept from the car & -- \\
+Rear disc brake cassette & Friction discs, seals, piston parts & Basket, cooled plates, housing \\
+Front brakes, brake hydraulics, power steering & Kept from the car & -- \\
 Vacuum pump, heat pump, compressor & Buy, salvaged where possible & -- \\
 Vehicle control & Controller hardware & Software \\
-Knuckle adapters, mounts, harness & -- & Build \\
+Hub-carrier adapters, mounts, harness & -- & Build \\
 Approval testing & Technical service & Test plan \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The 16-inch motor is put out to tender with at least three suppliers. It is commissioned if price and terms are acceptable, and built in-house only if the tender fails or the active air-gap correction justifies it.
+The 16-inch rear motor is put out to tender with at least three suppliers, with geared and axial-flux motors as alternatives to direct drive. It is commissioned if price and terms are acceptable, and built in-house only if the tender fails or the active air-gap correction justifies it.
 
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Reuse of the donor car}\label{sec:reuse}}
 \FirstPar{To keep costs down, Evan keeps every part of the donor car that still does its job, and buys missing parts cheaply, preferably salvaged from scrapped electric cars.
 \begin{itemize}
-\item \textbf{Kept}: body, interior, airbags, lights and body electronics; 12\unit{V} system; instrument cluster (fuel gauge shows charge level, rev counter shows power, via CAN emulation); accelerator pedal, pedal box and stalks; knuckles, arms, springs, dampers and subframes; brake master cylinder, booster, ABS/ESP unit and lines; power steering; radiator, fans, heater core, blower, air-conditioning box, condenser, evaporator and refrigerant lines; wheel-speed sensors (with a tone ring on the rotor); rims and tyres.
+\item \textbf{Kept}: body, interior, airbags, lights and body electronics; 12\unit{V} system; instrument cluster (fuel gauge shows charge level, rev counter shows power, via CAN emulation); accelerator pedal, pedal box and stalks; knuckles, arms, springs, dampers and subframes; front driveshafts, hubs and brakes; brake master cylinder, booster, ABS/ESP unit and lines; power steering; radiator, fans, heater core, blower, air-conditioning box, condenser, evaporator and refrigerant lines; wheel-speed sensors (with a tone ring on the rotor); rims and tyres.
 \item \textbf{Space reused}: fuel tank and exhaust tunnel for battery and cables; engine and gearbox mounts for battery and electronics brackets.
 \item \textbf{Salvaged}: non-safety electric parts such as the electric compressor, heater, pumps, vacuum pump, charger, charge inlet and DC-DC converter, for example from Renault Zoe and Kangoo Z.E.\ cars. Battery modules from scrapped electric cars, tested and matched, are an option if the approval route allows it.
-\item \textbf{Sold}: the removed engine, gearbox, driveshafts and catalytic converter.
-\item \textbf{Variants}: a base version without thermal battery and adaptive dampers, and a base version with two wheel motors on the front axle next to the four-motor main concept.
+\item \textbf{Sold}: the removed engine, gearbox and catalytic converter.
+\item \textbf{Variants}: a base version without thermal battery and adaptive dampers, and a base version with the front e-axle only, without rear motors.
 \end{itemize}}
 
 %-------------------------------------------------------------
@@ -343,13 +375,13 @@ The 16-inch motor is put out to tender with at least three suppliers. It is comm
 \FirstPar{The conversion is delivered as a kit per model family, so that any general garage can do most of the work. The kit follows a few rules:
 \begin{itemize}
 \item \textbf{Bolt-on only}: kit parts use existing mounting points, or brackets that do; no welding or cutting of the body.
-\item \textbf{Sealed, tested units}: wheel units come pre-assembled, filled and closed, so a garage never handles loose magnets; battery packs come finished and in transport state; an engine-bay power module carries the DC-DC converter, charger, vehicle controller, capacitor buffer, brake resistor and pumps on one pre-wired frame.
+\item \textbf{Sealed, tested units}: the front e-axle comes with a bolt-on bracket; rear wheel units come pre-assembled, filled and closed, so a garage never handles loose magnets; battery packs come finished and in transport state; an engine-bay power module carries the DC-DC converter, charger, vehicle controller, capacitor buffer, brake resistor and pumps on one pre-wired frame.
 \item \textbf{Plug-in connections}: a kit harness with the car's own connectors; touch-safe high-voltage connectors with an interlock loop; preformed coolant hoses with quick couplings.
 \item \textbf{Ordinary tools}: lift, engine crane, air-conditioning service machine, brake bleeder and laptop.
 \item \textbf{High voltage separated}: the garage works only on de-energised parts; a qualified technician connects and commissions the high-voltage system.
 \item \textbf{Self-test and records}: the vehicle controller runs insulation, interlock, coolant, brake and motor checks and a logged test drive; a work-instruction app logs photos and torque values, which together form the approval record.
 \end{itemize}
-Estimated labour falls from 100--160 hours in a specialist workshop to about 33--53 garage hours plus a few hours of commissioning. Wheel units are exchange units: a garage swaps a complete unit, and units are repaired centrally.}
+Estimated labour falls from 100--160 hours in a specialist workshop to about 33--53 garage hours plus a few hours of commissioning. Rear wheel units are exchange units: a garage swaps a complete unit, and units are repaired centrally.}
 
 %-------------------------------------------------------------
 \SecBreak
@@ -367,15 +399,15 @@ Existing third-party patents still apply. A first screening led to these design 
 \item The battery must meet UN R100.02 Supplement~3. Since January 2026 there are routes without destructive tests, for example modules from a production electric car whose pack meets R100. Working assumption: new modules with their own R100 certificate also count.
 \item R100.03 applies from 1 July 2027 but reportedly not to conversions of older cars, so both platforms stay under R100.02.
 \item Further requirements: electromagnetic compatibility (R10), high-voltage cabling, insulation and marking, emergency disconnect and battery placement.
-\item Evan changes more than a usual conversion: new brakes (R13-H), wheel units on the knuckles, more unsprung mass and a different wheel size. An early pre-meeting with the RDW is planned.
+\item Evan changes more than a usual conversion: new rear brakes (R13-H), rear wheel units, more unsprung mass at the rear and a different wheel size; the front axle is changed as in a usual conversion. An early pre-meeting with the RDW is planned.
 \item The pilot of 20--50 cars uses individual approvals; a national small-series approval follows if volume grows. The aim is one kit dossier per model family, so that each converted car needs only a short inspection.
-\item Open questions for the RDW: whether regeneration may count in the fade test; whether salvaged modules keep their R100 certificate in a new pack; and whether a general garage may install the kit, with high-voltage commissioning by a qualified technician (NEN~9140).
+\item Open questions for the RDW: whether regeneration may count in the fade test (now relevant for the rear brakes only); whether salvaged modules keep their R100 certificate in a new pack; and whether a general garage may install the kit, with high-voltage commissioning by a qualified technician (NEN~9140).
 \end{itemize}}
 
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Test cars}}
-\FirstPar{Until the 16-inch motor exists, test cars use the Protean Pd18 on 225/50\,R18 XL tyres (load index~99, 775\unit{kg}). Their rolling diameter of about 682\unit{mm} matches the original 225/55\,R17 (about 679\unit{mm}). Fit checks: the Pd18's axial depth (about 125\unit{mm} per its 2018 datasheet) against arch, strut and spring; scrub radius; steering lock; and road approval of the Pd18's own brake arrangement, or closed-track use. The test cars serve software, drivetrain and energy-management development; they do not represent the product's ride comfort. If the Pd18 does not fit, the fallback is two motors at the front only, or earlier prototypes of the 16-inch motor.}
+\FirstPar{Test cars have the front e-axle from the start. Until the 16-inch rear motor exists, they use the Protean Pd18 at the rear, on 225/50\,R18 XL tyres (load index~99, 775\unit{kg}). Their rolling diameter of about 682\unit{mm} matches the original 225/55\,R17 (about 679\unit{mm}). Fit checks: the Pd18's axial depth (about 125\unit{mm} per its 2018 datasheet) against rear arch and suspension; and road approval of the Pd18's own brake arrangement, or closed-track use. The test cars serve software, drivetrain and energy-management development; they do not represent the product's ride comfort. If the Pd18 does not fit, the fallback is the front e-axle only, or earlier prototypes of the 16-inch motor.}
 
 %-------------------------------------------------------------
 \SecBreak
@@ -390,9 +422,9 @@ Existing third-party patents still apply. A first screening led to these design 
 \toprule
 Phase & Months & Content \\
 \midrule
-Feasibility & 0--4 & Teardown and weighing of a Grand Espace IV (including rear suspension type and bolt pattern); motor and battery tenders; kit design; brake and thermal analysis; air-gap control trade study; RDW pre-meeting; test-car fit check; cost of ownership \\
-System design & 3--10 & Wheel unit, storage, power electronics, controls, air-gap correction \\
-Prototypes & 8--18 & Test cars on 18-inch motors; rigs \\
+Feasibility & 0--4 & Teardown and weighing of a Grand Espace IV (including rear suspension type and bolt pattern); e-axle sourcing; rear motor and battery tenders; kit design; brake and thermal analysis; air-gap control trade study; RDW pre-meeting; test-car fit check; cost of ownership \\
+System design & 3--10 & E-axle integration, rear wheel unit, storage, power electronics, controls, air-gap correction \\
+Prototypes & 8--18 & Test cars with front e-axle and 18-inch rear motors; rigs \\
 Validation and approval & 16--30 & R13-H, R100, R10, R79, R14/R17, R94/R95 \\
 Pilot & 24--36 & 20--50 cars \\
 Scale-up & 36+ & More platforms; new motor generations through the fixed interface \\
@@ -405,10 +437,10 @@ Scale-up & 36+ & More platforms; new motor generations through the fixed interfa
 \section{Open issues and risks}
 
 \begin{enumerate}
-\item \textbf{Own 16-inch motor}: commission or build, decided after the tender.
-\item \textbf{Heat path} from the brake plates into the coolant during the fade test, and whether regeneration may count in that test.
+\item \textbf{Own 16-inch rear motor}: commission or build, decided after the tender; e-axle availability in small volumes.
+\item \textbf{Heat path} from the rear brake plates into the coolant during the fade test, and whether regeneration may count in that test.
 \item \textbf{Payload}: the real kerb weight of the donor car and the achievable pack energy density decide whether five occupants and luggage fit within 2600\unit{kg}.
-\item \textbf{Unsprung mass}: supplier quotes and ride tests.
+\item \textbf{Rear unsprung mass}: supplier quotes and ride tests.
 \item \textbf{Third-party patents} on segmented motors, brakes inside the motor and braking control: designs follow the rules in section~\ref{sec:open}; a professional search is still advised.
 \item \textbf{Platform data} to verify: Grand Espace~IV rear suspension; all Audi A6 figures.
 \item \textbf{Approval assumptions} on R100 routes and module certificates.

@@ -37,11 +37,13 @@ ax.set_xlabel("Constant speed (km/h)"); ax.set_ylabel("Range (km)")
 ax.set_title("Range, 70 kWh pack (63 kWh usable), 2.6 t", loc="left", fontsize=9.5, color=TXT)
 fig.tight_layout(); fig.savefig(OUT + "range.pdf"); plt.close(fig)
 
-# Acceleration v(t), 160 kW
+# Acceleration v(t), 160 kW; front e-axle (wheel torque TF, power PF) + 2 rear in-wheel motors (TR, PR each)
+TF, PF, TR, PR = 2300, 150e3, 450, 40e3
 def run(m, Psys=160e3):
     me, v, t, dt, ts, vsl = m * 1.04, 0.0, 0.0, 0.01, [0.0], [0.0]
     while v < 130 / 3.6:
-        w = max(v / r, 1e-9); T = min(800, 60e3 / w) * 4
+        w = max(v / r, 1e-9)
+        T = min(TF, PF / w) + 2 * min(TR, PR / w)
         F = min(T / r, Psys * 0.9 / max(v, 1e-3)) - 0.5 * 1.2 * CdA * v * v - crr * m * g
         v += F / me * dt; t += dt; ts.append(t); vsl.append(v * 3.6)
     return ts, vsl
@@ -54,7 +56,7 @@ ax.legend(frameon=False, fontsize=8, loc="lower right")
 ax.axhline(100, color=TXT2, lw=0.8, ls=(0, (3, 3)))
 ax.set_xlim(0, 22); ax.set_ylim(0, 140)
 ax.set_xlabel("Time (s)"); ax.set_ylabel("Speed (km/h)")
-ax.set_title("Acceleration, 4 × 800 Nm, 160 kW system power", loc="left", fontsize=9.5, color=TXT)
+ax.set_title("Acceleration, front e-axle + 2 rear wheel motors, 160 kW", loc="left", fontsize=9.5, color=TXT)
 fig.tight_layout(); fig.savefig(OUT + "acceleration.pdf"); plt.close(fig)
 
 # Descent braking power vs grade
@@ -88,10 +90,10 @@ ax.set_xlabel("Deceleration (g), 2.6 t")
 fig.tight_layout(); fig.savefig(OUT + "braking_split.pdf"); plt.close(fig)
 
 # Mass budget
-items = [("Engine, gearbox, fuel, exhaust,\nradiator, driveshafts", -320), ("3rd-row seats", -45),
-         ("4 wheel units (net)", 120), ("Electronics, buffer,\ncharger, thermal mgmt", 80),
+items = [("Engine, gearbox, fuel,\nexhaust (driveshafts kept)", -300), ("3rd-row seats", -45),
+         ("Front e-axle", 90), ("2 rear wheel units (net)", 35), ("Electronics, buffer,\ncharger, thermal mgmt", 80),
          ("Thermal battery", 35), ("Traction battery 70 kWh\n(midpoint of 390–440)", 415)]
-fig, ax = plt.subplots(figsize=(5.4, 2.9))
+fig, ax = plt.subplots(figsize=(5.4, 3.2))
 ys = list(range(len(items)))[::-1]
 for y, (name, kg) in zip(ys, items):
     ax.barh(y, kg, color=(S2 if kg < 0 else S1), height=0.6)
@@ -100,6 +102,6 @@ ax.set_yticks(ys); ax.set_yticklabels([n for n, _ in items], fontsize=8)
 ax.axvline(0, color=TXT2, lw=0.8)
 ax.set_xlim(-420, 520); ax.set_xlabel("Mass change vs. stock Grand Espace IV (kg)")
 ax.grid(axis="y", visible=False)
-ax.set_title("Mass budget of the conversion (net ≈ +285 kg)", loc="left", fontsize=9.5, color=TXT)
+ax.set_title("Mass budget of the conversion (net ≈ +310 kg)", loc="left", fontsize=9.5, color=TXT)
 fig.tight_layout(); fig.savefig(OUT + "mass_budget.pdf"); plt.close(fig)
 print("figures ok")

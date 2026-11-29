@@ -1,8 +1,8 @@
 # Evan
 
-Converting existing combustion-engined passenger cars into battery-electric cars, with a direct-drive motor inside each wheel.
+Converting existing combustion-engined passenger cars into battery-electric cars, with an electric drive axle at the front and a direct-drive motor inside each rear wheel.
 
-The engine, gearbox, driveshafts, fuel system and exhaust come out. Four identical wheel units bolt to the car's own steering knuckles, and the battery takes the freed space. The conversion is meant as a kit that an ordinary garage can install, reusing as much of the donor car as possible.
+The engine, gearbox, fuel system and exhaust come out. A front e-axle drives the car's own driveshafts, the car's front brakes stay, two wheel units bolt to the rear hub carriers, and the battery takes the freed space. The conversion is meant as a kit that an ordinary garage can install, reusing as much of the donor car as possible.
 
 Status: concept study. First car: Renault Grand Espace IV (2002–2015); second: Audi A6 Avant C7 quattro (2011–2018). First market: the Netherlands.
 
@@ -10,7 +10,7 @@ Status: concept study. First car: Renault Grand Espace IV (2002–2015); second:
 - [Plan.md](Plan.md): the technical plan.
 - [History.md](History.md): technical decisions, newest last.
 - [docs/paper/evan_paper.pdf](docs/paper/evan_paper.pdf): concept paper (LaTeX source and figure script alongside).
-- [docs/wheel-motor.svg](docs/wheel-motor.svg): cutaway of the wheel unit; sources in [docs/cutaway/](docs/cutaway/).
+- [docs/wheel-motor.svg](docs/wheel-motor.svg): cutaway of the rear wheel unit; sources in [docs/cutaway/](docs/cutaway/).
 - [docs/analysis/](docs/analysis/): brake heat check (A05), reuse of donor parts (A22), conversion kit (A29), viability levers (A44).
 
 Labels like A10 mark options and decisions; `[A10]` marks where a label is introduced. Some labels are introduced in project documents that are not published.

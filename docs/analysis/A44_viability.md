@@ -40,3 +40,12 @@ Espace IV is front-wheel drive with no rear driveshafts, so rear drive can only 
 - [A50] Better batteries: modules with higher energy density from production EVs (e.g. BMW i3 120 Ah or VW MEB modules, verify) → pack ~170–190 Wh/kg instead of ~160–180; ~−30–60 kg at 70 kWh, or a smaller pack (~58 kWh) for today's range.
 - [A51] Lighter, more efficient in-wheel motor (if A44 or A46): geared in-wheel motor (small fast motor + planetary gear) or axial-flux motor instead of direct drive; lower mass per torque, better part-load efficiency; trade-offs: gear noise, wear, packaging. Topic for the motor tender.
 - [A52] Lighter, more aerodynamic donor cars as next platforms, e.g. Audi A6 C7 saloon (Cd ~0.26, verify) instead of the Avant; Mercedes E-Class W212 / BMW 5 Series F10 saloons (Cd ~0.25–0.28, verify); compact: Audi A2 (aluminium body, ~0.9–1.0 t, Cd ~0.25–0.28, verify; small, 4–5 seats).
+
+## Decisions (2026-11-28)
+- A44 chosen: front e-axle plus 2 rear in-wheel motors on the Grand Espace IV; two e-axles on the A6 quattro.
+- A45 kept as base version (front e-axle only); replaces the 2-front-motor base version of A28.
+- A46 dropped.
+- A47, A48, A49, A50 chosen as viability measures.
+- A51: geared and axial-flux motors asked as alternatives in the rear motor tender.
+- A52: weight and drag become platform-selection criteria; A6 C7 saloon as variant next to the Avant.
+- Consequences: rear motor ~400–500 Nm peak, unit ≤ 20 kg; front brakes, hubs and driveshafts OEM; A10 cassette rear-only; converted kerb weight ~2060–2210 kg (Espace, 70 kWh); motors alone still ~0.37 g; acceleration unchanged (power-limited).

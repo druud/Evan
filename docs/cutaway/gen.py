@@ -8,10 +8,10 @@ def R(x0, x1, r0, r1, cls, extra=""):
     return f'<rect x="{X(x0)}" y="{Y(r1)}" width="{x1-x0}" height="{r1-r0}" class="{cls}"{extra}/>'
 
 half = []
-# car knuckle (not ours) -- moved ~26 mm outboard: brake no longer between knuckle and motor
+# car's rear hub carrier (not ours) -- moved ~26 mm outboard: brake no longer between hub carrier and motor
 half.append(R(-152, -126, 0, 150, "p-knuckle"))
 half.append(R(-152, -126, 0, 150, "p-hatch"))
-# knuckle adapter
+# hub-carrier adapter
 half.append(R(-126, -112, 0, 120, "p-static"))
 # spindle tube (hollow)
 half.append(R(-112, 86, 38, 60, "p-static"))
@@ -95,8 +95,8 @@ labels_right = [
 ]
 labels_left = [
   ((-88, 183), 150, "Split joint", "bolted; static centre slides out"),
-  ((-140, 140), 192, "Car's knuckle", "unchanged; ~26 mm closer"),
-  ((-119, 100), 234, "Knuckle adapter", "one per car model"),
+  ((-140, 140), 192, "Car's hub carrier", "rear axle, unchanged; ~26 mm closer"),
+  ((-119, 100), 234, "Hub-carrier adapter", "one per car model"),
   ((-57, 96), 276, "Brake discs", "turn with the rotor, sealed cassette"),
   ((-62, 80), 318, "Cooled brake plates", "static, water-cooled, hydraulic piston"),
   ((-140, 23), 360, "Cables &amp; coolant", "through the hollow spindle"),

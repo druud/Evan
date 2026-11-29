@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840" role="img" aria-label="Cross-section of the Evan in-wheel motor: a static centre bolted to the car's knuckle carries the stator, cables and the cooled brake plates; a rotor shell with magnets turns around it and carries the rim, tyre and brake discs.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840" role="img" aria-label="Cross-section of the Evan in-wheel motor: a static centre bolted to the car's rear hub carrier carries the stator, cables and the cooled brake plates; a rotor shell with magnets turns around it and carries the rim, tyre and brake discs.">
       <style>@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap");/* drawing parts */
 .p-static{fill:#b7c7db;stroke:#4f6b8f;stroke-width:1.4}
 .p-stator{fill:#b7c7db;stroke:#4f6b8f;stroke-width:1.4}
@@ -155,11 +155,11 @@
 <text x="218" y="164" class="l-sub" text-anchor="end">bolted; static centre slides out</text>
 <circle cx="290" cy="240" r="2.6" class="l-dot"/>
 <polyline points="290,240 236,192 224,192" class="l-line"/>
-<text x="218" y="190" class="l-name" text-anchor="end">Car's knuckle</text>
-<text x="218" y="206" class="l-sub" text-anchor="end">unchanged; ~26 mm closer</text>
+<text x="218" y="190" class="l-name" text-anchor="end">Car's hub carrier</text>
+<text x="218" y="206" class="l-sub" text-anchor="end">rear axle, unchanged; ~26 mm closer</text>
 <circle cx="311" cy="280" r="2.6" class="l-dot"/>
 <polyline points="311,280 236,234 224,234" class="l-line"/>
-<text x="218" y="232" class="l-name" text-anchor="end">Knuckle adapter</text>
+<text x="218" y="232" class="l-name" text-anchor="end">Hub-carrier adapter</text>
 <text x="218" y="248" class="l-sub" text-anchor="end">one per car model</text>
 <circle cx="373" cy="284" r="2.6" class="l-dot"/>
 <polyline points="373,284 236,276 224,276" class="l-line"/>
