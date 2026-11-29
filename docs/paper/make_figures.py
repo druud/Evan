@@ -56,7 +56,7 @@ ax.legend(frameon=False, fontsize=8, loc="lower right")
 ax.axhline(100, color=TXT2, lw=0.8, ls=(0, (3, 3)))
 ax.set_xlim(0, 22); ax.set_ylim(0, 140)
 ax.set_xlabel("Time (s)"); ax.set_ylabel("Speed (km/h)")
-ax.set_title("Acceleration, front e-axle + 2 rear wheel motors, 160 kW", loc="left", fontsize=9.5, color=TXT)
+ax.set_title("Acceleration at 160 kW (both layouts)", loc="left", fontsize=9.5, color=TXT)
 fig.tight_layout(); fig.savefig(OUT + "acceleration.pdf"); plt.close(fig)
 
 # Descent braking power vs grade
@@ -89,19 +89,24 @@ ax.grid(visible=False); ax.spines["left"].set_visible(False)
 ax.set_xlabel("Deceleration (g), 2.6 t")
 fig.tight_layout(); fig.savefig(OUT + "braking_split.pdf"); plt.close(fig)
 
-# Mass budget
-items = [("Engine, gearbox, fuel,\nexhaust (driveshafts kept)", -300), ("3rd-row seats", -45),
-         ("Front e-axle", 90), ("2 rear wheel units (net)", 35), ("Electronics, buffer,\ncharger, thermal mgmt", 80),
-         ("Thermal battery", 35), ("Traction battery 70 kWh\n(midpoint of 390–440)", 415)]
-fig, ax = plt.subplots(figsize=(5.4, 3.2))
+# Mass budget, four-motor concept and current layout
+items = [("Engine, gearbox, fuel, exhaust\n(4 motors: driveshafts too)", -320, -300), ("3rd-row seats", -45, -45),
+         ("Front e-axle", 0, 90), ("Wheel units (net):\n4 / 2 rear", 120, 35), ("Electronics, buffer,\ncharger, thermal mgmt", 80, 80),
+         ("Thermal battery", 35, 35), ("Traction battery 70 kWh\n(midpoint of 390–440)", 415, 415)]
+fig, ax = plt.subplots(figsize=(5.4, 4.0))
 ys = list(range(len(items)))[::-1]
-for y, (name, kg) in zip(ys, items):
-    ax.barh(y, kg, color=(S2 if kg < 0 else S1), height=0.6)
-    ax.text(kg + (8 if kg > 0 else -8), y, f"{kg:+d}", va="center", ha=("left" if kg > 0 else "right"), color=TXT, fontsize=8.5)
-ax.set_yticks(ys); ax.set_yticklabels([n for n, _ in items], fontsize=8)
+h = 0.36
+for y, (name, k4, kc) in zip(ys, items):
+    for dy, kg, c in ((h / 2, k4, S3), (-h / 2, kc, S1)):
+        ax.barh(y + dy, kg, color=c, height=h)
+        ax.text(kg + (8 if kg >= 0 else -8), y + dy, f"{kg:+d}" if kg else "0", va="center",
+                ha=("left" if kg >= 0 else "right"), color=TXT, fontsize=7.5)
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(color=S3, label="4 in-wheel motors: net ≈ +285 kg"), Patch(color=S1, label="e-axle + 2 rear: net ≈ +310 kg")], frameon=False, fontsize=7.5, loc="upper right")
+ax.set_yticks(ys); ax.set_yticklabels([n for n, _, _ in items], fontsize=8)
 ax.axvline(0, color=TXT2, lw=0.8)
-ax.set_xlim(-420, 520); ax.set_xlabel("Mass change vs. stock Grand Espace IV (kg)")
+ax.set_xlim(-420, 720); ax.set_xlabel("Mass change vs. stock Grand Espace IV (kg)")
 ax.grid(axis="y", visible=False)
-ax.set_title("Mass budget of the conversion (net ≈ +310 kg)", loc="left", fontsize=9.5, color=TXT)
+ax.set_title("Mass budget of the conversion, both layouts", loc="left", fontsize=9.5, color=TXT)
 fig.tight_layout(); fig.savefig(OUT + "mass_budget.pdf"); plt.close(fig)
 print("figures ok")
