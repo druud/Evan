@@ -95,10 +95,10 @@ labels_right = [
 ]
 labels_left = [
   ((-88, 183), 150, "Split joint", "bolted; static centre slides out"),
-  ((-140, 140), 192, "Car's hub carrier", "rear axle, unchanged; ~26 mm closer"),
+  ((-140, 140), 192, "Car's hub carrier", "rear, unchanged; ~26 mm closer"),
   ((-119, 100), 234, "Hub-carrier adapter", "one per car model"),
   ((-57, 96), 276, "Brake discs", "turn with the rotor, sealed cassette"),
-  ((-62, 80), 318, "Cooled brake plates", "static, water-cooled, hydraulic piston"),
+  ((-62, 80), 318, "Cooled brake plates", "static, cooled; hydraulic piston"),
   ((-140, 23), 360, "Cables &amp; coolant", "through the hollow spindle"),
 ]
 lab = []

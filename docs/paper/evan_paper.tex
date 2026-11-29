@@ -45,7 +45,7 @@
 
 \title{\textbf{Evan: retrofitting passenger cars with a front e-axle\\and rear in-wheel motors}\\[4pt]\large Concept study}
 \author{Evan project}
-\newcommand{\DraftNo}{5}% incremented per publication round
+\newcommand{\DraftNo}{6}% incremented per publication round
 \date{29 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -107,7 +107,7 @@ Together these give about 20\% more range, or today's range from a smaller pack 
 \begin{itemize}
 \item The \textbf{static centre} is bolted to the car's rear hub carrier through an adapter made for each car model. It consists of a hollow spindle, a spider and the stator: two axial rows of water-cooled windings, split into segments. All high-voltage, sensor and coolant lines enter through the hollow spindle, so there are no rotary joints or sliding contacts.
 \item The \textbf{rotating shell} is lined with magnets (outer rotor). It runs on two bearings on the spindle and carries the car's own rim directly; the original hub is removed.
-\end{itemize}}{width=\textwidth}{fig/wheel_motor.pdf}{Cutaway of the wheel unit (concept sketch, roughly to scale in millimetres; air gap exaggerated). Blue parts are static, green parts rotate.}{fig:cutaway}
+\end{itemize}}{width=\textwidth}{fig/wheel_motor.pdf}{Cutaway of the rear wheel unit (concept sketch, roughly to scale in millimetres; air gap exaggerated). Blue parts are static, green parts rotate. Colours: Okabe--Ito palette (colour-blind safe).}{fig:cutaway}
 
 \Head{2.5}{\subsection{Air-gap control}}
 \FirstPar{The air gap between magnets and stator is 1--2\unit{mm}. Wheel loads from potholes and cornering try to close it. Three layers keep it open:
@@ -161,7 +161,7 @@ For comparison, the Protean Pd18 (1500\unit{Nm}) weighs 39\unit{kg} without brak
 \item The \textbf{friction brake}: the car's own disc brakes at the front, and an enclosed, water-cooled disc brake inside each rear motor (section~\ref{sec:brake}).
 \end{enumerate}}
 
-\KeepFig{With about 2.3\unit{kNm} from the front e-axle and 2~$\times$~450\unit{Nm} at the rear, at a tyre radius of 0.34\unit{m}, the motors alone decelerate a 2.6\unit{t} car at about 0.37\unit{g} (0.33\unit{g} at 2.9\unit{t}). Everyday braking stays well below that, so almost all braking energy is recovered. Harder stops need the friction brake for the remainder (Figure~\ref{fig:split}). A 0.8\unit{g} stop requires about 2.1--2.3\unit{kNm} per front wheel, which the car's own front brakes are approved for.}{width=0.85\textwidth}{fig/braking_split.pdf}{Share of braking at 2.6\unit{t}: the motors cover deceleration up to 0.37\unit{g}; the friction brake adds the rest.}{fig:split}
+\KeepFig{With about 2.3\unit{kNm} from the front e-axle and 2~$\times$~450\unit{Nm} at the rear, at a tyre radius of 0.34\unit{m}, the motors alone decelerate a 2.6\unit{t} car at about 0.37\unit{g} (0.33\unit{g} at 2.9\unit{t}). Everyday braking stays well below that, so almost all braking energy is recovered. Harder stops need the friction brake for the remainder (Figure~\ref{fig:split}). A 0.8\unit{g} stop requires about 2.1--2.3\unit{kNm} per front wheel, which the car's own front brakes are approved for.}{width=0.85\textwidth}{fig/braking_split.pdf}{Share of braking at 2.6\unit{t}: the motors cover deceleration up to 0.37\unit{g}; the friction brake adds the rest. Colours: Okabe--Ito palette (colour-blind safe).}{fig:split}
 
 \Head{2.5}{\subsection{Enclosed disc brake}\label{sec:brake}}
 \FirstPar{The rear friction brake sits inside the stator bore, between spindle and stator, on the car side of the spider. Lined discs are keyed to a basket on the rotor's inboard cover and turn with the wheel. They are clamped between static steel plates that are part of the stator's coolant loop, by an annular hydraulic piston. A spring applies the same pack as parking brake. The whole pack is a sealed cassette that comes out together with the static centre.}
@@ -185,7 +185,7 @@ The first concept, an internal drum brake on the rotor, was dropped after a ther
 \item \textbf{A long descent with a full battery}. Figure~\ref{fig:descent} shows the steady braking power after rolling and air resistance: about 36\unit{kW} on a 10\% grade at 60\unit{km/h} and 51\unit{kW} on 12\% at 70\unit{km/h}. The brake resistor is therefore sized at 50\unit{kW} continuous, up from an initial 15--20\unit{kW}.
 \item \textbf{Regeneration unavailable}: a cold battery, a motor or inverter fault, or a full battery at the start of a trip. The friction brake then takes all braking, mostly light stops.
 \item \textbf{Hard driving}: several emergency stops or fast mountain driving; rare and short.
-\end{enumerate}}{width=0.85\textwidth}{fig/descent.pdf}{Steady braking power on a descent at 2.6\unit{t}, after rolling and air resistance, against the 50\unit{kW} brake resistor.}{fig:descent}
+\end{enumerate}}{width=0.85\textwidth}{fig/descent.pdf}{Steady braking power on a descent at 2.6\unit{t}, after rolling and air resistance, against the 50\unit{kW} brake resistor. Colours: Okabe--Ito palette (colour-blind safe).}{fig:descent}
 
 Measures: the water-cooled brake plates; driving torque-free current through the windings so the motors act as heaters on full-battery descents (a few kW per motor, e-axle included, to be verified); a charge ceiling of 80--90\% when the navigation shows a descent at the start of the trip; and the 50\unit{kW} resistor.
 
@@ -254,11 +254,11 @@ Rear suspension & to verify on a car (sources conflict: trailing arm, torsion be
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Mass, payload and range}\label{sec:mass}}
-\KeepFig{Figure~\ref{fig:mass} shows the mass budget for the Grand Espace~IV. Without the traction battery the conversion makes the car about 105\unit{kg} lighter; the battery alone decides the payload.}{width=0.85\textwidth}{fig/mass_budget.pdf}{Mass changes relative to a stock Grand Espace IV (estimates).}{fig:mass}
+\KeepFig{Figure~\ref{fig:mass} shows the mass budget for the Grand Espace~IV. Without the traction battery the conversion makes the car about 105\unit{kg} lighter; the battery alone decides the payload.}{width=0.85\textwidth}{fig/mass_budget.pdf}{Mass changes relative to a stock Grand Espace IV (estimates). Colours: Okabe--Ito palette (colour-blind safe).}{fig:mass}
 
 The converted kerb weight is about 2060--2210\unit{kg}. Within the original 2600\unit{kg}, that leaves 390--540\unit{kg} payload. Five occupants plus luggage need about 450--500\unit{kg}, which fits at the light end and is tight at the heavy end. Weighing a real car early is therefore part of the feasibility phase. A 95\unit{kWh} pack would need the permissible mass raised to about 2.8--2.9\unit{t}. The mass cuts and denser modules of section~\ref{sec:layout} recover about 150\unit{kg}.
 
-\KeepFig{Range is modelled at constant speed on a flat road with drag area 0.95\unit{m$^2$}, rolling resistance 0.009, drive efficiency 0.88 and 0.8\unit{kW} auxiliary load. Figure~\ref{fig:range} shows the effect of air conditioning. These figures are before the measures of Table~\ref{tab:viability}.}{width=0.85\textwidth}{fig/range.pdf}{Range against constant speed for the 70\unit{kWh} pack at 2.6\unit{t}, with and without air-conditioning load.}{fig:range}
+\KeepFig{Range is modelled at constant speed on a flat road with drag area 0.95\unit{m$^2$}, rolling resistance 0.009, drive efficiency 0.88 and 0.8\unit{kW} auxiliary load. Figure~\ref{fig:range} shows the effect of air conditioning. These figures are before the measures of Table~\ref{tab:viability}.}{width=0.85\textwidth}{fig/range.pdf}{Range against constant speed for the 70\unit{kWh} pack at 2.6\unit{t}, with and without air-conditioning load. Colours: Okabe--Ito palette (colour-blind safe).}{fig:range}
 
 \begin{table}[H]
 \centering
@@ -280,7 +280,7 @@ Mass & Pack & 80\unit{km/h} & 100\unit{km/h} \\
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{Performance}}
-\KeepFig{Acceleration is simulated with a front e-axle (2.3\unit{kNm} at the wheels, 150\unit{kW}) and two rear motors (450\unit{Nm}, 40\unit{kW} each), a system power of 160\unit{kW} (240\unit{kW} option), drive efficiency 0.90 and 4\% added for rotating mass (Figure~\ref{fig:accel}, Table~\ref{tab:perf}). Up to about 60\unit{km/h} acceleration is torque-limited, so the power option only helps at higher speed.}{width=0.85\textwidth}{fig/acceleration.pdf}{Simulated acceleration at 160\unit{kW} system power for three vehicle masses.}{fig:accel}
+\KeepFig{Acceleration is simulated with a front e-axle (2.3\unit{kNm} at the wheels, 150\unit{kW}) and two rear motors (450\unit{Nm}, 40\unit{kW} each), a system power of 160\unit{kW} (240\unit{kW} option), drive efficiency 0.90 and 4\% added for rotating mass (Figure~\ref{fig:accel}, Table~\ref{tab:perf}). Up to about 60\unit{km/h} acceleration is torque-limited, so the power option only helps at higher speed.}{width=0.85\textwidth}{fig/acceleration.pdf}{Simulated acceleration at 160\unit{kW} system power for three vehicle masses. Colours: Okabe--Ito palette (colour-blind safe).}{fig:accel}
 
 \begin{table}[H]
 \centering

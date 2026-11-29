@@ -6,22 +6,22 @@
 /* Layout: magazine spread — kicker + headline, one large cutaway, then a to-scale braking bar and three short explainers. */
 :root{
   --paper:#f4f6f9; --ink:#16202b; --muted:#566273; --rule:#cdd5df;
-  --static:#4f6b8f; --static-lt:#b7c7db; --rot:#22897c; --rot-lt:#a9dcd4;
-  --magnet:#b3394a; --copper:#c0713a; --tyre:#2c3138; --tyre-groove:#4b525b;
-  --knuckle:#d7dbe0; --shield:#e6e9ed; --insul:#f2e7c9; --cool:#5aa9e6;
+  --static:#0072b2; --static-lt:#cce3f0; --rot:#007a58; --rot-lt:#c2e8dc;
+  --magnet:#d55e00; --copper:#e69f00; --tyre:#2c3138; --tyre-groove:#4b525b;
+  --knuckle:#d7dbe0; --shield:#e6e9ed; --insul:#f2e7c9; --cool:#56b4e9;
   --display:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
   --body:"Source Serif 4", Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#10151c; --ink:#e7ecf2; --muted:#9aa6b5; --rule:#2c3643;
-  --static:#8ea8c9; --static-lt:#34455c; --rot:#4cc5b4; --rot-lt:#1e5952;
-  --magnet:#e46676; --copper:#dd8c52; --tyre:#4a525c; --tyre-groove:#2d333a;
-  --knuckle:#2a323d; --shield:#56606c; --insul:#6e6448; --cool:#6cb6ee; color-scheme:dark }}
+  --static:#56b4e9; --static-lt:#173a52; --rot:#33c79a; --rot-lt:#12443a;
+  --magnet:#e8743a; --copper:#e69f00; --tyre:#4a525c; --tyre-groove:#2d333a;
+  --knuckle:#2a323d; --shield:#56606c; --insul:#6e6448; --cool:#a8dcf7; color-scheme:dark }}
 :root[data-theme="dark"]{
   --paper:#10151c; --ink:#e7ecf2; --muted:#9aa6b5; --rule:#2c3643;
-  --static:#8ea8c9; --static-lt:#34455c; --rot:#4cc5b4; --rot-lt:#1e5952;
-  --magnet:#e46676; --copper:#dd8c52; --tyre:#4a525c; --tyre-groove:#2d333a;
-  --knuckle:#2a323d; --shield:#56606c; --insul:#6e6448; --cool:#6cb6ee; color-scheme:dark }
+  --static:#56b4e9; --static-lt:#173a52; --rot:#33c79a; --rot-lt:#12443a;
+  --magnet:#e8743a; --copper:#e69f00; --tyre:#4a525c; --tyre-groove:#2d333a;
+  --knuckle:#2a323d; --shield:#56606c; --insul:#6e6448; --cool:#a8dcf7; color-scheme:dark }
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
 .wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;gap:28px}
 .kicker{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--rot);font-size:15px;margin:0}
@@ -230,7 +230,7 @@ h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;mar
 <circle cx="290" cy="240" r="2.6" class="l-dot"/>
 <polyline points="290,240 236,192 224,192" class="l-line"/>
 <text x="218" y="190" class="l-name" text-anchor="end">Car's hub carrier</text>
-<text x="218" y="206" class="l-sub" text-anchor="end">rear axle, unchanged; ~26 mm closer</text>
+<text x="218" y="206" class="l-sub" text-anchor="end">rear, unchanged; ~26 mm closer</text>
 <circle cx="311" cy="280" r="2.6" class="l-dot"/>
 <polyline points="311,280 236,234 224,234" class="l-line"/>
 <text x="218" y="232" class="l-name" text-anchor="end">Hub-carrier adapter</text>
@@ -242,7 +242,7 @@ h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;mar
 <circle cx="368" cy="300" r="2.6" class="l-dot"/>
 <polyline points="368,300 236,318 224,318" class="l-line"/>
 <text x="218" y="316" class="l-name" text-anchor="end">Cooled brake plates</text>
-<text x="218" y="332" class="l-sub" text-anchor="end">static, water-cooled, hydraulic piston</text>
+<text x="218" y="332" class="l-sub" text-anchor="end">static, cooled; hydraulic piston</text>
 <circle cx="290" cy="357" r="2.6" class="l-dot"/>
 <polyline points="290,357 236,360 224,360" class="l-line"/>
 <text x="218" y="358" class="l-name" text-anchor="end">Cables &amp; coolant</text>
@@ -251,7 +251,7 @@ h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;mar
       <text x="530" y="760" class="dir">outside ►</text>
     </svg>
     </div>
-    <figcaption>Half-section through the wheel axis, drawn roughly to scale in millimetres (16-inch wheel, 225/60 R16 tyre). The air gap is exaggerated. Blue parts never turn: the spindle, stator and brake plates hang off the car's own rear hub carrier, so cables and coolant reach the motor without sliding contacts. Green parts turn: the rotor shell with its magnets carries the rim and the brake discs. The brake sits inside the stator, which frees about 26 mm between the hub carrier and the motor in this drawing.</figcaption>
+    <figcaption>Half-section through the wheel axis, drawn roughly to scale in millimetres (16-inch wheel, 225/60 R16 tyre). The air gap is exaggerated. Colours: Okabe-Ito palette (colour-blind safe). Blue parts never turn: the spindle, stator and brake plates hang off the car's own rear hub carrier, so cables and coolant reach the motor without sliding contacts. Green parts turn: the rotor shell with its magnets carries the rim and the brake discs. The brake sits inside the stator, which frees about 26 mm between the hub carrier and the motor in this drawing.</figcaption>
   </figure>
 
   <section class="specs" aria-label="Key figures per rear wheel">

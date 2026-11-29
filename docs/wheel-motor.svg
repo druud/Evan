@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840" role="img" aria-label="Cross-section of the Evan in-wheel motor: a static centre bolted to the car's rear hub carrier carries the stator, cables and the cooled brake plates; a rotor shell with magnets turns around it and carries the rim, tyre and brake discs.">
       <style>@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap");/* drawing parts */
-.p-static{fill:#b7c7db;stroke:#4f6b8f;stroke-width:1.4}
-.p-stator{fill:#b7c7db;stroke:#4f6b8f;stroke-width:1.4}
-.p-caliper{fill:#4f6b8f;stroke:#4f6b8f;stroke-width:1}
+.p-static{fill:#cce3f0;stroke:#0072b2;stroke-width:1.4}
+.p-stator{fill:#cce3f0;stroke:#0072b2;stroke-width:1.4}
+.p-caliper{fill:#0072b2;stroke:#0072b2;stroke-width:1}
 .p-pad{fill:#16202b}
-.p-copper{fill:#c0713a}
-.p-cool{fill:#5aa9e6;opacity:.75}
-.p-stop{fill:#4f6b8f}
-.p-rot{fill:#a9dcd4;stroke:#22897c;stroke-width:1.4}
-.p-magnet{fill:#b3394a}
-.p-ring{fill:#22897c;stroke:#22897c;stroke-width:1}
-.p-insul{fill:#f2e7c9;stroke:#22897c;stroke-width:1}
+.p-copper{fill:#e69f00}
+.p-cool{fill:#56b4e9;opacity:.75}
+.p-stop{fill:#0072b2}
+.p-rot{fill:#c2e8dc;stroke:#007a58;stroke-width:1.4}
+.p-magnet{fill:#d55e00}
+.p-ring{fill:#007a58;stroke:#007a58;stroke-width:1}
+.p-insul{fill:#f2e7c9;stroke:#007a58;stroke-width:1}
 .p-shield{fill:#e6e9ed;stroke:#566273;stroke-width:.8}
 .p-bearing{fill:#f4f6f9;stroke:#16202b;stroke-width:1.2}
 .p-ball{fill:#16202b}
-.p-rim{fill:#a9dcd4;stroke:#22897c;stroke-width:1.4}
+.p-rim{fill:#c2e8dc;stroke:#007a58;stroke-width:1.4}
 .p-bolt{fill:#16202b}
 .p-tyre{fill:#2c3138}
 .p-groove{fill:#f4f6f9}
 .p-knuckle{fill:#d7dbe0;stroke:#566273;stroke-width:1.2}
 .p-hatch{fill:url(#hatch)}
 .hatch-line{stroke:#566273;stroke-width:1}
-.p-cable{fill:none;stroke:#c0713a;stroke-width:2.2;stroke-dasharray:6 4}
-.p-coolline{fill:none;stroke:#5aa9e6;stroke-width:2.2;stroke-dasharray:6 4}
+.p-cable{fill:none;stroke:#e69f00;stroke-width:2.2;stroke-dasharray:6 4}
+.p-coolline{fill:none;stroke:#56b4e9;stroke-width:2.2;stroke-dasharray:6 4}
 .axis{stroke:#566273;stroke-width:1;stroke-dasharray:14 4 3 4}
 .l-line{fill:none;stroke:#16202b;stroke-width:1}
 .l-dot{fill:#16202b}
@@ -31,9 +31,9 @@
 .l-sub{font-family:"Source Serif 4", Georgia, "Times New Roman", serif;font-size:12.5px;fill:#566273}
 .dir{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:600;font-size:15px;fill:#566273;letter-spacing:.08em;text-transform:uppercase}
 .zone{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em}
-.zone-s{fill:#4f6b8f} .zone-r{fill:#22897c}
-.bracket-s{fill:none;stroke:#4f6b8f;stroke-width:1.6}
-.bracket-r{fill:none;stroke:#22897c;stroke-width:1.6}
+.zone-s{fill:#0072b2} .zone-r{fill:#007a58}
+.bracket-s{fill:none;stroke:#0072b2;stroke-width:1.6}
+.bracket-r{fill:none;stroke:#007a58;stroke-width:1.6}
 .l-line{fill:none;stroke:#16202b;stroke-width:1}.l-dot{fill:#16202b}.l-name{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:700;font-size:17px;fill:#16202b}.l-sub{font-family:"Source Serif 4", Georgia, "Times New Roman", serif;font-size:12.5px;fill:#566273}.dir{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:600;font-size:15px;fill:#566273;letter-spacing:.08em}.lg{font-family:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;font-weight:600;font-size:15px;fill:#16202b}.axis{stroke:#566273;stroke-width:1;stroke-dasharray:14 4 3 4}</style><rect width="960" height="840" fill="#f4f6f9"/><defs>
         <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="8" class="hatch-line"/>
@@ -156,7 +156,7 @@
 <circle cx="290" cy="240" r="2.6" class="l-dot"/>
 <polyline points="290,240 236,192 224,192" class="l-line"/>
 <text x="218" y="190" class="l-name" text-anchor="end">Car's hub carrier</text>
-<text x="218" y="206" class="l-sub" text-anchor="end">rear axle, unchanged; ~26 mm closer</text>
+<text x="218" y="206" class="l-sub" text-anchor="end">rear, unchanged; ~26 mm closer</text>
 <circle cx="311" cy="280" r="2.6" class="l-dot"/>
 <polyline points="311,280 236,234 224,234" class="l-line"/>
 <text x="218" y="232" class="l-name" text-anchor="end">Hub-carrier adapter</text>
@@ -168,11 +168,11 @@
 <circle cx="368" cy="300" r="2.6" class="l-dot"/>
 <polyline points="368,300 236,318 224,318" class="l-line"/>
 <text x="218" y="316" class="l-name" text-anchor="end">Cooled brake plates</text>
-<text x="218" y="332" class="l-sub" text-anchor="end">static, water-cooled, hydraulic piston</text>
+<text x="218" y="332" class="l-sub" text-anchor="end">static, cooled; hydraulic piston</text>
 <circle cx="290" cy="357" r="2.6" class="l-dot"/>
 <polyline points="290,357 236,360 224,360" class="l-line"/>
 <text x="218" y="358" class="l-name" text-anchor="end">Cables &amp; coolant</text>
 <text x="218" y="374" class="l-sub" text-anchor="end">through the hollow spindle</text>
       <text x="250" y="760" class="dir">◄ car side</text>
       <text x="530" y="760" class="dir">outside ►</text>
-    <g transform="translate(20,800)"><rect width="22" height="14" fill="#b7c7db" stroke="#4f6b8f"/><text x="30" y="12" class="lg">Static: bolted to the car</text><rect x="230" width="22" height="14" fill="#a9dcd4" stroke="#22897c"/><text x="260" y="12" class="lg">Rotating: turns with the wheel</text><rect x="500" width="22" height="14" fill="#c0713a"/><text x="530" y="12" class="lg">Copper windings</text><rect x="680" width="22" height="14" fill="#b3394a"/><text x="710" y="12" class="lg">Magnets</text></g><text x="20" y="832" class="l-sub">Evan in-wheel motor, half-section through the wheel axis, approx. to scale (mm), air gap exaggerated. Concept sketch, not an engineering design.</text></svg>
+    <g transform="translate(20,800)"><rect width="22" height="14" fill="#cce3f0" stroke="#0072b2"/><text x="30" y="12" class="lg">Static: bolted to the car</text><rect x="230" width="22" height="14" fill="#c2e8dc" stroke="#007a58"/><text x="260" y="12" class="lg">Rotating: turns with the wheel</text><rect x="500" width="22" height="14" fill="#e69f00"/><text x="530" y="12" class="lg">Copper windings</text><rect x="680" width="22" height="14" fill="#d55e00"/><text x="710" y="12" class="lg">Magnets</text></g><text x="20" y="832" class="l-sub">Evan in-wheel motor, half-section through the wheel axis, approx. to scale (mm), air gap exaggerated. Concept sketch, not an engineering design.</text></svg>

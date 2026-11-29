@@ -3,7 +3,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-S1, S2, S3 = "#257de0", "#f47230", "#00b894"
+S1, S2, S3 = "#0072B2", "#D55E00", "#009E73"  # Okabe-Ito blue, vermillion, bluish green
 TXT, TXT2, GRID = "#191919", "#666666", "#e3e3e3"
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": TXT2,
