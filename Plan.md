@@ -243,4 +243,4 @@ Sources: EVcreate blogs, I&W document, trade press (Nov 2026) — confirm with R
 ## Figures
 - docs/wheel-motor.svg — cutaway of the wheel unit (concept sketch, approx. to scale).
 - docs/cutaway/ — sources of the cutaway (gen.py, template.html, export_svg.py; see its README).
-- docs/paper/ — concept paper: evan_paper.tex, evan_paper.pdf, figures in fig/ (charts from make_figures.py; cutaway converted from the SVG).
+- docs/paper/ — concept paper: evan_paper.tex, evan_paper.pdf, figures in fig/ (charts from make_figures.py; cutaway converted from the SVG). Chapter 3 retraces the four-motor concept and its dropped ideas (A57); motor spec, braking, mass, performance, ride comfort and controls compare both layouts (A58).
