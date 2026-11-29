@@ -16,9 +16,13 @@
 \usepackage{amsmath}
 \usepackage{float}
 
-\usepackage{needspace}
+% Space check without the \penalty-100 of needspace: a new page only when the space is short.
+\makeatletter
+\newcommand{\needspace}[1]{\par\begingroup\dimen@=\dimexpr#1\relax
+  \ifdim\pagetotal>\z@ \ifdim\dimen@>\dimexpr\pagegoal-\pagetotal\relax \newpage\fi\fi\endgroup}
+\makeatother
 % Keep-with-next rule: a heading only starts on the current page if the first
-% paragraph after it fits completely on what is left of that page.
+% paragraph after it, or at least its first 6 lines, fits on what is left of that page.
 \newtoks\pendingheads
 \newdimen\pendinghd
 \newcommand{\Head}[2]{\pendingheads=\expandafter{\the\pendingheads #2}\advance\pendinghd by #1\baselineskip\relax}
@@ -31,11 +35,13 @@
   \the\pendingheads\global\pendingheads={}\global\pendinghd=0pt
   #1\par
   \begin{figure}[H]\centering\includegraphics[#2]{#3}\caption{#4}\label{#5}\end{figure}}
-% Section rule: a section starts on a new page if less than half a page is left.
-\newcommand{\SecBreak}{\needspace{0.5\textheight}}
+% Section rule: no forced break; the keep-with-next rule applies.
+\newcommand{\SecBreak}{}
 \newcommand{\FirstPar}[1]{%
   \setbox0=\vbox{\hsize=\linewidth\noindent\hspace*{\parindent}#1\par}%
-  \needspace{\dimexpr\ht0+\dp0+\pendinghd\relax}%
+  \dimen0=\dimexpr\ht0+\dp0\relax
+  \ifdim\dimen0>6\baselineskip \dimen0=6\baselineskip\fi
+  \needspace{\dimexpr\dimen0+\pendinghd\relax}%
   \the\pendingheads\global\pendingheads={}\global\pendinghd=0pt
   #1\par}
 \captionsetup{font=small,labelfont=bf}
@@ -45,7 +51,7 @@
 
 \title{\textbf{Evan: retrofitting passenger cars with a front e-axle\\and rear in-wheel motors}\\[4pt]\large Concept study}
 \author{Evan project}
-\newcommand{\DraftNo}{7}% incremented per publication round
+\newcommand{\DraftNo}{8}% incremented per publication round
 \date{29 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
