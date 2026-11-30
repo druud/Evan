@@ -31,3 +31,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 3: [A86] focused ultrasound through the air from speakers along the edges of the glass, with [A89] the energy peak formed by three or more cooperating speakers, added as the main ultrasonic helper; [A85] focusing bonded actuators through the glass kept as a remark (damping still limits it).
 - Wiper paper Draft 4: the cooperating edge speakers (A89) described as a phased array, each speaker itself a small phased array.
 - Wiper paper Draft 5 (A93): the same edge speakers steer nulls (anti-phase) towards cabin and surroundings; absorbers at the far edge; null depth measured in rig step 6.
+- Wiper paper Draft 6 (A94): no absorbers, everything active; curved glass (speaker height d^2/2R); FMVSS 104 read and summarised (A84).
