@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{18}% incremented per publication round
+\newcommand{\DraftNo}{19}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -73,6 +73,8 @@
 \begin{abstract}
 \noindent Can a car keep its windscreen free of water with less or no wiping? Our most feasible answer is a ring of small ultrasonic speakers along the edges of the glass, working as one phased array: their 40\unit{kHz} beams skim the outer surface and add up at a drop, which they unpin and herd towards the edge, while gravity and the car's airflow carry the water off. One camera at the mirror mount sees where the drops are and which of them respond, an FPGA recomputes the drive of every element each millisecond, and the system calibrates itself, so that the exact positions of its parts matter little. A low-hysteresis coating is the base layer; the car's own wiper and washer stay for dirt, snow and cloudbursts and for the law. The system can be fitted to existing cars as a kit, with its bottom speaker strip on a rail at the wiper pivots. A field model on a curved windscreen gives 154\unit{dB} at the focus at rated drive, 5\unit{dB} short of what a 1\unit{mm} drop on coated glass needs, a spot of about 1 by 4\unit{cm}, and every point of the glass in view of 11 to 27 speakers. We then retrace how we got there (we: the inventor, the AI tool that did most of the searching, calculating and drafting, and you, the reader): counting the water (about 4\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h} in heavy rain, so it must be moved, not boiled), weighing what pins a drop, and going through the candidates, from coatings, air blades and shaking to surface waves, atomisation, electrowetting and heating. The paper ends with the approval rules and a bench rig and test programme that measure what the models assume, above all how drops respond to the sound. All figures are estimates from simple models, with the assumptions stated.
 \end{abstract}
+
+\noindent\textbf{Use of this work.} Anyone may build, fit and sell the system described here, as a retrofit kit or fitted in the factory, without licence fees. We hold no patents on it, we will not seek any, and we will not assert any patent against anyone who builds, fits, sells or uses such a system (B57). We ask only that the design be mentioned, for example by citing this paper. The text and figures are licensed under CC BY 4.0, the scripts under the MIT licence.
 
 \tableofcontents
 

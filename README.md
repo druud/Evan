@@ -19,4 +19,6 @@ Labels like A10 mark options and decisions; `[A10]` marks where a label is intro
 ## Openness
 Evan does not patent its work. Everything here is published so it can be used, improved, and cannot be claimed by others later. See [LICENSE](LICENSE): CC BY 4.0 for documents and drawings, CERN-OHL-P v2 for hardware designs, MIT for code.
 
+For the windscreen system of docs/wiper (B57): anyone may build, fit and sell it, as a retrofit kit or fitted in the factory, without licence fees. We hold no patents on it, will not seek any, and will not assert any patent against anyone who builds, fits, sells or uses such a system. We ask only that the design be mentioned, for example by citing the paper.
+
 All figures are estimates from simple models or secondary sources, and the designs are concept sketches, not engineering designs.
