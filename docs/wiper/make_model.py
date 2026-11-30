@@ -1,5 +1,6 @@
 # Field model of focused 40 kHz ultrasound over a curved windscreen (A95): writes fig/model_*.pdf and prints the numbers used in the text.
 import math
+import os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -14,7 +15,7 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False,
     "lines.linewidth": 1.5, "pdf.fonttype": 42,
 })
-OUT = "fig/"
+OUT = os.environ.get("MODEL_OUT", "fig/")                     # figure directory; a variant run writes elsewhere
 META = {"CreationDate": None, "ModDate": None}
 
 # Constants
@@ -32,8 +33,8 @@ W, H = 1.5, 1.0                         # glass width and slant height, m
 BETA = math.radians(30)                 # inclination to the horizontal
 H_SPK = 0.06                            # height of the lower element row above the glass edge, m
 GAP = 0.02                              # distance of the speakers outside the glass edge, m
-SPK_STEP = 0.15                         # speaker spacing along the edges, m
-NX_E, NZ_E = 10, 5                      # elements per speaker along the edge and in height
+SPK_STEP = float(os.environ.get("MODEL_STEP", 0.15))       # speaker spacing along the edges, m
+NX_E, NZ_E = (int(x) for x in os.environ.get("MODEL_PANEL", "10x5").split("x"))   # elements per speaker along the edge and in height
 L_FOCUS_DB = 159.0                      # level needed at the focus on coated glass, 1 mm drop (sec:focus)
 GROUND = -1.1                           # ground height relative to the glass centre, m
 R_ZONE = 4.0                            # radius of the pedestrian zone around the glass centre, m
@@ -166,10 +167,10 @@ def nl_check(w):
     for sp in SPK_USED:
         m = ESPK[SEL] == sp
         msel = SEL.copy(); msel[SEL] = m
-        ray = SP[sp] + np.linspace(0, 1, N_RAY)[:, None] * (PF[0] - SP[sp])
+        ray = SP[sp] + np.linspace(0, 1, N_RAY)[1:, None] * (PF[0] - SP[sp])
         ds = np.linalg.norm(PF[0] - SP[sp]) / (N_RAY - 1)
         pk = np.sqrt(2) * np.abs(field(ray, w[m], msel, onglass=False))
-        sig = BETA_NL * K / (RHO_A * C_A ** 2) * pk[1:].sum() * ds
+        sig = BETA_NL * K / (RHO_A * C_A ** 2) * pk.sum() * ds
         c = gf[m] @ w[m]
         sigs.append(sig); contrib += c; contrib_nl += fund(sig) * c
     return np.array(sigs), db(contrib), db(contrib_nl)
