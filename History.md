@@ -37,3 +37,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 9 (B08): control chain from camera image to element drive (one matrix product, phase-only), FPGA at a 1 kHz base rhythm; drops unpinned and herded, gravity and airflow remove them.
 - Wiper paper Draft 10: push direction by speed (down and out at a standstill, up and out at speed, as a wiper moves water side- and downward), concentrations thinned out from their edge; self-learning controller kept as a later option.
 - Wiper paper Draft 11 (B17): camera loop only, no microphones; a drop in the focus shakes at the burst rate, which a 1000 frames-per-second camera sees; feed-forward from outside temperature and speed.
+- Wiper paper Draft 12: each camera image compared with the previous one; correlation of the differences with the jittered burst sequence picks out the drops that respond to the sound, per focus.

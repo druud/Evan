@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{11}% incremented per publication round
+\newcommand{\DraftNo}{12}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -378,7 +378,7 @@ Snow and ice & Heating and wiper; ultrasound off until the glass is clear \\
 
 The chain is light enough for a fast rhythm. With a base rhythm of 1\unit{kHz} the system acts on what it sees every millisecond:
 \begin{itemize}
-\item \textbf{Seeing:} a high-speed camera at 1000 frames per second, or an event camera that reports only changing pixels, follows the drops as they move (verify the sensors and their cost).
+\item \textbf{Seeing:} a high-speed camera at 1000 frames per second, or an event camera that reports only changing pixels, follows the drops as they move (verify the sensors and their cost). Each image is compared with the previous one: the difference shows only what changed, such as drops that moved, drops that shake and new drops arriving, and is cheap to compute; an event camera delivers such differences directly. The full wet map is updated more slowly, from the images themselves. Because the burst timing is jittered with a known sequence, correlating the differences with that sequence over a few milliseconds picks out the drops that respond to the sound and rejects raindrop impacts and road vibration; with a different sequence per focus, the camera also sees which focus moved which drop.
 \item \textbf{Computing:} for four targets, one frame takes about 1300 complex multiply-adds plus the distance and phase of each element to each target, about 1.3 million per second at 1\unit{kHz}: small for an FPGA.
 \item \textbf{Driving:} each element gets a square wave from a counter, with its phase in steps of 1/64 period (5.6$^\circ$, 1.6$^\circ$ rms error, which the field model allows for nulls of about 30--40\unit{dB}). A central FPGA computes the phases and sends them to driver chips on each speaker panel.
 \item \textbf{Sound travel:} the field needs up to about 2.5\unit{ms} to cross the glass and settle, so a new pattern acts two to three steps after it is computed.
