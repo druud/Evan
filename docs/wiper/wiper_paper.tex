@@ -62,16 +62,16 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcommand{\unit}[1]{\,\mbox{#1}}
 
-\title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
+\title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{15}% incremented per publication round
+\newcommand{\DraftNo}{16}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent Can a car keep its windscreen free of water without a wiper? This paper follows that question from first principles to the design of a test rig. We (the inventor, the AI tool that did most of the searching, calculating and drafting, and you, the reader) first count the water: in heavy rain a windscreen collects about 4\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h}. Evaporating that would take 10--40\unit{kW}, so any alternative must move the water, not boil it. We then weigh the forces that pin a drop to glass against gravity and air drag, and go through the candidates: water-repellent coatings, airflow and air blades, low-frequency shaking near the drops' own resonances, ultrasonic bending waves in the whole pane, surface acoustic waves at megahertz frequencies, focused ultrasound from a phased array of speakers along the edges that skims the glass, atomisation, electrowetting and heating. The simple models suggest that no single method clears a whole windscreen in all conditions. A combination looks feasible on paper: a low-hysteresis coating, the car's own airflow at speed, inaudible ultrasound focused onto the drops by a phased array of cooperating speakers along the edges of the glass, and a small wiper or washer kept for dirt and for the law. The second half of the paper designs a bench rig and a test programme to find out which parts of that combination work. All figures are estimates from simple models, with the assumptions stated; several key material values still have to be measured.
+\noindent Can a car keep its windscreen free of water with less or no wiping? Our most feasible answer is a ring of small ultrasonic speakers along the edges of the glass, working as one phased array: their 40\unit{kHz} beams skim the outer surface and add up at a drop, which they unpin and herd towards the edge, while gravity and the car's airflow carry the water off. One camera at the mirror mount sees where the drops are and which of them respond, an FPGA recomputes the drive of every element each millisecond, and the system calibrates itself, so that the exact positions of its parts matter little. A low-hysteresis coating is the base layer; the car's own wiper and washer stay for dirt, snow and cloudbursts and for the law. The system can be fitted to existing cars as a kit, with its bottom speaker strip on a rail at the wiper pivots. A field model on a curved windscreen gives 154\unit{dB} at the focus at rated drive, 5\unit{dB} short of what a 1\unit{mm} drop on coated glass needs, a spot of about 1 by 4\unit{cm}, and every point of the glass in view of 11 to 27 speakers. We then retrace how we got there (we: the inventor, the AI tool that did most of the searching, calculating and drafting, and you, the reader): counting the water (about 4\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h} in heavy rain, so it must be moved, not boiled), weighing what pins a drop, and going through the candidates, from coatings, air blades and shaking to surface waves, atomisation, electrowetting and heating. The paper ends with the approval rules and a bench rig and test programme that measure what the models assume, above all how drops respond to the sound. All figures are estimates from simple models, with the assumptions stated.
 \end{abstract}
 
 \tableofcontents
@@ -90,12 +90,57 @@ We set out to answer three questions:
 \item How can we test this cheaply and convincingly?
 \end{enumerate}
 
-This paper is written as a journey that we take together. ``We'' are the inventor, who set the direction and made the decisions; an AI tool, which did most of the searching, calculating and drafting; and you, the reader, invited to check the numbers, find the mistakes and build on the result. It is a side study of the Evan project, which converts existing cars to electric drive; the windscreen problem is the same for any car. Options and decisions carry the project's labels (for example A79) so that they can be traced in its plan and history.
+Section~\ref{sec:result} gives the answer first: the system that looks most feasible. Sections~\ref{sec:water} to~\ref{sec:design} then retrace the journey that led to it, including the paths we left; section~\ref{sec:approval} covers the rules and section~\ref{sec:rig} a test rig to check it all. This paper is written as a journey that we take together. ``We'' are the inventor, who set the direction and made the decisions; an AI tool, which did most of the searching, calculating and drafting; and you, the reader, invited to check the numbers, find the mistakes and build on the result. It is a side study of the Evan project, which converts existing cars to electric drive; the windscreen problem is the same for any car. Options and decisions carry the project's labels (for example A79) so that they can be traced in its plan and history.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{The result: the most feasible system}\label{sec:result}}
+\FirstPar{We start with where the journey ended, so that the reader knows what the rest of the paper leads to. The system that looks most feasible combines a few parts, each doing what it does best:}
+\begin{enumerate}
+\item \textbf{A low-hysteresis coating} on the outer glass as the base layer: it lowers the force that pins a drop, and with it everything else (sections~\ref{sec:pinning} and~\ref{sec:candidates}).
+\item \textbf{The car's airflow}, which removes most of the water above about 60\unit{km/h} for free (Figure~\ref{fig:shedding}).
+\item \textbf{Edge speakers as one phased array.} About 34 small speakers along all four edges of the glass, each a panel of 10 by 3 elements at 40\unit{kHz}, 6--7\unit{cm} above the glass. Their beams skim the outer surface and add up at a drop; only the speakers whose beams run in the chosen push direction are used for a focus. In the field model every point of the glass is in view of 11 to 27 speakers, a focus reaches 154\unit{dB} at rated drive, 5.4\unit{dB} short of the 159\unit{dB} that a 1\unit{mm} drop on coated glass needs, and the spot is 9 by 40\unit{mm} (sections~\ref{sec:focus} and~\ref{sec:model}). The sound never enters the glass, so the laminate's damping does not matter.
+\item \textbf{One camera at the mirror mount}, focused on the glass, at 1000 frames per second. Per frame only the row and column sums and a thumbnail of the change since the previous frame are needed; correlating them with each focus's jittered burst sequence shows which drops respond to which focus (sections~\ref{sec:detect} and~\ref{sec:control}).
+\item \textbf{An FPGA at a 1\unit{kHz} rhythm} that picks the largest concentrations of water, gives each a push direction (down and out at a standstill and in town, up and out at speed) and computes the phase of every element in one matrix product, about 1.3 million multiply-adds per second (section~\ref{sec:control}). The sound thins out each concentration from its edge and herds the drops; gravity and the airflow remove them.
+\item \textbf{Self-calibration}: the camera loop fits the positions of speakers and camera and learns a phase correction per element, so that a kit needs no exact fitting (section~\ref{sec:selfcal}).
+\item \textbf{Quiet surroundings}: the same speakers steer nulls towards chosen points, such as heads, and send the remaining energy upwards and away (section~\ref{sec:focus}).
+\item \textbf{The car's wiper and washer as partner}, for what the sound cannot do (below).
+\end{enumerate}
+
+What the system does not do, or not yet: it does not clear dirt, snow, ice or a cloudburst, which stay with the wiper; the drive gap of about 5\unit{dB} must be closed by more elements or a better coating; exposure to the ultrasound must be checked for people and animals; and above all, how fast drops move under the focus has not been measured. That is what the test rig of section~\ref{sec:rig} is for.
+
+\Head{2.5}{\subsection{The wiper as partner}\label{sec:partner}}
+\FirstPar{The wiper stays (B19), but placed so that it does not get in the way of the sound, and so that it does the work the sound cannot do:}
+\begin{itemize}
+\item \textbf{Parked under the bonnet rim.} At rest the arms and blades lie below the rear edge of the bonnet, out of sight and out of the airflow, as concealed wipers on many cars do (verify the space on a given car). Nothing lies on the glass to block the beams.
+\item \textbf{Speakers above the wiper.} The bottom row of speakers is mounted slightly above the glass, free from it, on a strip carried by the body at the cowl, so that the arms and blades pass underneath when the wiper runs. This also helps the sound: the higher a speaker sits, the further it reaches over the curved glass, $\sqrt{2Rh}$, from 0.77\unit{m} at 6\unit{cm} to 0.89\unit{m} at 8\unit{cm} for $R = 5\unit{m}$. The strip must stay below the driver's field of view and meet the pedestrian-impact rules for the area around the cowl (to check).
+\item \textbf{The wiper's work.} Dirt, insects, snow, ice and cloudbursts, where the sound cannot keep up; together with the washer. It can run rarely and slowly, which saves the blade.
+\item \textbf{The rules.} The wiper remains the power-driven wiping system that FMVSS~104 requires, with its speeds and wiped area~\cite{fmvss104}; the rule asks for the system, not for its use, so the sound can do most of the work without a change in the rules.
+\end{itemize}
+
+\Head{2.5}{\subsection{As a kit}\label{sec:kit}}
+\FirstPar{The system can also be fitted to an existing car, as an after-market kit (B22). The car keeps its own wiper and washer, in their normal park position; the kit adds the sound on top, as an assistance function (section~\ref{sec:approval}).}
+\begin{itemize}
+\item \textbf{Contents.} The raised bottom strip of speakers; panels for the pillars and the roof edge on clip or adhesive mounts; a camera at the mirror mount; an FPGA box on the 12\unit{V} supply; the coating for the glass.
+\item \textbf{Bottom rail (B34).} The bottom strip sits on a rail anchored at the wiper pivots: not on the shafts, which turn, but clamped under the fixed pivot nuts where the pivots pass through the cowl, below the arm hubs. These are two rigid points that every car already has, so nothing needs to be drilled. Clips on the cowl panel support the rail between the pivots, and act as the second anchor on cars with a single wiper. The arms sweep over the rail; whether they clear it, with the bottom row 6 to 7\unit{cm} above the glass, is to be checked per car.
+\item \textbf{Which cars.} The easiest cars are those whose wiper already parks below the rear edge of the bonnet, so that at rest little or nothing lies on the glass. On other cars the parked blade shades the beams only close to itself.
+\item \textbf{Fitting.} After mounting, a calibration drive with the washer: the system learns where its parts are (section~\ref{sec:selfcal}), so they need not be placed exactly.
+\item \textbf{Approval.} As an accessory, to be checked per country (in the Netherlands with the RDW); the car's own wiper remains the required system.
+\end{itemize}
+
+\Head{2.5}{\subsection{Where it could go first}\label{sec:first}}
+\FirstPar{Some windows are easier than a windscreen and could carry the technology first:}
+\begin{itemize}
+\item \textbf{Sensor windows} for cameras and lidar: small, flat, often not laminated, and out of reach of wipers.
+\item \textbf{Rear windows and side mirrors}: no wiper rule for the mirror glass; the rear window is a single tempered pane with less damping.
+\item \textbf{Retrofit:} the kit of section~\ref{sec:kit}, which reduces wiper use; this fits the conversion approach of the Evan project.
+\item \textbf{Helmets and visors}, which one of the patents also mentions~\cite{echo1}, and windows of buses, trains and boats.
+\end{itemize}
 
 %-------------------------------------------------------------
 \SecBreak
 \Head{3.5}{\section{How much water?}\label{sec:water}}
-\FirstPar{We start by counting. Rain is described by its rate $R$ in millimetres per hour and by its drop sizes. The Marshall--Palmer distribution gives the number of drops per diameter as $N(D)=N_0\,e^{-\Lambda D}$ with $N_0=8000$\unit{m$^{-3}$\,mm$^{-1}$} and $\Lambda=4.1\,R^{-0.21}$\unit{mm$^{-1}$}~\cite{wpdsd}. Integrating the drop volumes gives the liquid water content of the air:
+\FirstPar{Here the journey starts. We start by counting. Rain is described by its rate $R$ in millimetres per hour and by its drop sizes. The Marshall--Palmer distribution gives the number of drops per diameter as $N(D)=N_0\,e^{-\Lambda D}$ with $N_0=8000$\unit{m$^{-3}$\,mm$^{-1}$} and $\Lambda=4.1\,R^{-0.21}$\unit{mm$^{-1}$}~\cite{wpdsd}. Integrating the drop volumes gives the liquid water content of the air:
 \[
   M_\ell = \rho_w\,\frac{\pi N_0}{\Lambda^4},
 \]
@@ -393,34 +438,6 @@ With such a loop the sound does not have to carry the water off the glass. It th
 \item \textbf{Fine correction.} On top of the fitted model, a phase correction per element is learned by small phase dithers, as adaptive optics does: a dither that makes the drops in the focus shake more is kept. This takes care of the spread between elements, temperature and mounts that shift, and keeps running in use.
 \end{itemize}
 Both layers need only the camera, and the projections of section~\ref{sec:control} carry enough data for them.
-
-\Head{2.5}{\subsection{The wiper as partner}\label{sec:partner}}
-\FirstPar{The wiper stays (B19), but placed so that it does not get in the way of the sound, and so that it does the work the sound cannot do:}
-\begin{itemize}
-\item \textbf{Parked under the bonnet rim.} At rest the arms and blades lie below the rear edge of the bonnet, out of sight and out of the airflow, as concealed wipers on many cars do (verify the space on a given car). Nothing lies on the glass to block the beams.
-\item \textbf{Speakers above the wiper.} The bottom row of speakers is mounted slightly above the glass, free from it, on a strip carried by the body at the cowl, so that the arms and blades pass underneath when the wiper runs. This also helps the sound: the higher a speaker sits, the further it reaches over the curved glass, $\sqrt{2Rh}$, from 0.77\unit{m} at 6\unit{cm} to 0.89\unit{m} at 8\unit{cm} for $R = 5\unit{m}$. The strip must stay below the driver's field of view and meet the pedestrian-impact rules for the area around the cowl (to check).
-\item \textbf{The wiper's work.} Dirt, insects, snow, ice and cloudbursts, where the sound cannot keep up; together with the washer. It can run rarely and slowly, which saves the blade.
-\item \textbf{The rules.} The wiper remains the power-driven wiping system that FMVSS~104 requires, with its speeds and wiped area~\cite{fmvss104}; the rule asks for the system, not for its use, so the sound can do most of the work without a change in the rules.
-\end{itemize}
-
-\Head{2.5}{\subsection{As a kit}\label{sec:kit}}
-\FirstPar{The system can also be fitted to an existing car, as an after-market kit (B22). The car keeps its own wiper and washer, in their normal park position; the kit adds the sound on top, as an assistance function (section~\ref{sec:approval}).}
-\begin{itemize}
-\item \textbf{Contents.} The raised bottom strip of speakers; panels for the pillars and the roof edge on clip or adhesive mounts; a camera at the mirror mount; an FPGA box on the 12\unit{V} supply; the coating for the glass.
-\item \textbf{Bottom rail (B34).} The bottom strip sits on a rail anchored at the wiper pivots: not on the shafts, which turn, but clamped under the fixed pivot nuts where the pivots pass through the cowl, below the arm hubs. These are two rigid points that every car already has, so nothing needs to be drilled. Clips on the cowl panel support the rail between the pivots, and act as the second anchor on cars with a single wiper. The arms sweep over the rail; whether they clear it, with the bottom row 6 to 7\unit{cm} above the glass, is to be checked per car.
-\item \textbf{Which cars.} The easiest cars are those whose wiper already parks below the rear edge of the bonnet, so that at rest little or nothing lies on the glass. On other cars the parked blade shades the beams only close to itself.
-\item \textbf{Fitting.} After mounting, a calibration drive with the washer: the system learns where its parts are (section~\ref{sec:selfcal}), so they need not be placed exactly.
-\item \textbf{Approval.} As an accessory, to be checked per country (in the Netherlands with the RDW); the car's own wiper remains the required system.
-\end{itemize}
-
-\Head{2.5}{\subsection{Where it could go first}}
-\FirstPar{Some windows are easier than a windscreen and could carry the technology first:}
-\begin{itemize}
-\item \textbf{Sensor windows} for cameras and lidar: small, flat, often not laminated, and out of reach of wipers.
-\item \textbf{Rear windows and side mirrors}: no wiper rule for the mirror glass; the rear window is a single tempered pane with less damping.
-\item \textbf{Retrofit:} the kit of section~\ref{sec:kit}, which reduces wiper use; this fits the conversion approach of the Evan project.
-\item \textbf{Helmets and visors}, which one of the patents also mentions~\cite{echo1}, and windows of buses, trains and boats.
-\end{itemize}
 
 %-------------------------------------------------------------
 \SecBreak
