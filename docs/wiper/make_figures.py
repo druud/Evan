@@ -243,3 +243,26 @@ ax.set_xlabel("Position across the windscreen height (m)"); ax.set_ylabel("Ampli
 ax.legend(frameon=False, fontsize=8, loc="upper center")
 style_title(ax, "28 kHz, actuators along top and bottom edges")
 fig.tight_layout(); fig.savefig(OUT + "layout.pdf"); plt.close(fig)
+
+
+# ---- focused ultrasound through the air (A86): N cooperating speakers, grazing along the glass
+def focus_level(d, ta, tr):         # SPL (dB re 20 uPa) at the focus that pushes a drop along the glass
+    Fr, V, A = retention(d, ta, tr)
+    I = Fr * C_A / (2 * A)          # full reflection at the drop
+    return 20 * math.log10(math.sqrt(I * RHO_A * C_A) / 20e-6), I
+for name, (ta, tr) in SURF.items():
+    L, I = focus_level(1e-3, ta, tr)
+    print(f"focus {name}: 1 mm drop {L:.0f} dB ({I/1e4:.2f} W/cm2); per speaker N=3/6/12: "
+          + "/".join(f"{L - 20*math.log10(n):.0f}" for n in (3, 6, 12)) + " dB")
+print(f"40 kHz: wavelength {C_A/40e3*1e3:.1f} mm, crossed-beam spot ~{C_A/40e3/2*1e3:.1f} mm")
+fig, ax = plt.subplots(figsize=(5.4, 3.0))
+ns = list(range(1, 17))
+for (name, (ta, tr)), c in zip(SURF.items(), (S2, S1, S3)):
+    L, _ = focus_level(1e-3, ta, tr)
+    ax.plot(ns, [L - 20 * math.log10(n) for n in ns], color=c, marker="o", ms=3, label=name)
+ax.axvline(3, color=TXT2, lw=0.8, ls=(0, (3, 3)))
+ax.set_xlim(1, 16); ax.set_ylim(120, 170)
+ax.set_xlabel("Number of cooperating speakers"); ax.set_ylabel("Level each speaker adds at the focus (dB)")
+ax.legend(frameon=False, fontsize=8, loc="upper right")
+style_title(ax, "Pushing a 1 mm drop along the glass with 40 kHz from the edges")
+fig.tight_layout(); fig.savefig(OUT + "focus.pdf"); plt.close(fig)

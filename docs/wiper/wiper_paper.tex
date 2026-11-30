@@ -64,14 +64,14 @@
 
 \title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{2}% incremented per publication round
+\newcommand{\DraftNo}{3}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent Can a car keep its windscreen free of water without a wiper? This paper follows that question from first principles to the design of a test rig. We (the inventor, the AI tool that did most of the searching, calculating and drafting, and you, the reader) first count the water: in heavy rain a windscreen collects about 4\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h}. Evaporating that would take 10--40\unit{kW}, so any alternative must move the water, not boil it. We then weigh the forces that pin a drop to glass against gravity and air drag, and go through the candidates: water-repellent coatings, airflow and air blades, low-frequency shaking near the drops' own resonances, ultrasonic bending waves in the whole pane, surface acoustic waves at megahertz frequencies, atomisation, electrowetting and heating. The simple models suggest that no single method clears a whole windscreen in all conditions. A combination looks feasible on paper: a low-hysteresis coating, the car's own airflow at speed, inaudible ultrasonic waves from actuators hidden in the black edge band, and a small wiper or washer kept for dirt and for the law. The second half of the paper designs a bench rig and a test programme to find out which parts of that combination work. All figures are estimates from simple models, with the assumptions stated; several key material values still have to be measured.
+\noindent Can a car keep its windscreen free of water without a wiper? This paper follows that question from first principles to the design of a test rig. We (the inventor, the AI tool that did most of the searching, calculating and drafting, and you, the reader) first count the water: in heavy rain a windscreen collects about 4\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h}. Evaporating that would take 10--40\unit{kW}, so any alternative must move the water, not boil it. We then weigh the forces that pin a drop to glass against gravity and air drag, and go through the candidates: water-repellent coatings, airflow and air blades, low-frequency shaking near the drops' own resonances, ultrasonic bending waves in the whole pane, surface acoustic waves at megahertz frequencies, focused ultrasound from speakers along the edges that skims the glass, atomisation, electrowetting and heating. The simple models suggest that no single method clears a whole windscreen in all conditions. A combination looks feasible on paper: a low-hysteresis coating, the car's own airflow at speed, inaudible ultrasound focused onto the drops by several cooperating speakers along the edges of the glass, and a small wiper or washer kept for dirt and for the law. The second half of the paper designs a bench rig and a test programme to find out which parts of that combination work. All figures are estimates from simple models, with the assumptions stated; several key material values still have to be measured.
 \end{abstract}
 
 \tableofcontents
@@ -201,12 +201,51 @@ Acceleration & Displacement & Power lost in the glass & Sound power into the cab
 \end{tabular}
 \end{table}
 
+Driving the bonded actuators as a phased array, with delays learned by recording a test pulse (time reversal), would focus the bending waves on one spot and raise the local amplitude in short bursts [A85]. It does not help against damping, though: the energy still has to cross up to half a metre of laminate.
+
 Two questions remain open. The first is whether such vibration moves drops at all. A millimetre drop resonates at a few hundred hertz and hardly follows a 28\unit{kHz} motion as a whole; what it does feel is a vibrating contact line, which is known to lower the effective hysteresis, and a standing-wave pattern that may herd drops onto node lines where they merge into larger drops that gravity and air can shed. Small camera lenses show that it can work: lenses of 10--40\unit{mm} diameter and 0.5--2\unit{mm} thickness are vibrated at one of their own resonances, usually between 20 and 100\unit{kHz}, and the high acceleration expels the water; the drive sweeps a few kilohertz around the resonance because water shifts it, and alternating two modes removes the dead spots of a single standing wave~\cite{ti}. How strong these effects are on a large laminated windscreen is exactly what the rig has to show. The second is the cabin: above the coincidence frequency the glass radiates efficiently, and Table~\ref{tab:us} shows that strong ultrasonic driving puts 90--110\unit{dB} of airborne ultrasound into the cabin. Exposure limits for airborne ultrasound, and the hearing of children and pets, need checking before any road test.
 
 \Head{2.5}{\subsection{Surface acoustic waves}}
 \FirstPar{At megahertz frequencies the wavelength in glass becomes comparable with the thickness of one ply, and the waves run along the surface. Patents by one developer describe transducers on the windscreen edge driven at 0.4--1.5\unit{MHz} or 0.5--5\unit{MHz}, with Rayleigh waves above about 2.5\unit{MHz}, Lamb waves at about 1--2.5\unit{MHz} and plate waves below 1\unit{MHz} in 3\unit{mm} glass~\cite{echo1,echo2,echo3}. When such a wave reaches a drop it leaks into the water at the Rayleigh angle, drives streaming inside the drop and pushes it along~\cite{echo3}; at high power it atomises the drop. With a surface-wave speed of 3420\unit{m/s} on windscreen glass~\cite{ius2019} (our model gives 3140\unit{m/s} from the assumed Poisson's ratio) that angle is about 26$^\circ$ from the normal. Glass is not piezoelectric, so the waves are launched by bonded transducers or wedges rather than by electrodes on the glass~\cite{wpsaw}. A group at Tokyo Institute of Technology with SUBARU used a wedge of PPS polymer, chosen for its low losses, at an angle of 45$^\circ$ and 1.67--2.5\unit{MHz}, and removed water drops from the wave's path on laminated windscreen glass~\cite{ius2019}. Above about 1.6\unit{MHz} the wavelength is shorter than the 2\unit{mm} outer ply, so the wave stays in that ply and does not lose its energy in the interlayer: the surface wave sidesteps the damping problem that limits the bending waves.}
 
 This works well on small windows: camera covers with surface-wave cleaning have been demonstrated and tested on cars~\cite{jmm2021,mdpi2026}. On a whole windscreen the momentum budget is the limit. A sound wave absorbed by a drop pushes it with at most $P/c_w$, so holding a 1\unit{mm} drop against its pinning force takes about 40--50\unit{mW} of absorbed power on untreated or ordinarily coated glass and 2.5\unit{mW} on a superhydrophobic one. A windscreen in rain carries thousands to tens of thousands of such drops, which gives tens of watts to kilowatts, before the losses on the way from the transducer. Surface waves therefore suit sensor windows and small zones of the windscreen, such as the camera area behind the mirror, not the whole glass. Texas Instruments draws the same line from the electronics side: surface waves need higher frequencies and several actuators per pane, but work better than direct vibration on larger and rectangular panes such as lidar windows~\cite{ti}.
+
+\Head{2.5}{\subsection{Focused ultrasound through the air}\label{sec:focus}}
+\FirstPar{The inventor's idea takes a lesson from medicine. A lithotripter crushes a kidney stone by focusing shock waves from outside the body on one point: the waves pass the tissue harmlessly and add up only at the stone. In the same way, ultrasonic speakers along the edges of the windscreen, outside the glass, can aim beams that skim along the outer surface and cross at a drop [A86]. The energy peak is the result of three or more speakers together [A89]: with $N$ speakers whose waves arrive in phase, the pressures add, so each speaker only needs $1/N$ of the pressure at the focus, $20\log_{10}N$ decibels less (9.5\unit{dB} for three, 21.6\unit{dB} for twelve). Away from the focus the beams do not add, and the level is much lower.}
+
+Sound in air pushes a water drop hard, because water reflects almost all of it. A beam of intensity $I$ striking a drop with frontal area $A_f$ pushes it with about $2IA_f/c_a$, along the beam, so along the glass. Setting that equal to the pinning force of section~\ref{sec:pinning} gives the level needed at the focus:
+\begin{table}[H]
+\centering
+\caption{Focused 40\unit{kHz} ultrasound in air that pushes a 1\unit{mm} drop along the glass (gravity left out), and the level each of $N$ cooperating speakers adds at the focus.}
+\label{tab:focus}
+\begin{tabular}{lrrrrr}
+\toprule
+Surface & Intensity & Level at focus & $N=3$ & $N=6$ & $N=12$ \\
+\midrule
+Untreated glass & 1.36\unit{W/cm$^2$} & 161\unit{dB} & 152\unit{dB} & 146\unit{dB} & 140\unit{dB} \\
+Hydrophobic coating & 0.74\unit{W/cm$^2$} & 159\unit{dB} & 149\unit{dB} & 143\unit{dB} & 137\unit{dB} \\
+Superhydrophobic & 0.04\unit{W/cm$^2$} & 146\unit{dB} & 136\unit{dB} & 130\unit{dB} & 124\unit{dB} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\KeepFig{Figure~\ref{fig:focus} shows the same as a function of the number of speakers. The sound power at the focus is small: about 1--2\unit{W} in a spot of a square centimetre or two. What is hard is the level: 150\unit{dB} at a metre from each speaker is far beyond a single small 40\unit{kHz} transducer, so each ``speaker'' is itself an array of many elements, to be sized on the rig. A good coating lowers the need by 10--20\unit{dB} and is part of the scheme.}{width=0.85\textwidth}{fig/focus.pdf}{Sound level that each of $N$ cooperating 40\unit{kHz} speakers must add at the focus to push a 1\unit{mm} drop along the glass, for three assumed surfaces. Dashed: three speakers, the minimum of the scheme. Colours: Okabe--Ito palette.}{fig:focus}
+
+The scheme has strong points:
+\begin{itemize}
+\item \textbf{No damping problem:} the sound never enters the glass, so the laminate does not matter, and the same speakers can serve side windows, mirrors and camera windows.
+\item \textbf{The push runs along the glass}, in a direction the controller chooses: upwards and sideways at speed, where the airflow helps, and downwards and sideways at a standstill, where gravity helps. That calls for speakers at the bottom edge and along the pillars, and perhaps at the roof edge.
+\item \textbf{Fine aim:} beams crossing from different directions make a spot of about half a wavelength, 4\unit{mm} at 40\unit{kHz}, so single drops can be picked off; the camera behind the mirror (or a rain sensor) can tell the controller where they are.
+\item \textbf{Retrofit:} the speakers mount on the body around the glass, which suits the conversion approach of the Evan project.
+\end{itemize}
+
+And it has its own problems:
+\begin{itemize}
+\item \textbf{Same side only:} speakers on opposite sides would form standing waves that trap drops at their nodes, as in acoustic levitation, instead of pushing them; that is useful only to herd drops together.
+\item \textbf{Speed of clearing:} one 4\unit{mm} spot at a time is slow on 1.5\unit{m$^2$}. A row of foci swept up or down the glass, an ``acoustic wiper'', clears faster but splits the energy: $k$ foci cost $10\log_{10}k$ decibels each. The scheme fits small drops, drizzle and the last drops after the airflow has done most of the work, not a cloudburst.
+\item \textbf{Wind and rain:} the airflow over the glass carries the sound along (at 30\unit{m/s} about a tenth of the speed of sound), so the delays must follow the car's speed; drops in the air scatter the beams.
+\item \textbf{People and animals:} about 150--160\unit{dB} of ultrasound at the focus, beams that continue past it, and any audible by-products need checking against exposure limits for people outside and inside the car, and for animals that hear 40\unit{kHz}; the losses of 40\unit{kHz} sound over a metre or two of air have to be measured too.
+\end{itemize}
 
 \Head{2.5}{\subsection{Atomisation}}
 \FirstPar{Turning drops into a fine mist that the air carries away needs little energy in principle: the new surface of a 5\unit{$\mu$m} mist takes about 86\unit{J/kg}, against 2.26\unit{MJ/kg} to evaporate the same water. Real atomisers are far less efficient, and the mist must still be carried off, so atomisation helps against the last thin film and small drops rather than against heavy rain. The patents above aim at it at megahertz frequencies~\cite{echo2}; their power figures still have to be found.}
@@ -232,6 +271,7 @@ Air blade & low speed and standstill & 50--160\unit{W} air & jet range, noise \\
 Low-frequency shaking & parked car, short bursts & small & 80--100\unit{dB} of audible noise \\
 Ultrasonic bending waves & helping the above & 0.4--200\unit{W}, set by the laminate's damping & effect on drops unproven; cabin ultrasound \\
 Surface acoustic waves & sensor windows, camera zone & mW per drop & scale to a whole windscreen \\
+Focused ultrasound in air & small drops, drizzle, any window & 1--2\unit{W} at the focus & 150\unit{dB} per speaker; clearing speed; exposure \\
 Atomisation & thin films, small drops & unknown & efficiency \\
 Electrowetting & small windows & small & durable transparent electrodes \\
 Heating & ice and mist & hundreds of W & cannot clear rain \\
@@ -246,7 +286,7 @@ Heating & ice and mist & hundreds of W & cannot clear rain \\
 \begin{enumerate}
 \item \textbf{A low-hysteresis coating} on the outer glass, renewed at service intervals, as the base layer.
 \item \textbf{The car's airflow} for most of the water above about 60\unit{km/h}.
-\item \textbf{Ultrasonic actuators} (about 28--40\unit{kHz}) in the black ceramic band along the edges, outside the driver's view, to unpin small drops and herd them together at all speeds, at a few watts if the laminate's damping is low enough (section~\ref{sec:design}).
+\item \textbf{Focused ultrasound from three or more cooperating speakers} along the bottom edge and the pillars (section~\ref{sec:focus}), to push small drops off at all speeds [A86, A89]. Bonded actuators in the black band (section~\ref{sec:design}) remain the alternative if the laminate's damping turns out low.
 \item \textbf{An air blade or short low-frequency bursts} for standstill and slow traffic; the rig decides which.
 \item \textbf{A surface-wave zone} in front of the cameras behind the mirror.
 \item \textbf{A small wiper and the washer}, kept for dirt, insects, snow and the approval rules, and used far less often, so that the blade lasts longer and the car is quieter.
@@ -302,9 +342,9 @@ This gives the design rules for the ultrasonic part:
 Situation & Mode \\
 \midrule
 Parked, before driving off & Short low-frequency bursts or air blade, then ultrasound; wiper if the glass stays wet \\
-Standstill and town, 0--50\unit{km/h} & Ultrasound continuously in rain; air blade if fitted; wiper on demand \\
-Rural and motorway, above about 60\unit{km/h} & Airflow does most of the work; ultrasound at low power for small drops \\
-Drizzle and spray from other cars & Ultrasound with frequency sweep; surface-wave zone for the camera \\
+Standstill and town, 0--50\unit{km/h} & Focused ultrasound pushing drops down and sideways; air blade if fitted; wiper on demand \\
+Rural and motorway, above about 60\unit{km/h} & Airflow does most of the work; focused ultrasound picks off the small drops, pushing up and sideways \\
+Drizzle and spray from other cars & Focused ultrasound as a sweeping row of foci; surface-wave zone for the camera \\
 Dirt, insects, salt & Washer fluid with ultrasound, then wiper \\
 Snow and ice & Heating and wiper; ultrasound off until the glass is clear \\
 \bottomrule
@@ -343,7 +383,7 @@ For this study that leads to three points:
 \Head{2.5}{\subsection{Parts}}
 \begin{itemize}
 \item \textbf{Glass:} two or three used windscreens of one large model (for example the Grand Espace~IV of the Evan study), one left untreated and one coated; offcuts of the same glass for small-sample tests.
-\item \textbf{Actuators:} bolt-clamped (Langevin) ultrasonic transducers of 28 and 40\unit{kHz} as used in ultrasonic cleaning baths, and piezoceramic discs and patches, bonded with epoxy in the black band; two electrodynamic exciters as used for glass loudspeakers, for 40--1000\unit{Hz}; later one megahertz wedge transducer for a camera zone.
+\item \textbf{Actuators:} bolt-clamped (Langevin) ultrasonic transducers of 28 and 40\unit{kHz} as used in ultrasonic cleaning baths, and piezoceramic discs and patches, bonded with epoxy in the black band; two electrodynamic exciters as used for glass loudspeakers, for 40--1000\unit{Hz}; later one megahertz wedge transducer for a camera zone. For the focused scheme: three to eight small 40\unit{kHz} phased-array panels on stands at the bottom edge and pillar positions, driven by one multichannel controller.
 \item \textbf{Drive:} signal generator, a frequency-tracking ultrasonic driver per transducer group, and an audio amplifier for the exciters; voltage and current logged to give electrical power.
 \item \textbf{Rain:} a row of spray nozzles on a manifold with a flow meter, calibrated with collection trays to 1, 5, 20 and 50\unit{mm/h}; a fine-mist nozzle for drizzle; a syringe pump for single drops of known size.
 \item \textbf{Air:} a centrifugal blower with a flat duct over part of the glass width, up to about 30\unit{m/s} (about 110\unit{km/h}); an anemometer for the speed profile above the glass.
@@ -363,16 +403,17 @@ Step & Content and result \\
 2. Air & Shedding speed of single drops against drop size with the blower; gives $k_u$. \\
 3. Vibration field & Frequency sweeps 40\unit{Hz}--100\unit{kHz}: modes, damping (loss factor) at 0, 20 and 40\unit{$^\circ$C}, acceleration maps per actuator layout; electrical power. \\
 4. Drops under vibration & Single drops, then sprayed fields: threshold acceleration for unpinning against frequency and surface; herding and merging on node lines; the effect of frequency sweeping. \\
-5. Noise & Audible and ultrasonic sound pressure at the driver's head for each mode of operation. \\
-6. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and actuation (wiper as reference). \\
-7. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration. \\
-8. Endurance & Hours of operation: bond and transducer temperature, coating wear, glass integrity. \\
-9. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds. \\
+5. Focused ultrasound & Level at the focus against the number of panels (probe microphone at the glass); push on single drops against level and surface; spot size; clearing rate with one focus and with a sweeping row; sound level outside the focus and 1--2\unit{m} away. \\
+6. Noise & Audible and ultrasonic sound pressure at the driver's head and outside the car for each mode of operation. \\
+7. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and actuation (wiper as reference). \\
+8. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration. \\
+9. Endurance & Hours of operation: bond and transducer temperature, coating wear, glass integrity. \\
+10. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Steps 1--5 need only small parts of the rig and give the numbers that decide whether the rest is worth doing. If step~4 shows that ultrasonic bending waves do not unpin drops at affordable accelerations (Table~\ref{tab:us}), the combination falls back on coating, air and a wiper used less often, and the rig still yields a measured basis for that.
+Steps 1--6 need only small parts of the rig and give the numbers that decide whether the rest is worth doing. If steps~4 and~5 show that neither bending waves (Table~\ref{tab:us}) nor focused ultrasound (Table~\ref{tab:focus}) move drops at affordable levels, the combination falls back on coating, air and a wiper used less often, and the rig still yields a measured basis for that.
 
 \Head{2.5}{\subsection{What counts as success}}
 \FirstPar{We set the targets before measuring, so that the results cannot shift them:}
@@ -389,7 +430,8 @@ Steps 1--5 need only small parts of the rig and give the numbers that decide whe
 \begin{enumerate}
 \item \textbf{Drop response to ultrasound}: the central unknown; the simple models cannot predict it.
 \item \textbf{Material values}: contact angles and hysteresis of real coated glass, and the loss factor of the laminate over temperature, are assumptions.
-\item \textbf{Cabin ultrasound}: exposure limits and effects on children and pets must be checked before road tests.
+\item \textbf{Ultrasound exposure}: limits and effects on people inside and outside the car, children and animals, for both the bonded and the focused schemes, must be checked before road tests.
+\item \textbf{Focused-array level}: whether arrays small enough for a car reach about 150\unit{dB} each at a metre.
 \item \textbf{Glass and bonds}: long-term vibration of a laminated, bonded safety part; the windscreen is also a structural part of many car bodies.
 \item \textbf{Dirt, snow and ice}: probably beyond the new methods; a wiper or washer stays.
 \item \textbf{Rules}: the approval texts must be read; a wiperless car needs new performance-based rules.
@@ -397,7 +439,7 @@ Steps 1--5 need only small parts of the rig and give the numbers that decide whe
 \item \textbf{Sources}: several references below were seen only through search summaries and still have to be read.
 \end{enumerate}
 
-This is where our second journey stands after its first day: the physics rules out evaporation, makes the car's own airflow and a good coating the workhorses, and leaves ultrasound as the promising but unproven helper. The rig is designed to settle that question with a few weeks of measurements.
+This is where our second journey stands after its first day: the physics rules out evaporation, makes the car's own airflow and a good coating the workhorses, and leaves ultrasound as the promising but unproven helper: focused from cooperating speakers through the air rather than through the damped glass. The rig is designed to settle that question with a few weeks of measurements.
 
 %-------------------------------------------------------------
 \clearpage
