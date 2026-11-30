@@ -33,3 +33,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 5 (A93): the same edge speakers steer nulls (anti-phase) towards cabin and surroundings; absorbers at the far edge; null depth measured in rig step 6.
 - Wiper paper Draft 6 (A94): no absorbers, everything active; curved glass (speaker height d^2/2R); FMVSS 104 read and summarised (A84).
 - Wiper paper Draft 7 (A95): field model of the focused array on a curved windscreen (make_model.py, three figures); spot, drive, null depth; speakers on all four sides, one side per push.
+- Wiper paper Draft 8 (B03): section "Finding the drops" (cameras and array echoes; light and surface-wave grids in the glass compared); detection added to rig step 5; labels in the paper no longer bracketed.
