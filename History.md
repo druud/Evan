@@ -35,3 +35,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 7 (A95): field model of the focused array on a curved windscreen (make_model.py, three figures); spot, drive, null depth; speakers on all four sides, one side per push.
 - Wiper paper Draft 8 (B03): section "Finding the drops" (cameras and array echoes; light and surface-wave grids in the glass compared); detection added to rig step 5; labels in the paper no longer bracketed.
 - Wiper paper Draft 9 (B08): control chain from camera image to element drive (one matrix product, phase-only), FPGA at a 1 kHz base rhythm; drops unpinned and herded, gravity and airflow remove them.
+- Wiper paper Draft 10: push direction by speed (down and out at a standstill, up and out at speed, as a wiper moves water side- and downward), concentrations thinned out from their edge; self-learning controller kept as a later option.

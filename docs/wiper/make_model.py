@@ -293,36 +293,44 @@ for _ in range(N_FOC):                                                          
     foci.append((fu, fv))
     yy, xx = np.ogrid[:m.shape[0], :m.shape[1]]
     m[(yy - i[0]) ** 2 + (xx - i[1]) ** 2 < 15 ** 2] = -1
-w_all = np.zeros(len(EP), complex); sel_all = np.zeros(len(EP), bool); pushes = []
-for fu, fv in foci:                                                               # push up and away from the centre line
-    pf = surf(fu, fv)[None, :]; nf = normal(pf)[0]
-    pv = math.copysign(0.5, fu) * EX + 0.866 * EV; pv -= nf * pv.dot(nf); pv /= np.linalg.norm(pv); pushes.append(pv)
-    dr = pf[0] - EP; dr /= np.linalg.norm(dr, axis=1, keepdims=True)
-    g = green(pf, None)[0]
-    s = (dr @ pv > 0.5) & (np.abs(g) > 0)
-    w_all[s] += np.conj(g[s]) / np.abs(g[s]) / np.abs(g[s]).sum()                # one row of the physics matrix, conjugated
-    sel_all |= s
-w_c = w_all[sel_all]
-w_c = np.exp(1j * np.angle(w_c))                                                  # phase-only: every element at rated drive
-L_foc = [float(db(field(surf(fu, fv)[None, :], w_c, sel_all))[0]) for fu, fv in foci]
-L_ctl = db(field(surf(U2, V2).reshape(-1, 3), w_c, sel_all)).reshape(U2.shape)
-macs = sel_all.sum() * N_FOC
-print(f"Control chain: {len(drops)} drops, {N_FOC} targets, {sel_all.sum()} elements driven; levels at the targets at rated drive: " + ", ".join(f"{x:.0f}" for x in L_foc) + " dB")
-print(f"  one frame: {macs} complex multiply-adds; at 100 frames/s {macs*100/1e6:.1f} million per second")
+def drive(up):                                                                    # push up (at speed) or down (standstill) and away from the centre line
+    w_all = np.zeros(len(EP), complex); sel_all = np.zeros(len(EP), bool); pushes = []
+    for fu, fv in foci:
+        pf = surf(fu, fv)[None, :]; nf = normal(pf)[0]
+        pv = math.copysign(0.5, fu) * EX + (0.866 if up else -0.866) * EV; pv -= nf * pv.dot(nf); pv /= np.linalg.norm(pv); pushes.append(pv)
+        dr = pf[0] - EP; dr /= np.linalg.norm(dr, axis=1, keepdims=True)
+        g = green(pf, None)[0]
+        s_ = (dr @ pv > 0.5) & (np.abs(g) > 0)
+        w_all[s_] += np.conj(g[s_]) / np.abs(g[s_]) / np.abs(g[s_]).sum()        # one row of the physics matrix, conjugated
+        sel_all |= s_
+    w_c = np.exp(1j * np.angle(w_all[sel_all]))                                   # phase-only: every element at rated drive
+    L_foc = [float(db(field(surf(fu, fv)[None, :], w_c, sel_all))[0]) for fu, fv in foci]
+    L_map = db(field(surf(U2, V2).reshape(-1, 3), w_c, sel_all)).reshape(U2.shape)
+    return sel_all, pushes, L_foc, L_map
+modes = {"down": drive(False), "up": drive(True)}
+for name, (sel_all, pushes, L_foc, _) in modes.items():
+    print(f"Control chain, push {name} and out: {len(drops)} drops, {N_FOC} targets, {sel_all.sum()} elements driven; levels at the targets at rated drive: " + ", ".join(f"{x:.0f}" for x in L_foc) + " dB")
+macs = modes["up"][0].sum() * N_FOC
+print(f"  one frame: {macs} complex multiply-adds; at 1000 frames/s {macs*1000/1e6:.1f} million per second")
 print(f"  phase steps of 1/64 period: step {360/64:.1f} deg, rms error {360/64/math.sqrt(12):.1f} deg")
 
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.7))
-im = axs[0].imshow(blur * 100, origin="lower", extent=[-W / 2, W / 2, -H / 2, H / 2], cmap=CM)
-axs[0].scatter(drops[:, 0], drops[:, 1], s=(dd * 1e3) ** 2 * 0.6, color="white", linewidth=0, alpha=0.7)
-fig.colorbar(im, ax=axs[0], fraction=0.046, pad=0.03, label="wetted area (%)")
+fig, axs = plt.subplots(1, 3, figsize=(7.4, 3.0))
+ext = [-W / 2, W / 2, -H / 2, H / 2]
+im = axs[0].imshow(blur * 100, origin="lower", extent=ext, cmap=CM)
+axs[0].scatter(drops[:, 0], drops[:, 1], s=(dd * 1e3) ** 2 * 0.4, color="white", linewidth=0, alpha=0.7)
+fig.colorbar(im, ax=axs[0], orientation="horizontal", fraction=0.06, pad=0.22, label="wetted area (%)")
 axs[0].set_title("(a) drops, wet map, targets", fontsize=9)
-im = axs[1].imshow(L_ctl, origin="lower", extent=[-W / 2, W / 2, -H / 2, H / 2], cmap=CM, vmin=110, vmax=160)
-fig.colorbar(im, ax=axs[1], fraction=0.046, pad=0.03, label="level (dB)")
-axs[1].set_title(f"(b) sound level, {N_FOC} foci at rated drive", fontsize=9)
-for a in axs:
+for a, name, t in ((axs[1], "down", "(b) standstill: down and out"), (axs[2], "up", "(c) at speed: up and out")):
+    _, pushes, _, L_map = modes[name]
+    im = a.imshow(L_map, origin="lower", extent=ext, cmap=CM, vmin=110, vmax=160)
+    a.set_title(t, fontsize=9)
     for (fu, fv), pv in zip(foci, pushes):
-        a.plot(fu, fv, "x", color=S2, ms=6, mew=1.5)
-        a.annotate("", xy=(fu + 0.12 * pv.dot(EX), fv + 0.12 * pv.dot(EV)), xytext=(fu, fv),
+        a.annotate("", xy=(fu + 0.15 * pv.dot(EX), fv + 0.15 * pv.dot(EV)), xytext=(fu, fv),
                    arrowprops=dict(arrowstyle="->", color=S2, lw=1.2))
-    a.set_xlabel("across (m)"); a.set_ylabel("up the glass (m)"); a.grid(False)
-fig.tight_layout(); fig.savefig(OUT + "model_control.pdf", metadata=META); plt.close(fig)
+fig.colorbar(im, ax=list(axs[1:]), orientation="horizontal", fraction=0.06, pad=0.22, aspect=40, label="level (dB)")
+for a in axs:
+    for (fu, fv) in foci:
+        a.plot(fu, fv, "x", color=S2, ms=5, mew=1.3)
+    a.set_xlabel("across (m)"); a.grid(False)
+axs[0].set_ylabel("up the glass (m)")
+fig.savefig(OUT + "model_control.pdf", bbox_inches="tight", metadata=META); plt.close(fig)
