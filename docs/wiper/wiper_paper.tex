@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{12}% incremented per publication round
+\newcommand{\DraftNo}{13}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -291,7 +291,7 @@ Heating & ice and mist & hundreds of W & cannot clear rain \\
 \item \textbf{Focused ultrasound from three or more cooperating speakers} along the bottom edge and the pillars (section~\ref{sec:focus}), to push small drops off at all speeds (A86, A89). Bonded actuators in the black band (section~\ref{sec:design}) remain the alternative if the laminate's damping turns out low.
 \item \textbf{An air blade or short low-frequency bursts} for standstill and slow traffic; the rig decides which.
 \item \textbf{A surface-wave zone} in front of the cameras behind the mirror.
-\item \textbf{A small wiper and the washer}, kept for dirt, insects, snow and the approval rules, and used far less often, so that the blade lasts longer and the car is quieter.
+\item \textbf{A small wiper and the washer}, kept for dirt, insects, snow and the approval rules, and used far less often, so that the blade lasts longer and the car is quieter; it parks out of sight and passes under the bottom row of speakers (section~\ref{sec:partner}).
 \end{enumerate}
 
 Even if the wiper stays, the combination has value: fewer wipes, a clearer view in the corners, cleaner sensor windows and a quieter car. A wiperless car is the end of that road, not its start.
@@ -386,6 +386,15 @@ The chain is light enough for a fast rhythm. With a base rhythm of 1\unit{kHz} t
 
 With such a loop the sound does not have to carry the water off the glass. It thins out each concentration from its edge, a few drops at a time, and herds them in the chosen direction: merged drops grow, and gravity removes drops larger than about 3.3\unit{mm} on coated glass, while the airflow above about 64\unit{km/h} removes 1\unit{mm} drops (Table~\ref{tab:surfaces}). Each millisecond the controller can follow a moving drop, give it another push and turn to the next. Whether this clears the glass faster than a wiper, which passes a given point about once a second, depends on how fast a drop moves under the focus; that is what rig step 5 measures. The controller is not the limit.
 
+\Head{2.5}{\subsection{The wiper as partner}\label{sec:partner}}
+\FirstPar{The wiper stays (B19), but placed so that it does not get in the way of the sound, and so that it does the work the sound cannot do:}
+\begin{itemize}
+\item \textbf{Parked under the bonnet rim.} At rest the arms and blades lie below the rear edge of the bonnet, out of sight and out of the airflow, as concealed wipers on many cars do (verify the space on a given car). Nothing lies on the glass to block the beams.
+\item \textbf{Speakers above the wiper.} The bottom row of speakers is mounted slightly above the glass, free from it, on a strip carried by the body at the cowl, so that the arms and blades pass underneath when the wiper runs. This also helps the sound: the higher a speaker sits, the further it reaches over the curved glass, $\sqrt{2Rh}$, from 0.77\unit{m} at 6\unit{cm} to 0.89\unit{m} at 8\unit{cm} for $R = 5\unit{m}$. The strip must stay below the driver's field of view and meet the pedestrian-impact rules for the area around the cowl (to check).
+\item \textbf{The wiper's work.} Dirt, insects, snow, ice and cloudbursts, where the sound cannot keep up; together with the washer. It can run rarely and slowly, which saves the blade.
+\item \textbf{The rules.} The wiper remains the power-driven wiping system that FMVSS~104 requires, with its speeds and wiped area~\cite{fmvss104}; the rule asks for the system, not for its use, so the sound can do most of the work without a change in the rules.
+\end{itemize}
+
 \Head{2.5}{\subsection{Where it could go first}}
 \FirstPar{Some windows are easier than a windscreen and could carry the technology first:}
 \begin{itemize}
@@ -443,7 +452,7 @@ Step & Content and result \\
 7. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and actuation (wiper as reference). \\
 8. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration. \\
 9. Endurance & Hours of operation: bond and transducer temperature, coating wear, glass integrity. \\
-10. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds. \\
+10. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds; the wiper parked under the bonnet rim and passing under the bottom row of speakers. \\
 \bottomrule
 \end{tabularx}
 \end{table}
