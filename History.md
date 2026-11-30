@@ -25,3 +25,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Rear wheel unit: ~400–500 Nm peak, ~40 kW, ≤ 20 kg target; front OEM brakes kept, A10 cassette rear-only. Plan, paper, cutaway and analyses updated.
 - Paper rewritten as a shared journey (inventor, AI tool, reader): new chapter on the path from four in-wheel motors to the current layout, with the failed and dropped ideas [A57]; four-motor concept and current layout compared side by side wherever there are numbers [A58].
 - Paper title broadened to "Evan: electrifying passenger cars using in-wheel motors and e-axles"; README and Plan updated to the journey paper.
+- A63 study of a hydrogen range extender (2nd-generation Hyundai NEXO fuel cell system). [A65] No hydrogen in Evan: few filling stations and stalled hydrogen car numbers in the Netherlands, a separate approval route (UN R134), and the battery space it would take; [A64] a later hydrogen option not chosen.
