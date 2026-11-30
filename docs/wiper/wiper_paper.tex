@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{17}% incremented per publication round
+\newcommand{\DraftNo}{18}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -125,8 +125,19 @@ What the system does not do, or not yet: it does not clear dirt, snow, ice or a 
 \item \textbf{Bottom rail (B34).} The bottom strip sits on a rail anchored at the wiper pivots: not on the shafts, which turn, but clamped under the fixed pivot nuts where the pivots pass through the cowl, below the arm hubs. These are two rigid points that every car already has, so nothing needs to be drilled. Clips on the cowl panel support the rail between the pivots, and act as the second anchor on cars with a single wiper. The arms sweep over the rail; whether they clear it, with the bottom row 6 to 7\unit{cm} above the glass, is to be checked per car.
 \item \textbf{Which cars.} The easiest cars are those whose wiper already parks below the rear edge of the bonnet, so that at rest little or nothing lies on the glass. On other cars the parked blade shades the beams only close to itself.
 \item \textbf{Fitting.} After mounting, a calibration drive with the washer: the system learns where its parts are (section~\ref{sec:selfcal}), so they need not be placed exactly.
-\item \textbf{Wiper control.} The kit triggers washer and wiper through the car's own wiper control where the car allows it, for example the input of the intermittent switch or of the rain sensor, which differs per car; otherwise it prompts the driver with a lamp or a tone (B50).
+\item \textbf{Wiper control.} The kit triggers washer and wiper through the car's own wiper control where the car allows it (section~\ref{sec:connections}); otherwise it prompts the driver with a lamp or a tone (B50).
 \item \textbf{Approval.} As an accessory, to be checked per country (in the Netherlands with the RDW); the car's own wiper remains the required system.
+\end{itemize}
+
+\Head{2.5}{\subsection{Connections}\label{sec:connections}}
+\FirstPar{The system needs a few things from the car: its speed and the outside temperature for the feed-forward of the delays, whether the ignition is on, and a way to start the washer and the wiper (B50). A new car has all of this on its own network; for a kit we list every channel we see, so that each car can use what it offers (B53, B54):}
+\begin{itemize}
+\item \textbf{Self-contained.} The kit's own GPS receiver gives the speed, its own sensor the outside temperature, and the supply voltage shows whether the engine or the drive is on. The camera adds the light level and, from the drops, the rain rate. This works on any car and touches nothing of it.
+\item \textbf{OBD-II, reading.} The diagnostic socket gives the speed and the outside temperature as standard values on most cars (verify per car), through a small plug-in adapter, wired or over Bluetooth.
+\item \textbf{OBD-II and the car's network, commanding.} Many cars let a diagnostic tool switch the washer and the wiper through manufacturer-specific diagnostic commands; others carry wiper requests on the body network (CAN or LIN) between the switch, the body controller and the wiper motor. Where the manufacturer documents or allows it, the kit can send the same request. Writing on a car's network is a safety and security matter: only that request, nothing else, and only from firmware that is signed.
+\item \textbf{Wired.} On older cars the wiper is switched by wires: the kit can feed the input of the intermittent relay or of the rain sensor, or close the wash contact of the stalk, in parallel with the driver's switch, which always keeps priority.
+\item \textbf{Phone.} Bluetooth or Wi-Fi to a phone app for settings, logs, the calibration drive and signed updates; the phone's own position and speed can stand in for the GPS receiver.
+\item \textbf{New cars.} Built in, the system is one more controller on the car's network: it reads speed and temperature, shares the camera with the driver-assistance systems where they look through the same glass, and takes over the rain sensor's role in the wiper control.
 \end{itemize}
 
 \Head{2.5}{\subsection{Where it could go first}\label{sec:first}}
