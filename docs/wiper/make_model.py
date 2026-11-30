@@ -33,7 +33,7 @@ BETA = math.radians(30)                 # inclination to the horizontal
 H_SPK = 0.06                            # height of the lower element row above the glass edge, m
 GAP = 0.02                              # distance of the speakers outside the glass edge, m
 SPK_STEP = 0.15                         # speaker spacing along the edges, m
-NX_E, NZ_E = 10, 3                      # elements per speaker along the edge and in height
+NX_E, NZ_E = 10, 5                      # elements per speaker along the edge and in height
 L_FOCUS_DB = 159.0                      # level needed at the focus on coated glass, 1 mm drop (sec:focus)
 GROUND = -1.1                           # ground height relative to the glass centre, m
 R_ZONE = 4.0                            # radius of the pedestrian zone around the glass centre, m
@@ -66,7 +66,7 @@ def piston(cos_t):
     d = np.where(x < 1e-6, 1.0, 2 * j1(x) / np.where(x < 1e-6, 1, x))
     return np.where(cos_t > 0, d, 0.0)
 
-# Speakers along the four edges; each a 6 x 2 element panel aimed along the glass at the centre
+# Speakers along the four edges; each a panel of NX_E x NZ_E elements aimed along the glass at the centre
 edges = {
     "bottom": [(u, -H / 2 - GAP) for u in np.arange(-W / 2 + SPK_STEP / 2, W / 2, SPK_STEP)],
     "top":    [(u, H / 2 + GAP) for u in np.arange(-W / 2 + SPK_STEP / 2, W / 2, SPK_STEP)],
@@ -151,6 +151,33 @@ def width6(line, step):                 # -6 dB width of the main lobe through t
 iz = np.unravel_index(np.argmax(L_zoom), L_zoom.shape)
 spot_u = width6(L_zoom[iz[0], :], zu[1] - zu[0]); spot_v = width6(L_zoom[:, iz[1]], zv[1] - zv[0])
 
+# Non-linear check (B14): each speaker's beam distorts on its own along its ray to the focus (crossing beams hardly interact);
+# shock parameter sigma = beta k / (rho c^2) * integral of the peak pressure along the ray; fundamental left: Fubini (sigma <= 1), Fay 2/(1+sigma) (sigma >= 3), log-interpolated between
+BETA_NL, RHO_A = 1.2, 1.2
+N_RAY = 400
+def fund(sig):
+    if sig <= 1: return float(2 * j1(np.array(sig)) / sig) if sig > 1e-6 else 1.0
+    if sig >= 3: return 2 / (1 + sig)
+    a, b = math.log(fund(1.0)), math.log(fund(3.0))
+    return math.exp(a + (b - a) * (sig - 1) / 2)
+SPK_USED = sorted(set(ESPK[SEL]))
+def nl_check(w):
+    sigs, contrib, contrib_nl = [], 0j, 0j
+    for sp in SPK_USED:
+        m = ESPK[SEL] == sp
+        msel = SEL.copy(); msel[SEL] = m
+        ray = SP[sp] + np.linspace(0, 1, N_RAY)[:, None] * (PF[0] - SP[sp])
+        ds = np.linalg.norm(PF[0] - SP[sp]) / (N_RAY - 1)
+        pk = np.sqrt(2) * np.abs(field(ray, w[m], msel, onglass=False))
+        sig = BETA_NL * K / (RHO_A * C_A ** 2) * pk[1:].sum() * ds
+        c = gf[m] @ w[m]
+        sigs.append(sig); contrib += c; contrib_nl += fund(sig) * c
+    return np.array(sigs), db(contrib), db(contrib_nl)
+nl = {}
+for name, w in (("rated", w_phase / drive_phase), ("needed", w_phase)):
+    nl[name] = nl_check(w)
+xs = {L: (RHO_A * C_A ** 2) / (BETA_NL * K * math.sqrt(2) * P_REF * 10 ** (L / 20)) for L in (140, 150, 154, 160)}
+
 # Pedestrian zone: cylinder of radius R_ZONE, 0.5-2.0 m above the ground, all around the glass centre
 def zone(nphi, nz):
     phi = np.linspace(-math.pi, math.pi, nphi, endpoint=False)
@@ -201,11 +228,14 @@ for ph_deg, amp_db in ((1, 0.1), (5, 0.5), (10, 1.0)):   # rms phase and amplitu
     err.append((ph_deg, amp_db, float(np.mean(red))))
     if ph_deg == 5: L_err5 = Le
 
-print(f"Wavelength {LAM*1e3:.1f} mm; {len(SP)} speakers, {len(EP)} elements; glass radius {R_GLASS} m, speaker height {H_SPK*100:.0f}-{(H_SPK+PITCH)*100:.0f} cm")
+print(f"Wavelength {LAM*1e3:.1f} mm; {len(SP)} speakers, {len(EP)} elements; glass radius {R_GLASS} m, speaker height {H_SPK*100:.0f}-{(H_SPK+PITCH*(NZ_E-1))*100:.0f} cm, panels {NX_E} x {NZ_E}")
 print(f"Reach of one speaker d = sqrt(2 R h) = {math.sqrt(2*R_GLASS*H_SPK):.2f} m; coverage min/median/max {cover.min()}/{int(np.median(cover))}/{cover.max()} speakers; area seen by >=3: {100*(cover>=3).mean():.0f} %")
 print(f"Focus at u={FU}, v={FV}: {SEL.sum()} elements in {n_spk} speakers used")
 print(f"Phase-only drive for {L_FOCUS_DB:.0f} dB: {20*math.log10(drive_phase):+.1f} dB re rated element drive; full-drive focus {db(p_full):.1f} dB")
 print(f"Spot (-6 dB main lobe) {spot_u*1e3:.1f} x {spot_v*1e3:.1f} mm (across x up); glass map: median {np.median(L_glass):.0f} dB, 99th percentile {np.percentile(L_glass,99):.0f} dB, focus {L_glass.max():.0f} dB")
+for name, (sg, l_lin, l_nl) in nl.items():
+    print(f"Non-linear check at {name} drive: shock parameter per beam at the focus min/median/max {sg.min():.2f}/{np.median(sg):.2f}/{sg.max():.2f} (shock forms at 1); focus {l_lin:.1f} dB linear, {l_nl:.1f} dB with the loss of the fundamental ({l_nl-l_lin:+.1f} dB)")
+print("  plane-wave shock distance at 40 kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
 print(f"Pedestrian zone at {R_ZONE} m, phase-only: mean {m0:.0f} dB, max {x0:.0f} dB at {math.degrees(PHf[ih]):.0f} deg, {ZZf[ih]-GROUND:.2f} m high")
 print(f"Head patch 20 x 20 cm at that point, phase-only: mean {mp0:.0f} dB")
 for n, dm, dpk, dpw, _, _ in trade:

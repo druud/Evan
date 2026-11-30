@@ -9,7 +9,7 @@ Status: concept study. The first concept had four in-wheel motors; it was replac
 ## Contents
 - [Plan.md](Plan.md): the technical plan.
 - [History.md](History.md): technical decisions, newest last.
-- [docs/paper/evan_paper.pdf](docs/paper/evan_paper.pdf): concept paper "Evan: electrifying passenger cars using in-wheel motors and e-axles" (LaTeX source and figure script alongside). Written as a journey shared by inventor, AI tool and reader: it retraces the path from the first concept with four in-wheel motors to the current layout, keeps the failed and dropped ideas, and compares both layouts wherever there are numbers.
+- [docs/paper/evan_paper.pdf](docs/paper/evan_paper.pdf): concept paper "Evan: electrifying passenger cars using in-wheel motors and e-axles" (LaTeX source, figure and model scripts alongside). Written as a journey shared by inventor, AI tool and reader: it retraces the path from the first concept with four in-wheel motors to the current layout, keeps the failed and dropped ideas, and compares both layouts wherever there are numbers.
 - [docs/wiper/wiper_paper.pdf](docs/wiper/wiper_paper.pdf): side study "Clear glass by focused sound: ultrasound from the edges of a car windscreen" (A76, A79): the most feasible system first, then the journey to it and a test-rig design, in the same journey style (LaTeX source and figure script alongside).
 - [docs/wheel-motor.svg](docs/wheel-motor.svg): cutaway of the rear wheel unit; sources in [docs/cutaway/](docs/cutaway/).
 - [docs/analysis/](docs/analysis/): brake heat check (A05), reuse of donor parts (A22), conversion kit (A29), viability levers (A44).
