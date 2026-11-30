@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{16}% incremented per publication round
+\newcommand{\DraftNo}{17}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -104,7 +104,7 @@ Section~\ref{sec:result} gives the answer first: the system that looks most feas
 \item \textbf{An FPGA at a 1\unit{kHz} rhythm} that picks the largest concentrations of water, gives each a push direction (down and out at a standstill and in town, up and out at speed) and computes the phase of every element in one matrix product, about 1.3 million multiply-adds per second (section~\ref{sec:control}). The sound thins out each concentration from its edge and herds the drops; gravity and the airflow remove them.
 \item \textbf{Self-calibration}: the camera loop fits the positions of speakers and camera and learns a phase correction per element, so that a kit needs no exact fitting (section~\ref{sec:selfcal}).
 \item \textbf{Quiet surroundings}: the same speakers steer nulls towards chosen points, such as heads, and send the remaining energy upwards and away (section~\ref{sec:focus}).
-\item \textbf{The car's wiper and washer as partner}, for what the sound cannot do (below).
+\item \textbf{The car's wiper and washer as partner}, for what the sound cannot do (below). The camera calls them when it sees dirt, insects, snow or ice, and checks the result (B50).
 \end{enumerate}
 
 What the system does not do, or not yet: it does not clear dirt, snow, ice or a cloudburst, which stay with the wiper; the drive gap of about 5\unit{dB} must be closed by more elements or a better coating; exposure to the ultrasound must be checked for people and animals; and above all, how fast drops move under the focus has not been measured. That is what the test rig of section~\ref{sec:rig} is for.
@@ -114,7 +114,7 @@ What the system does not do, or not yet: it does not clear dirt, snow, ice or a 
 \begin{itemize}
 \item \textbf{Parked under the bonnet rim.} At rest the arms and blades lie below the rear edge of the bonnet, out of sight and out of the airflow, as concealed wipers on many cars do (verify the space on a given car). Nothing lies on the glass to block the beams.
 \item \textbf{Speakers above the wiper.} The bottom row of speakers is mounted slightly above the glass, free from it, on a strip carried by the body at the cowl, so that the arms and blades pass underneath when the wiper runs. This also helps the sound: the higher a speaker sits, the further it reaches over the curved glass, $\sqrt{2Rh}$, from 0.77\unit{m} at 6\unit{cm} to 0.89\unit{m} at 8\unit{cm} for $R = 5\unit{m}$. The strip must stay below the driver's field of view and meet the pedestrian-impact rules for the area around the cowl (to check).
-\item \textbf{The wiper's work.} Dirt, insects, snow, ice and cloudbursts, where the sound cannot keep up; together with the washer. It can run rarely and slowly, which saves the blade.
+\item \textbf{The wiper's work.} Dirt, insects, snow, ice and cloudbursts, where the sound cannot keep up; together with the washer. It can run rarely and slowly, which saves the blade. The camera decides when (section~\ref{sec:control}), so no separate rain sensor is needed.
 \item \textbf{The rules.} The wiper remains the power-driven wiping system that FMVSS~104 requires, with its speeds and wiped area~\cite{fmvss104}; the rule asks for the system, not for its use, so the sound can do most of the work without a change in the rules.
 \end{itemize}
 
@@ -125,6 +125,7 @@ What the system does not do, or not yet: it does not clear dirt, snow, ice or a 
 \item \textbf{Bottom rail (B34).} The bottom strip sits on a rail anchored at the wiper pivots: not on the shafts, which turn, but clamped under the fixed pivot nuts where the pivots pass through the cowl, below the arm hubs. These are two rigid points that every car already has, so nothing needs to be drilled. Clips on the cowl panel support the rail between the pivots, and act as the second anchor on cars with a single wiper. The arms sweep over the rail; whether they clear it, with the bottom row 6 to 7\unit{cm} above the glass, is to be checked per car.
 \item \textbf{Which cars.} The easiest cars are those whose wiper already parks below the rear edge of the bonnet, so that at rest little or nothing lies on the glass. On other cars the parked blade shades the beams only close to itself.
 \item \textbf{Fitting.} After mounting, a calibration drive with the washer: the system learns where its parts are (section~\ref{sec:selfcal}), so they need not be placed exactly.
+\item \textbf{Wiper control.} The kit triggers washer and wiper through the car's own wiper control where the car allows it, for example the input of the intermittent switch or of the rain sensor, which differs per car; otherwise it prompts the driver with a lamp or a tone (B50).
 \item \textbf{Approval.} As an accessory, to be checked per country (in the Netherlands with the RDW); the car's own wiper remains the required system.
 \end{itemize}
 
@@ -431,6 +432,8 @@ The chain is light enough for a fast rhythm. With a base rhythm of 1\unit{kHz} t
 
 With such a loop the sound does not have to carry the water off the glass. It thins out each concentration from its edge, a few drops at a time, and herds them in the chosen direction: merged drops grow, and gravity removes drops larger than about 3.3\unit{mm} on coated glass, while the airflow above about 64\unit{km/h} removes 1\unit{mm} drops (Table~\ref{tab:surfaces}). Each millisecond the controller can follow a moving drop, give it another push and turn to the next. Whether this clears the glass faster than a wiper, which passes a given point about once a second, depends on how fast a drop moves under the focus; that is what rig step 5 measures. The controller is not the limit.
 
+The same camera also sees what the sound cannot clear, and calls the wiper for it (B50). The burst correlation separates the cases: water drops shake and move with the sound; dirt, insects, salt film and smears do not respond at all; snow and ice are larger, brighter and do not shake either. When such spots cover a part of the viewing zone, or a concentration of water grows faster than the sound thins it out, as in a cloudburst, the controller starts the washer and the wiper, and after the wipe it checks what is left, such as a smear or stripes, and wipes again or gives up and warns the driver. The camera thus takes over the role of the rain sensor in deciding when to wipe.
+
 \Head{2.5}{\subsection{Calibrating itself}\label{sec:selfcal}}
 \FirstPar{The aim is a system that calibrates itself, so that the exact positions of the parts matter less: the speakers, the camera and the glass of a given car need not be measured (B40). The camera loop already shows where a focus lands, because the drops there shake with its burst sequence. Calibration uses that in two layers:}
 \begin{itemize}
@@ -485,7 +488,7 @@ Step & Content and result \\
 5. Focused ultrasound & Level at the focus against the number of panels (probe microphone at the glass); push on single drops against level and surface; spot size; clearing rate with one focus and with a sweeping row; whether the camera sees drops shake at the burst rate, with a laser vibrometer as reference; comparison with the field model; drop detection by camera and by echo against a reference camera (hit rate, position error, delay); the closed loop at 1\unit{kHz} with merging and herding, against the wiper; sound level outside the focus and 1--2\unit{m} away. \\
 6. Noise & Audible and ultrasonic sound pressure at the driver's head and outside the car for each mode of operation; for focused ultrasound, the depth of the nulls (level with and without null steering at the chosen points), how much arriving sound the opposite-edge elements take up as active absorbers, and audible by-products of pulsed or swept drive. \\
 7. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and actuation (wiper as reference). \\
-8. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration. \\
+8. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration; how well the camera tells dirt, insects, snow and smears from water, and when it calls the wiper (hit rate, false wipes). \\
 9. Endurance & Hours of operation: bond and transducer temperature, coating wear, glass integrity. \\
 10. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds; the wiper parked under the bonnet rim and passing under the bottom row of speakers. \\
 \bottomrule
