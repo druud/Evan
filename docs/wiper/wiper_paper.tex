@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{4}% incremented per publication round
+\newcommand{\DraftNo}{5}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -236,6 +236,7 @@ The scheme has strong points:
 \item \textbf{No damping problem:} the sound never enters the glass, so the laminate does not matter, and the same speakers can serve side windows, mirrors and camera windows.
 \item \textbf{The push runs along the glass}, in a direction the controller chooses: upwards and sideways at speed, where the airflow helps, and downwards and sideways at a standstill, where gravity helps. That calls for speakers at the bottom edge and along the pillars, and perhaps at the roof edge.
 \item \textbf{Fine aim:} beams crossing from different directions make a spot of about half a wavelength, 4\unit{mm} at 40\unit{kHz}, so single drops can be picked off; the camera behind the mirror (or a rain sensor) can tell the controller where they are.
+\item \textbf{Quiet surroundings [A93]:} the same speakers that add their waves at the focus also cancel them elsewhere. The drive is computed so that the waves arrive in phase at the drop and in anti-phase at chosen points or directions: towards the occupants' heads through the glass, towards the pavement and towards other road users. This is null steering, known from radar and sonar, and the ``acoustic holography'' of ultrasonic levitation and mid-air haptics. Each null uses up some of the array's freedom, which is another reason for many elements per speaker. Interference only moves energy, it does not remove it: what is cancelled in one direction goes elsewhere, so the drive leads the remaining energy along the glass into sound absorbers at the far edge, where the beams end. Within a few wavelengths (1--3\unit{cm}) of each element the level stays high; that zone lies inside the trim.
 \item \textbf{Retrofit:} the speakers mount on the body around the glass, which suits the conversion approach of the Evan project.
 \end{itemize}
 
@@ -244,7 +245,7 @@ And it has its own problems:
 \item \textbf{Same side only:} speakers on opposite sides would form standing waves that trap drops at their nodes, as in acoustic levitation, instead of pushing them; that is useful only to herd drops together.
 \item \textbf{Speed of clearing:} one 4\unit{mm} spot at a time is slow on 1.5\unit{m$^2$}. A row of foci swept up or down the glass, an ``acoustic wiper'', clears faster but splits the energy: $k$ foci cost $10\log_{10}k$ decibels each. The scheme fits small drops, drizzle and the last drops after the airflow has done most of the work, not a cloudburst.
 \item \textbf{Wind and rain:} the airflow over the glass carries the sound along (at 30\unit{m/s} about a tenth of the speed of sound), so the delays must follow the car's speed; drops in the air scatter the beams.
-\item \textbf{People and animals:} about 150--160\unit{dB} of ultrasound at the focus, beams that continue past it, and any audible by-products need checking against exposure limits for people outside and inside the car, and for animals that hear 40\unit{kHz}; the losses of 40\unit{kHz} sound over a metre or two of air have to be measured too.
+\item \textbf{People and animals:} about 150--160\unit{dB} of ultrasound at the focus, the energy that the nulls push elsewhere, and any audible by-products need checking against exposure limits for people outside and inside the car, and for animals that hear 40\unit{kHz}; the losses of 40\unit{kHz} sound over a metre or two of air have to be measured too.
 \end{itemize}
 
 \Head{2.5}{\subsection{Atomisation}}
@@ -404,7 +405,7 @@ Step & Content and result \\
 3. Vibration field & Frequency sweeps 40\unit{Hz}--100\unit{kHz}: modes, damping (loss factor) at 0, 20 and 40\unit{$^\circ$C}, acceleration maps per actuator layout; electrical power. \\
 4. Drops under vibration & Single drops, then sprayed fields: threshold acceleration for unpinning against frequency and surface; herding and merging on node lines; the effect of frequency sweeping. \\
 5. Focused ultrasound & Level at the focus against the number of panels (probe microphone at the glass); push on single drops against level and surface; spot size; clearing rate with one focus and with a sweeping row; sound level outside the focus and 1--2\unit{m} away. \\
-6. Noise & Audible and ultrasonic sound pressure at the driver's head and outside the car for each mode of operation. \\
+6. Noise & Audible and ultrasonic sound pressure at the driver's head and outside the car for each mode of operation; for focused ultrasound, the depth of the nulls (level with and without null steering at the chosen points), the level behind the far-edge absorbers, and audible by-products of pulsed or swept drive. \\
 7. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and actuation (wiper as reference). \\
 8. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration. \\
 9. Endurance & Hours of operation: bond and transducer temperature, coating wear, glass integrity. \\
@@ -420,7 +421,7 @@ Steps 1--6 need only small parts of the rig and give the numbers that decide whe
 \begin{itemize}
 \item at 10\unit{mm/h} and 0--130\unit{km/h}, at least 95\unit{\%} of the main viewing zone clear within 2\unit{s} and kept clear, with the wiper off;
 \item electrical power below 50\unit{W} in steady operation;
-\item no audible tone from the system above the car's own interior noise, and airborne ultrasound below the applicable exposure limits at the occupants' heads;
+\item no audible tone from the system above the car's own interior noise, and airborne ultrasound below the applicable exposure limits at the occupants' heads and, for focused ultrasound, at the steered nulls outside the car (limit values to be taken from the exposure guidelines, not yet read);
 \item no measurable change in the optical quality of the glass, and no damage to glass or bonds after the endurance step.
 \end{itemize}
 
@@ -431,7 +432,7 @@ Steps 1--6 need only small parts of the rig and give the numbers that decide whe
 \item \textbf{Drop response to ultrasound}: the central unknown; the simple models cannot predict it.
 \item \textbf{Material values}: contact angles and hysteresis of real coated glass, and the loss factor of the laminate over temperature, are assumptions.
 \item \textbf{Ultrasound exposure}: limits and effects on people inside and outside the car, children and animals, for both the bonded and the focused schemes, must be checked before road tests.
-\item \textbf{Focused-array level}: whether arrays small enough for a car reach about 150\unit{dB} each at a metre.
+\item \textbf{Focused-array level}: whether arrays small enough for a car reach about 150\unit{dB} each at a metre, with enough elements left for the nulls.
 \item \textbf{Glass and bonds}: long-term vibration of a laminated, bonded safety part; the windscreen is also a structural part of many car bodies.
 \item \textbf{Dirt, snow and ice}: probably beyond the new methods; a wiper or washer stays.
 \item \textbf{Rules}: the approval texts must be read; a wiperless car needs new performance-based rules.
