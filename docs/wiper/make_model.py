@@ -1,0 +1,271 @@
+# Field model of focused 40 kHz ultrasound over a curved windscreen (A95): writes fig/model_*.pdf and prints the numbers used in the text.
+import math
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+S1, S2, S3, S4 = "#0072B2", "#D55E00", "#009E73", "#CC79A7"  # Okabe-Ito blue, vermillion, green, purple
+S5, S6 = "#E69F00", "#000000"                                # Okabe-Ito orange, black
+TXT, TXT2, GRID = "#191919", "#666666", "#e3e3e3"
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": TXT2,
+    "axes.labelcolor": TXT, "xtick.color": TXT2, "ytick.color": TXT2,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "lines.linewidth": 1.5, "pdf.fonttype": 42,
+})
+OUT = "fig/"
+META = {"CreationDate": None, "ModDate": None}
+
+# Constants
+F, C_A = 40e3, 343.0
+LAM = C_A / F
+K = 2 * math.pi / LAM
+ALPHA_DB = 1.3                          # air absorption at 40 kHz, dB/m (verify)
+ALPHA = ALPHA_DB / (20 / math.log(10))  # Np/m
+P_REF = 20e-6
+P1_ELEM = 6.0                           # Pa at 1 m on axis per element (about 120 dB at 30 cm, verify)
+A_PISTON = 4.5e-3                       # element radius, m
+PITCH = 10e-3                           # element pitch, m
+R_GLASS = 5.0                           # radius of curvature of the outer glass surface, m (verify)
+W, H = 1.5, 1.0                         # glass width and slant height, m
+BETA = math.radians(30)                 # inclination to the horizontal
+H_SPK = 0.06                            # height of the lower element row above the glass edge, m
+GAP = 0.02                              # distance of the speakers outside the glass edge, m
+SPK_STEP = 0.15                         # speaker spacing along the edges, m
+NX_E, NZ_E = 10, 3                      # elements per speaker along the edge and in height
+L_FOCUS_DB = 159.0                      # level needed at the focus on coated glass, 1 mm drop (sec:focus)
+GROUND = -1.1                           # ground height relative to the glass centre, m
+R_ZONE = 4.0                            # radius of the pedestrian zone around the glass centre, m
+
+EX = np.array([1.0, 0.0, 0.0])                                  # across the car
+EV = np.array([0.0, -math.cos(BETA), math.sin(BETA)])           # up the glass
+EN = np.array([0.0, math.sin(BETA), math.cos(BETA)])            # outward normal at the centre
+CTR = -R_GLASS * EN                                             # centre of the glass sphere
+
+def db(p):
+    return 20 * np.log10(np.maximum(np.abs(p), 1e-12) / P_REF)
+
+def surf(u, v):                         # point on the outer glass surface for local coordinates u, v
+    u, v = np.asarray(u, float), np.asarray(v, float)
+    n = np.sqrt(np.maximum(R_GLASS ** 2 - u ** 2 - v ** 2, 0)) - R_GLASS
+    return u[..., None] * EX + v[..., None] * EV + n[..., None] * EN
+
+def normal(p):
+    d = p - CTR
+    return d / np.linalg.norm(d, axis=-1, keepdims=True)
+
+def j1(x):                              # Bessel J1 by its integral
+    t = np.linspace(0, math.pi, 65)
+    wts = np.full(t.size, 1.0); wts[0] = wts[-1] = 0.5
+    return (np.cos(t - x[..., None] * np.sin(t)) * wts).sum(-1) * (t[1] - t[0]) / math.pi
+
+def piston(cos_t):
+    s = np.sqrt(np.clip(1 - cos_t ** 2, 0, 1))
+    x = K * A_PISTON * s
+    d = np.where(x < 1e-6, 1.0, 2 * j1(x) / np.where(x < 1e-6, 1, x))
+    return np.where(cos_t > 0, d, 0.0)
+
+# Speakers along the four edges; each a 6 x 2 element panel aimed along the glass at the centre
+edges = {
+    "bottom": [(u, -H / 2 - GAP) for u in np.arange(-W / 2 + SPK_STEP / 2, W / 2, SPK_STEP)],
+    "top":    [(u, H / 2 + GAP) for u in np.arange(-W / 2 + SPK_STEP / 2, W / 2, SPK_STEP)],
+    "left":   [(-W / 2 - GAP, v) for v in np.arange(-H / 2 + SPK_STEP / 2, H / 2, SPK_STEP)],
+    "right":  [(W / 2 + GAP, v) for v in np.arange(-H / 2 + SPK_STEP / 2, H / 2, SPK_STEP)],
+}
+elem_pos, elem_axis, elem_spk, elem_edge, spk_pos, spk_edge = [], [], [], [], [], []
+for name, pts in edges.items():
+    for (u, v) in pts:
+        base = surf(u, v); nrm = normal(base)
+        tgt = surf(0.0, 0.0)
+        ax = tgt - base; ax -= nrm * ax.dot(nrm); ax /= np.linalg.norm(ax)
+        along = np.cross(nrm, ax); along /= np.linalg.norm(along)
+        sid = len(spk_pos)
+        spk_pos.append(base + nrm * (H_SPK + PITCH * (NZ_E - 1) / 2)); spk_edge.append(name)
+        for i in range(NX_E):
+            for j in range(NZ_E):
+                p = base + nrm * (H_SPK + j * PITCH) + along * (i - (NX_E - 1) / 2) * PITCH
+                a = tgt - p; a /= np.linalg.norm(a)          # each panel tilted at the glass centre
+                elem_pos.append(p); elem_axis.append(a); elem_spk.append(sid); elem_edge.append(name)
+EP, EA = np.array(elem_pos), np.array(elem_axis)
+ESPK, EEDGE = np.array(elem_spk), np.array(elem_edge)
+SP, SEDGE = np.array(spk_pos), np.array(spk_edge)
+
+def green(pts, sel=None, onglass=True):
+    """Pressure per unit drive (Pa per element at P1_ELEM) from the selected elements at the points: shape (npts, nel)."""
+    ep = EP if sel is None else EP[sel]; ea = EA if sel is None else EA[sel]
+    d = pts[:, None, :] - ep[None, :, :]
+    r = np.linalg.norm(d, axis=-1)
+    cos_t = np.einsum("pek,ek->pe", d, ea) / r
+    g = P1_ELEM * piston(cos_t) * np.exp(1j * K * r - ALPHA * r) / r
+    if onglass:                          # the line of sight must stay above the tangent plane at the point
+        nrm = normal(pts)
+        vis = np.einsum("pek,pk->pe", -d, nrm) > 0
+        g = g * vis
+    return g
+
+def field(pts, w, sel, onglass=True, chunk=4000):
+    out = np.empty(len(pts), complex)
+    for i in range(0, len(pts), chunk):
+        out[i:i + chunk] = green(pts[i:i + chunk], sel, onglass) @ w
+    return out
+
+# Coverage: number of speakers that see each point of the glass
+gu = np.linspace(-W / 2, W / 2, 151); gv = np.linspace(-H / 2, H / 2, 101)
+UU, VV = np.meshgrid(gu, gv)
+PG = surf(UU, VV).reshape(-1, 3)
+d = PG[:, None, :] - SP[None, :, :]
+vis_spk = np.einsum("pek,pk->pe", -d, normal(PG)) > 0
+cover = vis_spk.sum(1).reshape(UU.shape)
+
+# Focus: a drop up and to the right of the centre, pushed up and to the right
+FU, FV = 0.30, 0.15
+PF = surf(FU, FV)[None, :]
+push = 0.5 * EX + 0.866 * EV; push -= normal(PF)[0] * push.dot(normal(PF)[0]); push /= np.linalg.norm(push)
+dirs = PF[0] - EP; dirs /= np.linalg.norm(dirs, axis=1, keepdims=True)
+gf_all = green(PF, None)[0]
+SEL = (dirs @ push > 0.5) & (np.abs(gf_all) > 0)        # elements whose beams push the right way and see the drop
+gf = gf_all[SEL]
+n_spk = len(set(ESPK[SEL]))
+
+p_target = P_REF * 10 ** (L_FOCUS_DB / 20)
+w_phase = np.conj(gf) / np.abs(gf)                      # phase-only, all elements at full drive
+p_full = np.abs(gf @ w_phase)
+drive_phase = p_target / p_full                         # drive relative to the element's rated drive
+w_phase = w_phase * drive_phase
+
+# Field on the glass
+gu2 = np.linspace(-W / 2, W / 2, 501); gv2 = np.linspace(-H / 2, H / 2, 335)
+U2, V2 = np.meshgrid(gu2, gv2)
+L_glass = db(field(surf(U2, V2).reshape(-1, 3), w_phase, SEL)).reshape(U2.shape)
+zu = FU + np.linspace(-0.02, 0.02, 81); zv = FV + np.linspace(-0.02, 0.02, 81)
+ZU, ZV = np.meshgrid(zu, zv)
+L_zoom = db(field(surf(ZU, ZV).reshape(-1, 3), w_phase, SEL)).reshape(ZU.shape)
+def width6(line, step):                 # -6 dB width of the main lobe through the maximum
+    i0 = int(np.argmax(line)); thr = line[i0] - 6
+    a = i0
+    while a > 0 and line[a - 1] >= thr: a -= 1
+    b = i0
+    while b < len(line) - 1 and line[b + 1] >= thr: b += 1
+    return (b - a + 1) * step
+iz = np.unravel_index(np.argmax(L_zoom), L_zoom.shape)
+spot_u = width6(L_zoom[iz[0], :], zu[1] - zu[0]); spot_v = width6(L_zoom[:, iz[1]], zv[1] - zv[0])
+
+# Pedestrian zone: cylinder of radius R_ZONE, 0.5-2.0 m above the ground, all around the glass centre
+def zone(nphi, nz):
+    phi = np.linspace(-math.pi, math.pi, nphi, endpoint=False)
+    z = np.linspace(GROUND + 0.5, GROUND + 2.0, nz)
+    PH, ZZ = np.meshgrid(phi, z)
+    pts = np.stack([R_ZONE * np.sin(PH), R_ZONE * np.cos(PH), ZZ], -1).reshape(-1, 3)
+    return PH, ZZ, pts
+
+# Nulls on a head-sized patch at the loudest point of the zone: least drive power with the focus fixed and zero at the null points
+L_z0 = db(field(pz_f := zone(2520, 150)[2], w_phase, SEL, onglass=False)).reshape(150, 2520)
+PHf, ZZf, _ = zone(2520, 150)
+m0 = 10 * np.log10(np.mean((P_REF * 10 ** (L_z0 / 20)) ** 2) / P_REF ** 2); x0 = L_z0.max()
+ih = np.unravel_index(np.argmax(L_z0), L_z0.shape)
+hc = np.array([R_ZONE * math.sin(PHf[ih]), R_ZONE * math.cos(PHf[ih]), ZZf[ih]])
+et = np.array([math.cos(PHf[ih]), -math.sin(PHf[ih]), 0.0]); ez = np.array([0.0, 0.0, 1.0])
+def patch(n, size):
+    a = np.linspace(-size / 2, size / 2, n)
+    A_, B_ = np.meshgrid(a, a)
+    return A_, B_, hc + A_[..., None] * et + B_[..., None] * ez
+PA, PB, PP = patch(61, 0.30)
+def patch_stats(w):
+    p = field(PP.reshape(-1, 3), w, SEL, onglass=False)
+    inner = (np.abs(PA) <= 0.10) & (np.abs(PB) <= 0.10)
+    L = db(p).reshape(PA.shape)
+    return L, 10 * np.log10(np.mean(np.abs(p.reshape(PA.shape)[inner]) ** 2) / P_REF ** 2)
+Lp0, mp0 = patch_stats(w_phase)
+trade = []
+for n in (3, 5, 7, 11):                                  # n x n null points on a 20 x 20 cm patch
+    _, _, NP = patch(n, 0.20)
+    Gn = green(NP.reshape(-1, 3), SEL, onglass=False)
+    # minimum |w|^2 subject to gf.w = p_target and Gn.w = 0
+    G = np.vstack([gf[None, :], Gn])
+    b = np.zeros(G.shape[0], complex); b[0] = p_target
+    w = G.conj().T @ np.linalg.solve(G @ G.conj().T, b)
+    L, mp = patch_stats(w)
+    trade.append((n, mp0 - mp, 20 * np.log10(np.abs(w).max() / np.abs(w_phase).max()),
+                  10 * np.log10(np.sum(np.abs(w) ** 2) / np.sum(np.abs(w_phase) ** 2)), L, w))
+best = [t for t in trade if t[0] == 11][0]
+mz_best = 10 * np.log10(np.mean(np.abs(field(pz_f, best[5], SEL, onglass=False)) ** 2) / P_REF ** 2)
+rng = np.random.default_rng(1)
+err = []
+for ph_deg, amp_db in ((1, 0.1), (5, 0.5), (10, 1.0)):   # rms phase and amplitude errors of the elements
+    red = []
+    for _ in range(3):
+        e = np.exp(1j * np.radians(ph_deg) * rng.standard_normal(SEL.sum())) * 10 ** (amp_db / 20 * rng.standard_normal(SEL.sum()))
+        Le, me = patch_stats(best[5] * e)
+        red.append(mp0 - me)
+    err.append((ph_deg, amp_db, float(np.mean(red))))
+    if ph_deg == 5: L_err5 = Le
+
+print(f"Wavelength {LAM*1e3:.1f} mm; {len(SP)} speakers, {len(EP)} elements; glass radius {R_GLASS} m, speaker height {H_SPK*100:.0f}-{(H_SPK+PITCH)*100:.0f} cm")
+print(f"Reach of one speaker d = sqrt(2 R h) = {math.sqrt(2*R_GLASS*H_SPK):.2f} m; coverage min/median/max {cover.min()}/{int(np.median(cover))}/{cover.max()} speakers; area seen by >=3: {100*(cover>=3).mean():.0f} %")
+print(f"Focus at u={FU}, v={FV}: {SEL.sum()} elements in {n_spk} speakers used")
+print(f"Phase-only drive for {L_FOCUS_DB:.0f} dB: {20*math.log10(drive_phase):+.1f} dB re rated element drive; full-drive focus {db(p_full):.1f} dB")
+print(f"Spot (-6 dB main lobe) {spot_u*1e3:.1f} x {spot_v*1e3:.1f} mm (across x up); glass map: median {np.median(L_glass):.0f} dB, 99th percentile {np.percentile(L_glass,99):.0f} dB, focus {L_glass.max():.0f} dB")
+print(f"Pedestrian zone at {R_ZONE} m, phase-only: mean {m0:.0f} dB, max {x0:.0f} dB at {math.degrees(PHf[ih]):.0f} deg, {ZZf[ih]-GROUND:.2f} m high")
+print(f"Head patch 20 x 20 cm at that point, phase-only: mean {mp0:.0f} dB")
+for n, dm, dpk, dpw, _, _ in trade:
+    print(f"  {n}x{n} nulls: patch mean -{dm:.1f} dB, peak element drive {dpk:+.1f} dB, total drive power {dpw:+.1f} dB")
+print(f"  zone mean with 11x11 nulls: {mz_best-m0:+.1f} dB")
+for ph, am, r in err:
+    print(f"  11x11 nulls with {ph} deg / {am} dB rms element errors: patch mean -{r:.1f} dB")
+
+# Figures
+CM = "viridis"
+EDGE_COL = {"bottom": S1, "top": S4, "left": S2, "right": S3}
+
+fig = plt.figure(figsize=(6.6, 4.6))
+ax = fig.add_subplot(projection="3d", computed_zorder=False)
+Pg = surf(U2[::6, ::6], V2[::6, ::6])
+cols = plt.get_cmap(CM)((np.clip(L_glass[::6, ::6], 110, 160) - 110) / 50)
+ax.plot_surface(Pg[..., 0], Pg[..., 1], Pg[..., 2], facecolors=cols, rstride=1, cstride=1, linewidth=0, antialiased=False, shade=False, zorder=1)
+used = set(ESPK[SEL])
+for s, (p, e) in enumerate(zip(SP, SEDGE)):
+    ax.scatter(*p, s=14, color=EDGE_COL[e], edgecolor=S6 if s in used else "none", linewidth=0.8, depthshade=False, zorder=3)
+for s in used:
+    a = SP[s]; b = PF[0]; dvec = (b - a) / np.linalg.norm(b - a)
+    ax.plot(*np.stack([a, b + 0.8 * dvec]).T, color=S5, lw=0.8, zorder=4)
+ax.scatter(*PF[0], s=40, color=S2, marker="x", depthshade=False, zorder=5)
+ax.set_xlabel("across (m)"); ax.set_ylabel("forward (m)"); ax.set_zlabel("up (m)")
+ax.set_xlim(-0.9, 0.9); ax.set_ylim(-0.9, 0.9); ax.set_zlim(-0.6, 0.9)
+ax.set_box_aspect((1.8, 1.8, 1.5)); ax.view_init(elev=38, azim=55)
+sm = plt.cm.ScalarMappable(cmap=CM, norm=plt.Normalize(110, 160)); sm.set_array([])
+fig.colorbar(sm, ax=ax, shrink=0.6, pad=0.08, label="sound level on the glass (dB)")
+fig.tight_layout(); fig.savefig(OUT + "model_3d.pdf", metadata=META); plt.close(fig)
+
+fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7), gridspec_kw={"width_ratios": [1.5, 1.5, 1.05]})
+ext = [-W / 2, W / 2, -H / 2, H / 2]
+im = axs[0].imshow(cover, origin="lower", extent=ext, cmap=CM, vmin=0, vmax=cover.max())
+cs = axs[0].contour(UU, VV, cover, levels=[2.5], colors=S2, linewidths=1.2)
+fig.colorbar(im, ax=axs[0], fraction=0.046, pad=0.03, label="speakers in view")
+axs[0].set_title("(a) coverage", fontsize=9)
+im = axs[1].imshow(L_glass, origin="lower", extent=ext, cmap=CM, vmin=110, vmax=160)
+axs[1].plot(FU, FV, "x", color=S2, ms=5)
+fig.colorbar(im, ax=axs[1], fraction=0.046, pad=0.03, label="level (dB)")
+axs[1].set_title("(b) level; focus: cross", fontsize=9)
+im = axs[2].imshow(L_zoom, origin="lower", extent=[-20, 20, -20, 20], cmap=CM, vmin=130, vmax=160)
+axs[2].set_title("(c) around the focus", fontsize=9)
+fig.colorbar(im, ax=axs[2], fraction=0.046, pad=0.03)
+axs[2].set_xlabel("mm"); axs[2].set_ylabel("mm")
+for a in axs[:2]:
+    a.set_xlabel("across (m)"); a.set_ylabel("up the glass (m)")
+fig.tight_layout(); fig.savefig(OUT + "model_maps.pdf", metadata=META); plt.close(fig)
+
+fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.5), gridspec_kw={"width_ratios": [2.2, 1, 1]})
+Lc = L_z0.reshape(50, 3, 360, 7).max(axis=(1, 3))
+im = axs[0].imshow(Lc, origin="lower", aspect="auto", cmap=CM, vmin=60, vmax=130, extent=[-180, 180, 0.5, 2.0])
+axs[0].plot(math.degrees(PHf[ih]), ZZf[ih] - GROUND, "s", mfc="none", color=S2, ms=6)
+axs[0].set_xlabel("direction (degrees, 0 = ahead, 90 = right)"); axs[0].set_ylabel("height (m)")
+axs[0].set_title(f"(a) {R_ZONE:.0f} m around the glass", fontsize=9)
+fig.colorbar(im, ax=axs[0], fraction=0.04, pad=0.02, label="max. level (dB)")
+for a, L, t in ((axs[1], Lp0, "(b) square, no nulls"), (axs[2], L_err5, "(c) 11 x 11 nulls, 5°")):
+    im = a.imshow(L, origin="lower", cmap=CM, vmin=60, vmax=130, extent=[-15, 15, -15, 15])
+    a.plot([-10, 10, 10, -10, -10], [-10, -10, 10, 10, -10], color=S2, lw=0.8)
+    a.set_title(t, fontsize=9); a.set_xlabel("cm"); a.grid(False)
+axs[1].set_ylabel("cm")
+for a in axs: a.grid(False)
+fig.tight_layout(); fig.savefig(OUT + "model_quiet.pdf", metadata=META); plt.close(fig)

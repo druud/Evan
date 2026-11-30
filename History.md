@@ -32,3 +32,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 4: the cooperating edge speakers (A89) described as a phased array, each speaker itself a small phased array.
 - Wiper paper Draft 5 (A93): the same edge speakers steer nulls (anti-phase) towards cabin and surroundings; absorbers at the far edge; null depth measured in rig step 6.
 - Wiper paper Draft 6 (A94): no absorbers, everything active; curved glass (speaker height d^2/2R); FMVSS 104 read and summarised (A84).
+- Wiper paper Draft 7 (A95): field model of the focused array on a curved windscreen (make_model.py, three figures); spot, drive, null depth; speakers on all four sides, one side per push.
