@@ -244,3 +244,10 @@ Sources: EVcreate blogs, I&W document, trade press (Nov 2026) — confirm with R
 - docs/wheel-motor.svg — cutaway of the wheel unit (concept sketch, approx. to scale).
 - docs/cutaway/ — sources of the cutaway (gen.py, template.html, export_svg.py; see its README).
 - docs/paper/ — concept paper: evan_paper.tex, evan_paper.pdf, figures in fig/ (charts from make_figures.py; cutaway converted from the SVG). Chapter 3 retraces the four-motor concept and its dropped ideas (A57); motor spec, braking, mass, performance, ride comfort and controls compare both layouts (A58).
+
+## Side study: windscreens without wipers (A76, A79)
+- Second paper in this repository: docs/wiper/wiper_paper.pdf (Draft 1, 30 Nov 2026); scope [A79]: concept study with actuator layout, frequencies, plate-wave estimates and a bench test-rig design.
+- Findings from the models (estimates): water onto a 1.5 m² windscreen in 10 mm/h rain ~4 g/s at standstill, ~16 g/s at 100 km/h; evaporating it would take ~10–40 kW, so water must be moved, not evaporated. Air drag sheds 1 mm drops above ~60–90 km/h; small drops and standstill are the hard cases.
+- Low-frequency shaking (drop resonances ~40 Hz–1 kHz) is too loud for continuous use; ultrasonic bending waves (20–40 kHz) are inaudible and cheap in power if the laminate's loss factor is ≤ 0.1, but their effect on drops is unproven; surface acoustic waves suit sensor windows rather than a whole windscreen.
+- Proposed combination: low-hysteresis coating, the car's airflow, ultrasonic actuators in the black edge band, an air blade or bursts at standstill, a surface-wave camera zone, and a small wiper and washer kept for dirt and approval.
+- Next: bench rig steps 1–5 (contact angles, air-speed factor, laminate damping, drop response to vibration, cabin noise); approval texts (EU, FMVSS 104, UN R43) and several sources still to read.

@@ -1,0 +1,424 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{etoolbox}
+
+% Space check without the \penalty-100 of needspace: a new page only when the space is short
+% (not when the page is already overfull: its overflow starts the next page anyway).
+\makeatletter
+\newcommand{\needspace}[1]{\par\begingroup\dimen@=\dimexpr#1\relax
+  \ifdim\pagetotal>\z@ \ifdim\pagetotal<\pagegoal
+    \ifdim\dimen@>\dimexpr\pagegoal-\pagetotal\relax \newpage\fi\fi\fi\endgroup}
+\makeatother
+% Keep-with-next rule: a heading only starts on the current page if the first
+% paragraph after it, or at least its first 6 lines, fits on what is left of that page.
+\newtoks\pendingheads
+\newdimen\pendinghd
+\newcommand{\Head}[2]{\pendingheads=\expandafter{\the\pendingheads #2}\advance\pendinghd by #1\baselineskip\relax}
+% Keep-with-figure rule: text (with any pending heading) that is followed by a
+% figure moves to a new page together with the figure if both do not fit.
+\newcommand{\KeepFig}[5]{%
+  \setbox0=\vbox{\hsize=\linewidth\noindent\hspace*{\parindent}#1\par}%
+  \setbox2=\hbox{\includegraphics[#2]{#3}}%
+  \needspace{\dimexpr\ht0+\dp0+\ht2+\dp2+\pendinghd+5\baselineskip\relax}%
+  \the\pendingheads\global\pendingheads={}\global\pendinghd=0pt
+  #1\par
+  \begin{figure}[H]\centering\includegraphics[#2]{#3}\caption{#4}\label{#5}\end{figure}}
+% Section rule: no forced break; the keep-with-next rule applies.
+\newcommand{\SecBreak}{}
+\newcommand{\FirstPar}[1]{%
+  \setbox0=\vbox{\hsize=\linewidth\noindent\hspace*{\parindent}#1\par}%
+  \dimen0=\dimexpr\ht0+\dp0\relax
+  \ifdim\dimen0>6\baselineskip \dimen0=6\baselineskip\fi
+  \needspace{\dimexpr\dimen0+\pendinghd\relax}%
+  \the\pendingheads\global\pendingheads={}\global\pendinghd=0pt
+  #1\par}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+% List rule: the last 3 items of a list stay on one page (item counts via the .aux file).
+\makeatletter
+\newcounter{evlist}
+\setlist{before={\stepcounter{evlist}\edef\ev@lid{\arabic{evlist}}\def\ev@n{0}%
+  \@ifundefined{evlist@\ev@lid}{\def\ev@tot{999}}{\edef\ev@tot{\@nameuse{evlist@\ev@lid}}}}}
+\pretocmd{\@item}{\ifdefined\ev@n
+  \edef\ev@n{\the\numexpr\ev@n+1}\ifnum\ev@n>\numexpr\ev@tot-2\relax \@itempenalty\@M\fi\fi}{}{}
+\pretocmd{\endlist}{\ifdefined\ev@n
+  \immediate\write\@auxout{\string\global\string\@namedef{evlist@\ev@lid}{\ev@n}}\fi}{}{}
+\makeatother
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\unit}[1]{\,\mbox{#1}}
+
+\title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
+\author{Evan project}
+\newcommand{\DraftNo}{1}% incremented per publication round
+\date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can a car keep its windscreen free of water without a wiper? This paper follows that question from first principles to the design of a test rig. We (the inventor, the AI tool that did most of the searching, calculating and drafting, and you, the reader) first count the water: in heavy rain a windscreen collects about 4\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h}. Evaporating that would take 10--40\unit{kW}, so any alternative must move the water, not boil it. We then weigh the forces that pin a drop to glass against gravity and air drag, and go through the candidates: water-repellent coatings, airflow and air blades, low-frequency shaking near the drops' own resonances, ultrasonic bending waves in the whole pane, surface acoustic waves at megahertz frequencies, atomisation, electrowetting and heating. The simple models suggest that no single method clears a whole windscreen in all conditions. A combination looks feasible on paper: a low-hysteresis coating, the car's own airflow at speed, inaudible ultrasonic waves from actuators hidden in the black edge band, and a small wiper or washer kept for dirt and for the law. The second half of the paper designs a bench rig and a test programme to find out which parts of that combination work. All figures are estimates from simple models, with the assumptions stated; several key material values still have to be measured.
+\end{abstract}
+
+\tableofcontents
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{Introduction}}
+\FirstPar{The windscreen wiper is more than a century old. Several inventors patented window-cleaning devices around 1903, and a wiper is a legal requirement on almost every motor vehicle today~\cite{wpwiper}. It works: a rubber blade pushes water, snow and dirt aside. It also has costs. The blade wears and smears, the arm and motor add mass, the parked wiper adds drag and noise, and the swept pattern leaves the corners of the glass unwiped. Cameras and lidar windows on modern cars need clean glass too, and many of them sit where no wiper reaches.}
+
+Ideas to replace the wiper are almost as old. Ultrasonic cleaning of windscreens has been patented since at least the 1980s, and in 2013 a sports-car maker said it was investigating an ultrasonic ``force field'' for its windscreens (secondary reports~\cite{mclaren}). No production car has one that we know of. Small windows are another matter: cameras and sensors with vibrating or surface-wave-cleaned covers are being developed and tested~\cite{jmm2021,ius2019,mdpi2026,ti}.
+
+We set out to answer three questions:
+\begin{enumerate}
+\item What does physics allow: how much water must go, what holds it, and what does each method cost in power and noise?
+\item Which combination of methods could keep a whole windscreen clear, and what would remain for a wiper?
+\item How can we test this cheaply and convincingly?
+\end{enumerate}
+
+This paper is written as a journey that we take together. ``We'' are the inventor, who set the direction and made the decisions; an AI tool, which did most of the searching, calculating and drafting; and you, the reader, invited to check the numbers, find the mistakes and build on the result. It is a side study of the Evan project, which converts existing cars to electric drive; the windscreen problem is the same for any car. Options and decisions carry the project's labels (for example [A79]) so that they can be traced in its history.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{How much water?}\label{sec:water}}
+\FirstPar{We start by counting. Rain is described by its rate $R$ in millimetres per hour and by its drop sizes. The Marshall--Palmer distribution gives the number of drops per diameter as $N(D)=N_0\,e^{-\Lambda D}$ with $N_0=8000$\unit{m$^{-3}$\,mm$^{-1}$} and $\Lambda=4.1\,R^{-0.21}$\unit{mm$^{-1}$}~\cite{wpdsd}. Integrating the drop volumes gives the liquid water content of the air:
+\[
+  M_\ell = \rho_w\,\frac{\pi N_0}{\Lambda^4},
+\]
+about 0.16, 0.62 and 2.4\unit{g/m$^3$} at 2, 10 and 50\unit{mm/h}.}
+
+A windscreen meets rain in two ways. Standing still, it catches what falls on its horizontal projection. Moving, it also sweeps through the air and collects the drops in the volume it passes through each second. For a large windscreen of 1.5\unit{m$^2$} at 30$^\circ$ to the horizontal (an assumption that fits a people carrier; a saloon has about 1.0--1.2\unit{m$^2$}):
+\[
+  \dot m = \frac{R}{3600}\,A\cos\beta \;+\; M_\ell\, v\, A\sin\beta .
+\]
+
+\KeepFig{Figure~\ref{fig:water} shows the result. In heavy rain (10\unit{mm/h}) the glass collects about 3.6\unit{g/s} at a standstill and 16\unit{g/s} at 100\unit{km/h}; in a cloudburst (50\unit{mm/h}) up to 70--80\unit{g/s}. The right-hand axis shows what evaporating that water would cost: 9\unit{kW} in light rain and 37\unit{kW} in heavy rain at 100\unit{km/h}, at 2.26\unit{MJ/kg}. That is the whole drive power of a small car.}{width=0.85\textwidth}{fig/water.pdf}{Water arriving on a 1.5\unit{m$^2$} windscreen at 30$^\circ$ against car speed, for three rain rates (Marshall--Palmer drop distribution). Right axis: the power needed to evaporate it. Colours: Okabe--Ito palette.}{fig:water}
+
+This first number settles one question for the rest of the journey: \textbf{the water must be moved off the glass, not evaporated.} Heating has its place against ice and mist, but not against rain. Any method we consider has to shift drops sideways, upwards or off the surface, using forces that are far cheaper than boiling.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{What holds a drop to the glass}\label{sec:pinning}}
+\FirstPar{A drop on a tilted pane does not slide at once. Its front edge (advancing) and rear edge (receding) take different contact angles, and the difference, contact-angle hysteresis~\cite{wpcontact}, pins the contact line. A common estimate of the retention force is
+\[
+  F_r \approx k\,\gamma\,w\,(\cos\theta_r-\cos\theta_a),
+\]
+with surface tension $\gamma=0.072$\unit{N/m}, contact width $w$, receding and advancing angles $\theta_r$ and $\theta_a$, and a shape factor $k$ of order one (we use $k=1$).}
+
+Against it act three forces we can use:
+\begin{itemize}
+\item \textbf{Gravity} along the glass, $\rho_w V g\sin\beta$.
+\item \textbf{Air drag} of the flow over the glass, $\tfrac12\rho_a C_d A_f\,(k_u v)^2$, with the drop's frontal area $A_f$, a drag coefficient $C_d\approx1$ and a factor $k_u$ for the reduced air speed close to the glass (we assume $k_u=0.5$; it has to be measured).
+\item \textbf{Forces we add}: vibration, acoustic radiation, electric fields.
+\end{itemize}
+
+We compare three surfaces, with contact angles that are assumptions for now:
+\begin{table}[H]
+\centering
+\caption{Assumed contact angles and the resulting pinning of a 1\unit{mm} drop (sphere-equivalent diameter, mass 0.52\unit{mg}).}
+\label{tab:surfaces}
+\begin{tabularx}{\textwidth}{Lccccc}
+\toprule
+Surface & $\theta_a$ / $\theta_r$ & $F_r$ & $F_r/m$ & Slides by itself & Air moves it at \\
+\midrule
+Untreated glass & 40 / 15$^\circ$ & 32\unit{$\mu$N} & 60\unit{m/s$^2$} & above 3.5\unit{mm} & 86\unit{km/h} \\
+Hydrophobic coating & 110 / 90$^\circ$ & 28\unit{$\mu$N} & 54\unit{m/s$^2$} & above 3.3\unit{mm} & 64\unit{km/h} \\
+Superhydrophobic & 160 / 152$^\circ$ & 1.7\unit{$\mu$N} & 3\unit{m/s$^2$} & above 0.8\unit{mm} & 22\unit{km/h} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\KeepFig{Figure~\ref{fig:shedding} extends the table to all drop sizes. Two lessons stand out. First, small drops are the hard ones: pinning scales with the contact width, while gravity and drag scale with volume and frontal area, so a 0.5\unit{mm} drop on untreated glass needs about 120\unit{km/h} of airflow. Second, a coating helps mainly by lowering the hysteresis, not by raising the contact angle. Our ``hydrophobic'' case, with 20$^\circ$ of hysteresis, pins a drop almost as firmly as untreated glass; it sheds earlier only because a beaded drop sticks up further into the flow.}{width=0.85\textwidth}{fig/shedding.pdf}{Car speed at which air drag moves a drop up the windscreen, against drop size, for three assumed surfaces ($k_u=0.5$, $C_d=1$, 30$^\circ$ glass). Dashed: the size above which a drop slides down by gravity alone. Grey band: normal driving speeds. Colours: Okabe--Ito palette.}{fig:shedding}
+
+This matches common experience with water-repellent products, which make water ``bead up and run off''~\cite{wprainx} at speed but leave small drops behind in town. The real values of hysteresis and $k_u$ decide almost everything that follows, and they are the first things the rig must measure.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{The wiper as baseline}\label{sec:baseline}}
+\FirstPar{Before we try to beat the wiper, we list what it does, because an alternative must do all of it or leave some of it to a smaller wiper:}
+\begin{itemize}
+\item removes water at any speed, including standstill and drizzle;
+\item removes dirt, salt film, insects, bird droppings, snow and slush, together with washer fluid;
+\item sweeps a defined area at a defined frequency, which the approval rules check (section~\ref{sec:approval});
+\item costs little, is understood by every driver and garage, and fails visibly.
+\end{itemize}
+
+Its weaknesses are the openings for an alternative: wear and smearing, the unwiped corners, the parked blades in the airflow, noise, a motor and linkage of a few kilograms, and the lack of reach to cameras and sensors. Aircraft, for comparison, often clear their windscreens with hot engine air and water-repellent coatings instead of wipers~\cite{wpwiper}.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{The candidates}\label{sec:candidates}}
+\Head{2.5}{\subsection{Coatings}}
+\FirstPar{Water-repellent coatings, such as silicone-polymer glass treatments~\cite{wprainx}, raise the contact angle and, more importantly, can lower the hysteresis. They cost almost nothing to apply and use no power, but they wear: wipers, car washes, sand and ice abrade them, so they need renewing. Superhydrophobic surfaces, with textured layers, would let even small drops roll off at low speed (Table~\ref{tab:surfaces}), but such layers tend to be fragile and may scatter light, which a windscreen cannot accept. A coating is therefore the base layer of any wiperless scheme rather than a solution by itself.}
+
+\Head{2.5}{\subsection{The car's airflow and air blades}}
+\FirstPar{At speed the flow over the windscreen does work for free (Figure~\ref{fig:shedding}). It pushes drops upwards and over the roof, but only above some 50--90\unit{km/h} for millimetre drops, and it does nothing at a standstill. An air blade, a thin jet blown up the glass from a slot at its base, extends this to low speeds. A slot 1.2\unit{m} long and 1\unit{mm} wide at 40--60\unit{m/s} needs 50--70\unit{l/s} of air and about 50--160\unit{W} of air power (perhaps two to three times that at the fan). That is affordable, but the jet slows and spreads within some tens of centimetres, so a tall windscreen may need a second slot, and the hiss of the jet will be heard inside.}
+
+\Head{2.5}{\subsection{Low-frequency shaking}}
+\FirstPar{A drop is a small oscillator. Its basic shape mode (the Rayleigh $n=2$ mode of a free drop) has the frequency
+\[
+  f_2=\frac{1}{2\pi}\sqrt{\frac{8\gamma}{\rho_w R^3}},
+\]
+about 970, 340, 120 and 43\unit{Hz} for drops of 0.5, 1, 2 and 4\unit{mm} diameter (a drop on glass resonates somewhat lower). Shaking the glass near these frequencies makes drops rock, unpin and run together, and the rule for a rigid drop gives an idea of the shaking needed: the acceleration must exceed $F_r/m$, about 54\unit{m/s$^2$} for a 1\unit{mm} drop on a coated pane (Table~\ref{tab:surfaces}), perhaps a fifth of that with the help of resonance.}
+
+The problem is sound. A windscreen shaken at a few hundred hertz is a loudspeaker of 1.5\unit{m$^2$}. Below its coincidence frequency (about 2.9\unit{kHz} for this glass) it radiates poorly, with a radiation efficiency of perhaps 0.01--0.1, yet at the accelerations above it still radiates a sound power level of about 80--100\unit{dB}, on each side of the glass. That is far louder than a car interior at speed. Low-frequency shaking can therefore only work in short bursts, for example to clear a parked car before driving off, or at very low amplitude to help the other methods.
+
+\Head{2.5}{\subsection{Ultrasonic bending waves}}
+\FirstPar{Above 20\unit{kHz} the shaking is inaudible to people. A piezoelectric transducer bonded to the glass excites bending (flexural, or antisymmetric Lamb) waves that spread through the whole pane. We model the laminated windscreen (two 2.1\unit{mm} glass plies on a 0.76\unit{mm} PVB interlayer) as a thin plate of 4.2\unit{mm} glass, with Young's modulus 72.7\unit{GPa} (from the shear modulus of 29.8\unit{GPa}~\cite{wpsodalime} and an assumed Poisson's ratio of 0.22), density 2.52\unit{g/cm$^3$}~\cite{wpsodalime} and an areal mass of 11.4\unit{kg/m$^2$}. The bending-wave speed then grows with the square root of frequency~\cite{wplamb}:
+\[
+  c_f=\left(\frac{D}{\rho h}\right)^{1/4}\sqrt{\omega},\qquad D=\frac{E h^3}{12(1-\nu^2)} .
+\]}
+
+\KeepFig{Figure~\ref{fig:plate} shows what this means for the design. At 28--40\unit{kHz} the wavelength is 3--4\unit{cm}, so a standing wave in the pane has node lines every 1.5--2\unit{cm}. The PVB interlayer damps the waves; with an assumed loss factor of 0.05--0.2 (it depends strongly on temperature and frequency and must be measured), the amplitude falls by a factor $e$ within 10--50\unit{cm}. A windscreen of 1.5 by 1\unit{m} therefore needs several actuators along its edges, not one in a corner.}{width=0.85\textwidth}{fig/plate_waves.pdf}{Bending-wave length and amplitude decay length in a laminated windscreen against frequency (thin-plate model, 4.2\unit{mm} of glass, two assumed loss factors). Grey band: resonance frequencies of 0.5--4\unit{mm} drops; dashed: upper limit of hearing. Colours: Okabe--Ito palette.}{fig:plate}
+
+The power is small. Keeping the whole pane vibrating at an acceleration amplitude $a$ costs the damping loss $P=\omega\eta\cdot\tfrac12 m_s u^2 A$ with velocity amplitude $u=a/\omega$. At 28\unit{kHz} and a loss factor of 0.2:
+\begin{table}[H]
+\centering
+\caption{Ultrasonic budget for the whole 1.5\unit{m$^2$} windscreen at 28\unit{kHz} (loss factor 0.2), if it vibrated evenly; section~\ref{sec:design} drops that assumption.}
+\label{tab:us}
+\begin{tabular}{rrrr}
+\toprule
+Acceleration & Displacement & Power lost in the glass & Sound power into the cabin \\
+\midrule
+30\unit{g} & 10\unit{nm} & 0.8\unit{W} & 89\unit{dB} \\
+100\unit{g} & 32\unit{nm} & 9\unit{W} & 100\unit{dB} \\
+300\unit{g} & 95\unit{nm} & 84\unit{W} & 109\unit{dB} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two questions remain open. The first is whether such vibration moves drops at all. A millimetre drop resonates at a few hundred hertz and hardly follows a 28\unit{kHz} motion as a whole; what it does feel is a vibrating contact line, which is known to lower the effective hysteresis, and a standing-wave pattern that may herd drops onto node lines where they merge into larger drops that gravity and air can shed. How strong these effects are on a real windscreen is exactly what the rig has to show. The second is the cabin: above the coincidence frequency the glass radiates efficiently, and Table~\ref{tab:us} shows that strong ultrasonic driving puts 90--110\unit{dB} of airborne ultrasound into the cabin. Exposure limits for airborne ultrasound, and the hearing of children and pets, need checking before any road test.
+
+\Head{2.5}{\subsection{Surface acoustic waves}}
+\FirstPar{At megahertz frequencies the wavelength in glass becomes comparable with the thickness of one ply, and the waves run along the surface. Patents by one developer describe transducers on the windscreen edge driven at 0.4--1.5\unit{MHz} or 0.5--5\unit{MHz}, with Rayleigh waves above about 2.5\unit{MHz}, Lamb waves at about 1--2.5\unit{MHz} and plate waves below 1\unit{MHz} in 3\unit{mm} glass~\cite{echo1,echo2,echo3}. When such a wave reaches a drop it leaks into the water at the Rayleigh angle (about 28$^\circ$ from the normal in our model, from a Rayleigh speed of about 3.1\unit{km/s}), drives streaming inside the drop and pushes it along~\cite{echo3}; at high power it atomises the drop. Glass is not piezoelectric, so the waves are launched by bonded transducers or wedges rather than by electrodes on the glass~\cite{wpsaw,ius2019}.}
+
+This works well on small windows: camera covers with surface-wave cleaning have been demonstrated and tested on cars~\cite{jmm2021,mdpi2026}. On a whole windscreen the momentum budget is the limit. A sound wave absorbed by a drop pushes it with at most $P/c_w$, so holding a 1\unit{mm} drop against its pinning force takes about 40--50\unit{mW} of absorbed power on untreated or ordinarily coated glass and 2.5\unit{mW} on a superhydrophobic one. A windscreen in rain carries thousands to tens of thousands of such drops, which gives tens of watts to kilowatts, before the losses on the way from the transducer. Surface waves therefore suit sensor windows and small zones of the windscreen, such as the camera area behind the mirror, not the whole glass.
+
+\Head{2.5}{\subsection{Atomisation}}
+\FirstPar{Turning drops into a fine mist that the air carries away needs little energy in principle: the new surface of a 5\unit{$\mu$m} mist takes about 86\unit{J/kg}, against 2.26\unit{MJ/kg} to evaporate the same water. Real atomisers are far less efficient, and the mist must still be carried off, so atomisation helps against the last thin film and small drops rather than against heavy rain. The patents above aim at it at megahertz frequencies~\cite{echo2}; their power figures still have to be found.}
+
+\Head{2.5}{\subsection{Electrowetting}}
+\FirstPar{A voltage across a thin dielectric layer changes the contact angle of a drop on it (electrowetting on dielectric~\cite{wpew}), and patterned electrodes can move drops in a chosen direction. On a windscreen this needs transparent electrodes and a dielectric layer on the outer surface, which must survive sand, ice and car washes without losing transparency. We rate it as promising for small sensor windows and as a long-term option for the windscreen.}
+
+\Head{2.5}{\subsection{Heating}}
+\FirstPar{Heated windscreens, with fine wires or a transparent conductive layer, have been on sale for decades~\cite{wpwindshield}. They clear ice and mist with a few hundred watts, but section~\ref{sec:water} shows that they cannot clear rain. Heating stays a separate, existing function.}
+
+\Head{2.5}{\subsection{Summary}}
+\begin{table}[H]
+\centering
+\caption{The candidates in brief (estimates from sections~\ref{sec:water}--\ref{sec:candidates}).}
+\label{tab:summary}
+\begin{tabularx}{\textwidth}{lLLL}
+\toprule
+Method & Works best & Power & Main problem \\
+\midrule
+Coating & at speed, with large drops & none & wear; small drops stay \\
+Car airflow & above 50--90\unit{km/h} & none & nothing at standstill \\
+Air blade & low speed and standstill & 50--160\unit{W} air & jet range, noise \\
+Low-frequency shaking & parked car, short bursts & small & 80--100\unit{dB} of audible noise \\
+Ultrasonic bending waves & helping the above & 0.4--200\unit{W}, set by the laminate's damping & effect on drops unproven; cabin ultrasound \\
+Surface acoustic waves & sensor windows, camera zone & mW per drop & scale to a whole windscreen \\
+Atomisation & thin films, small drops & unknown & efficiency \\
+Electrowetting & small windows & small & durable transparent electrodes \\
+Heating & ice and mist & hundreds of W & cannot clear rain \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{A combination}\label{sec:combination}}
+\FirstPar{No single candidate covers standstill, drizzle, heavy rain and dirt. Put together, they might:}
+\begin{enumerate}
+\item \textbf{A low-hysteresis coating} on the outer glass, renewed at service intervals, as the base layer.
+\item \textbf{The car's airflow} for most of the water above about 60\unit{km/h}.
+\item \textbf{Ultrasonic actuators} (about 28--40\unit{kHz}) in the black ceramic band along the edges, outside the driver's view, to unpin small drops and herd them together at all speeds, at a few watts if the laminate's damping is low enough (section~\ref{sec:design}).
+\item \textbf{An air blade or short low-frequency bursts} for standstill and slow traffic; the rig decides which.
+\item \textbf{A surface-wave zone} in front of the cameras behind the mirror.
+\item \textbf{A small wiper and the washer}, kept for dirt, insects, snow and the approval rules, and used far less often, so that the blade lasts longer and the car is quieter.
+\end{enumerate}
+
+Even if the wiper stays, the combination has value: fewer wipes, a clearer view in the corners, cleaner sensor windows and a quieter car. A wiperless car is the end of that road, not its start.
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{Designing the ultrasonic part}\label{sec:design}}
+\Head{2.5}{\subsection{Actuator layout}}
+\FirstPar{Table~\ref{tab:us} assumed that the whole pane vibrates evenly. With damping it does not: each actuator lights up a strip near the edge, and the amplitude falls towards the middle. We take a windscreen 1.5\unit{m} wide and 1.0\unit{m} high, with actuators spread along the top and bottom edges (inside the black band at the bottom, behind the mirror base and headliner trim at the top), and ask what it takes to reach 30\unit{g} at the centre line. Each edge supplies half the vibration energy at the centre; the power is the energy flux that the actuators must feed into the glass, $P = 2 W\cdot\tfrac12 m_s u_e^2\,c_g$, with the edge amplitude $u_e$ and the group velocity $c_g=2c_f$.}
+
+\KeepFig{Figure~\ref{fig:layout} and Table~\ref{tab:layout} show the result. The loss factor of the laminate decides everything. At 0.05 the centre gets a third of the edge amplitude and less than half a watt suffices. At 0.2 the centre gets under 2\unit{\%}, the edges must be driven a hundred times harder (over 1000\unit{g}) and the power rises to about 200\unit{W}, which is neither affordable nor safe for the glass and its bonds.}{width=0.85\textwidth}{fig/layout.pdf}{Vibration amplitude across the height of a 1\unit{m} windscreen, relative to the centre, at 28\unit{kHz} with actuators along the top and bottom edges, for three loss factors of the laminate. Colours: Okabe--Ito palette.}{fig:layout}
+
+\begin{table}[H]
+\centering
+\caption{Ultrasonic actuators along the top and bottom edges of a 1.5\,$\times$\,1.0\unit{m} windscreen: what it takes to reach 30\unit{g} at the centre line.}
+\label{tab:layout}
+\begin{tabular}{rrrrr}
+\toprule
+Frequency & Loss factor & Centre / edge amplitude & Edge acceleration & Power into the glass \\
+\midrule
+20\unit{kHz} & 0.05 & 0.42 & 51\unit{g} & 0.5\unit{W} \\
+ & 0.1 & 0.17 & 122\unit{g} & 2.8\unit{W} \\
+ & 0.2 & 0.03 & 700\unit{g} & 91\unit{W} \\
+28\unit{kHz} & 0.05 & 0.36 & 60\unit{g} & 0.4\unit{W} \\
+ & 0.1 & 0.13 & 168\unit{g} & 3.2\unit{W} \\
+ & 0.2 & 0.016 & 1320\unit{g} & 198\unit{W} \\
+40\unit{kHz} & 0.05 & 0.29 & 73\unit{g} & 0.4\unit{W} \\
+ & 0.1 & 0.085 & 251\unit{g} & 4.2\unit{W} \\
+ & 0.2 & 0.007 & 2970\unit{g} & 584\unit{W} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This gives the design rules for the ultrasonic part:
+\begin{itemize}
+\item \textbf{Low end of the ultrasonic band:} the lowest frequency that is still inaudible (about 20--28\unit{kHz}) travels furthest.
+\item \textbf{Interlayer:} standard PVB is preferred to acoustic PVB, which is made to damp. The loss factor over temperature is the first measurement in step~3 of the test programme (section~\ref{sec:rig}).
+\item \textbf{Actuators on both long edges}, about every 15--25\unit{cm}, which gives 12--20 actuators for this windscreen. They are driven in groups with slightly different frequencies, or with a slow frequency sweep, so that the node lines of the standing waves move across the glass instead of leaving fixed dry and wet stripes.
+\item \textbf{A side-edge option:} if the damping is high, a narrower windscreen or extra actuators along the A-pillars shorten the path.
+\end{itemize}
+
+\Head{2.5}{\subsection{Drive and control}}
+\FirstPar{The drive is simple compared with the drive of a car: a 12\unit{V} supply, a few resonant drivers that track the transducers' resonance, and a controller that reads the rain sensor (as the patents above also propose~\cite{echo1,echo2}), the car speed and the outside temperature. The controller chooses the mode:}
+\begin{table}[H]
+\centering
+\caption{Operating modes of the combination (a proposal, to be tuned on the rig).}
+\label{tab:modes}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+Situation & Mode \\
+\midrule
+Parked, before driving off & Short low-frequency bursts or air blade, then ultrasound; wiper if the glass stays wet \\
+Standstill and town, 0--50\unit{km/h} & Ultrasound continuously in rain; air blade if fitted; wiper on demand \\
+Rural and motorway, above about 60\unit{km/h} & Airflow does most of the work; ultrasound at low power for small drops \\
+Drizzle and spray from other cars & Ultrasound with frequency sweep; surface-wave zone for the camera \\
+Dirt, insects, salt & Washer fluid with ultrasound, then wiper \\
+Snow and ice & Heating and wiper; ultrasound off until the glass is clear \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Head{2.5}{\subsection{Where it could go first}}
+\FirstPar{Some windows are easier than a windscreen and could carry the technology first:}
+\begin{itemize}
+\item \textbf{Sensor windows} for cameras and lidar: small, flat, often not laminated, and out of reach of wipers.
+\item \textbf{Rear windows and side mirrors}: no wiper rule for the mirror glass; the rear window is a single tempered pane with less damping.
+\item \textbf{Retrofit:} an add-on kit for existing cars, bonded in the black band, that reduces wiper use; this fits the conversion approach of the Evan project.
+\item \textbf{Helmets and visors}, which one of the patents also mentions~\cite{echo1}, and windows of buses, trains and boats.
+\end{itemize}
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{Approval}\label{sec:approval}}
+\FirstPar{A windscreen wiping and washing system is a legal requirement for cars in most markets~\cite{wpwiper}. In the European Union the requirements are part of type approval; we believe they are set by Regulation (EU) No~1008/2010, now under the General Safety Regulation (EU) 2019/2144, and in the United States by FMVSS~104 (both not yet checked: the official texts could not be reached from our tools). As far as we know these rules define the area that must be swept and the wiping frequency, which a system without a moving blade cannot meet as written.}
+
+For this study that leads to three points:
+\begin{itemize}
+\item A first product keeps a wiper that meets the rules and adds the new system on top, as an assistance function; this needs no change in the rules.
+\item The glass itself remains subject to the glazing rules (UN Regulation No~43, to check), including light transmission and optical distortion; bonded actuators and coatings must not change them in the driver's field of view.
+\item Replacing the wiper altogether would need performance-based requirements (a cleared area within a given time at given rain rates) instead of mechanical ones. Test data of the kind the rig produces would be the basis for such a proposal.
+\end{itemize}
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{Test-rig design}\label{sec:rig}}
+\Head{2.5}{\subsection{Aims}}
+\FirstPar{The models above rest on a handful of numbers that nobody has measured on this glass: the contact angles and hysteresis of real coated windscreens, the air speed factor $k_u$, the damping of the laminate, and above all the response of drops to ultrasonic bending waves. The rig is designed to measure those first, and only then to test combinations.}
+
+\KeepFig{Figure~\ref{fig:rig} shows the bench rig. A complete windscreen, bought used, is bonded into a stiff frame with the usual polyurethane bead, so that its edges are held as in a car. The frame tilts from 20 to 60$^\circ$. Rain comes from a row of nozzles above, airflow from a blower and duct along the base, and a camera behind the glass looks through it at a test chart.}{width=0.8\textwidth}{fig/rig.pdf}{Bench rig, side view (schematic, not to scale): windscreen in a tilting frame, actuators in the edge band, rain nozzles, blower with duct, and camera with test chart behind the glass. Colours: Okabe--Ito palette.}{fig:rig}
+
+\Head{2.5}{\subsection{Parts}}
+\begin{itemize}
+\item \textbf{Glass:} two or three used windscreens of one large model (for example the Grand Espace~IV of the Evan study), one left untreated and one coated; offcuts of the same glass for small-sample tests.
+\item \textbf{Actuators:} bolt-clamped (Langevin) ultrasonic transducers of 28 and 40\unit{kHz} as used in ultrasonic cleaning baths, and piezoceramic discs and patches, bonded with epoxy in the black band; two electrodynamic exciters as used for glass loudspeakers, for 40--1000\unit{Hz}; later one megahertz wedge transducer for a camera zone.
+\item \textbf{Drive:} signal generator, a frequency-tracking ultrasonic driver per transducer group, and an audio amplifier for the exciters; voltage and current logged to give electrical power.
+\item \textbf{Rain:} a row of spray nozzles on a manifold with a flow meter, calibrated with collection trays to 1, 5, 20 and 50\unit{mm/h}; a fine-mist nozzle for drizzle; a syringe pump for single drops of known size.
+\item \textbf{Air:} a centrifugal blower with a flat duct over part of the glass width, up to about 30\unit{m/s} (about 110\unit{km/h}); an anemometer for the speed profile above the glass.
+\item \textbf{Measurement:} a camera behind the glass with a high-contrast chart to measure the cleared area and image sharpness; a high-speed camera (borrowed or hired) for drop motion; miniature accelerometers at several points, and a laser vibrometer if one can be borrowed, for the vibration field; a measurement microphone with ultrasonic range at the driver's head position; thermocouples on the glass and the transducers.
+\end{itemize}
+
+\Head{2.5}{\subsection{Programme}}
+\begin{table}[H]
+\centering
+\caption{Test programme.}
+\label{tab:tests}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+Step & Content and result \\
+\midrule
+1. Surfaces & Advancing and receding angles on untreated and coated glass, new and after abrasion (tilting-plate method with single drops). Gives $F_r$ for Figure~\ref{fig:shedding}. \\
+2. Air & Shedding speed of single drops against drop size with the blower; gives $k_u$. \\
+3. Vibration field & Frequency sweeps 40\unit{Hz}--100\unit{kHz}: modes, damping (loss factor) at 0, 20 and 40\unit{$^\circ$C}, acceleration maps per actuator layout; electrical power. \\
+4. Drops under vibration & Single drops, then sprayed fields: threshold acceleration for unpinning against frequency and surface; herding and merging on node lines; the effect of frequency sweeping. \\
+5. Noise & Audible and ultrasonic sound pressure at the driver's head for each mode of operation. \\
+6. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and actuation (wiper as reference). \\
+7. Dirt & Washer fluid with standard road dirt and insect residue, with and without vibration. \\
+8. Endurance & Hours of operation: bond and transducer temperature, coating wear, glass integrity. \\
+9. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Steps 1--5 need only small parts of the rig and give the numbers that decide whether the rest is worth doing. If step~4 shows that ultrasonic bending waves do not unpin drops at affordable accelerations (Table~\ref{tab:us}), the combination falls back on coating, air and a wiper used less often, and the rig still yields a measured basis for that.
+
+\Head{2.5}{\subsection{What counts as success}}
+\FirstPar{We set the targets before measuring, so that the results cannot shift them:}
+\begin{itemize}
+\item at 10\unit{mm/h} and 0--130\unit{km/h}, at least 95\unit{\%} of the main viewing zone clear within 2\unit{s} and kept clear, with the wiper off;
+\item electrical power below 50\unit{W} in steady operation;
+\item no audible tone from the system above the car's own interior noise, and airborne ultrasound below the applicable exposure limits at the occupants' heads;
+\item no measurable change in the optical quality of the glass, and no damage to glass or bonds after the endurance step.
+\end{itemize}
+
+%-------------------------------------------------------------
+\SecBreak
+\Head{3.5}{\section{Open issues and risks}}
+\begin{enumerate}
+\item \textbf{Drop response to ultrasound}: the central unknown; the simple models cannot predict it.
+\item \textbf{Material values}: contact angles and hysteresis of real coated glass, and the loss factor of the laminate over temperature, are assumptions.
+\item \textbf{Cabin ultrasound}: exposure limits and effects on children and pets must be checked before road tests.
+\item \textbf{Glass and bonds}: long-term vibration of a laminated, bonded safety part; the windscreen is also a structural part of many car bodies.
+\item \textbf{Dirt, snow and ice}: probably beyond the new methods; a wiper or washer stays.
+\item \textbf{Rules}: the approval texts must be read; a wiperless car needs new performance-based rules.
+\item \textbf{Prior art and patents}: ultrasonic and surface-wave windscreen clearing is patented (for example~\cite{echo1,echo2,echo3}); designs must be checked against claims in force.
+\item \textbf{Sources}: several references below were seen only through search summaries and still have to be read.
+\end{enumerate}
+
+This is where our second journey stands after its first day: the physics rules out evaporation, makes the car's own airflow and a good coating the workhorses, and leaves ultrasound as the promising but unproven helper. The rig is designed to settle that question with a few weeks of measurements.
+
+%-------------------------------------------------------------
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{wpwiper} Wikipedia, ``Windscreen wiper'' (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Windscreen_wiper}
+\bibitem{wpwindshield} Wikipedia, ``Windshield'' (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Windshield}
+\bibitem{wpdsd} Wikipedia, ``Raindrop size distribution'', Marshall--Palmer distribution (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Raindrop_size_distribution}
+\bibitem{wpcontact} Wikipedia, ``Contact angle'', contact angle hysteresis (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Contact_angle}
+\bibitem{wprainx} Wikipedia, ``Rain-X'' (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Rain-X}
+\bibitem{wpsodalime} Wikipedia, ``Soda--lime glass'', property table (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Soda\%E2\%80\%93lime_glass}
+\bibitem{wplamb} Wikipedia, ``Lamb waves'' (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Lamb_waves}
+\bibitem{wpsaw} Wikipedia, ``Surface acoustic wave'' (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Surface_acoustic_wave}
+\bibitem{wpew} Wikipedia, ``Electrowetting'' (read 30 November 2026). \url{https://en.wikipedia.org/wiki/Electrowetting}
+\bibitem{echo1} D.R.M.~Trevett, P.N.~Trevett (Echovista GmbH), ``Ultrasonically clearing precipitation'', US~10207300~B2 (read 30 November 2026). \url{https://patents.google.com/patent/US10207300B2/en}
+\bibitem{echo2} D.R.M.~Trevett, P.N.~Trevett (Echovista GmbH), ``Clearing precipitation'', US~9316436~B2 (read 30 November 2026). \url{https://patents.google.com/patent/US9316436B2/en}
+\bibitem{echo3} D.~Trevett, P.~Trevett, H.~Faustmann (Echovista GmbH), ``Apparatus and method for clearing water from a window'', US~2016/0137166~A1 (read 30 November 2026). \url{https://patents.google.com/patent/US20160137166A1/en}
+\bibitem{mclaren} Autoblog, ``McLaren ultrasonic windshield wiper technology report'', 17 December 2013 (seen via a search summary, not yet read). \url{https://www.autoblog.com/2013/12/17/mclaren-ultrasonic-windshield-wiper-technology-report/}
+\bibitem{jmm2021} ``SAW-driven self-cleaning drop free glass for automotive sensors'', J.\ Micromech.\ Microeng., 2021 (seen via a search summary, not yet read). \url{https://www.aminer.cn/pub/628d1c675aee126c0f3ad212/saw-driven-self-cleaning-drop-free-glass-for-automotive-sensors}
+\bibitem{ius2019} Nakamura et al., IEEE International Ultrasonics Symposium 2019, poster on surface waves in layered windscreen glass (seen via a search summary, not yet read). \url{https://ewh.ieee.org/conf/ius/2019/media/files/0621.pdf}
+\bibitem{mdpi2026} MDPI \emph{Symmetry} 18(2):347, 2026, surface-acoustic-wave cleaning cover lens for camera modules (seen via a search summary, not yet read). \url{https://www.mdpi.com/2073-8994/18/2/347}
+\bibitem{ti} Texas Instruments, ``Lens cleaning'' technical article SSZT049 (seen via a search summary, not yet read). \url{https://www.ti.com/lit/SSZT049}
+\end{thebibliography}
+
+\end{document}
