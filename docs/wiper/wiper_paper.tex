@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass without wipers:\\ultrasound, vibration and airflow on car windscreens}\\[4pt]\large Concept study and test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{13}% incremented per publication round
+\newcommand{\DraftNo}{14}% incremented per publication round
 \date{30 November 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -395,12 +395,22 @@ With such a loop the sound does not have to carry the water off the glass. It th
 \item \textbf{The rules.} The wiper remains the power-driven wiping system that FMVSS~104 requires, with its speeds and wiped area~\cite{fmvss104}; the rule asks for the system, not for its use, so the sound can do most of the work without a change in the rules.
 \end{itemize}
 
+\Head{2.5}{\subsection{As a kit}\label{sec:kit}}
+\FirstPar{The system can also be fitted to an existing car, as an after-market kit (B22). The car keeps its own wiper and washer, in their normal park position; the kit adds the sound on top, as an assistance function (section~\ref{sec:approval}).}
+\begin{itemize}
+\item \textbf{Contents.} The raised bottom strip of speakers; panels for the pillars and the roof edge on clip or adhesive mounts; a camera at the mirror mount; an FPGA box on the 12\unit{V} supply; the coating for the glass.
+\item \textbf{Bottom rail (B34).} The bottom strip sits on a rail anchored at the wiper pivots: not on the shafts, which turn, but clamped under the fixed pivot nuts where the pivots pass through the cowl, below the arm hubs. These are two rigid points that every car already has, so nothing needs to be drilled. Clips on the cowl panel support the rail between the pivots, and act as the second anchor on cars with a single wiper. The arms sweep over the rail; whether they clear it, with the bottom row 6 to 7\unit{cm} above the glass, is to be checked per car.
+\item \textbf{Which cars.} The easiest cars are those whose wiper already parks below the rear edge of the bonnet, so that at rest little or nothing lies on the glass. On other cars the parked blade shades the beams only close to itself.
+\item \textbf{Fitting.} After mounting, a calibration drive: the camera loop measures where each speaker's focus lands on this particular glass (section~\ref{sec:control}).
+\item \textbf{Approval.} As an accessory, to be checked per country (in the Netherlands with the RDW); the car's own wiper remains the required system.
+\end{itemize}
+
 \Head{2.5}{\subsection{Where it could go first}}
 \FirstPar{Some windows are easier than a windscreen and could carry the technology first:}
 \begin{itemize}
 \item \textbf{Sensor windows} for cameras and lidar: small, flat, often not laminated, and out of reach of wipers.
 \item \textbf{Rear windows and side mirrors}: no wiper rule for the mirror glass; the rear window is a single tempered pane with less damping.
-\item \textbf{Retrofit:} an add-on kit for existing cars, bonded in the black band, that reduces wiper use; this fits the conversion approach of the Evan project.
+\item \textbf{Retrofit:} the kit of section~\ref{sec:kit}, which reduces wiper use; this fits the conversion approach of the Evan project.
 \item \textbf{Helmets and visors}, which one of the patents also mentions~\cite{echo1}, and windows of buses, trains and boats.
 \end{itemize}
 

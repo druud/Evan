@@ -39,3 +39,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 11 (B17): camera loop only, no microphones; a drop in the focus shakes at the burst rate, which a 1000 frames-per-second camera sees; feed-forward from outside temperature and speed.
 - Wiper paper Draft 12: each camera image compared with the previous one; correlation of the differences with the jittered burst sequence picks out the drops that respond to the sound, per focus.
 - Wiper paper Draft 13 (B19): the wiper as partner, parked under the bonnet rim, passing under the bottom row of speakers mounted slightly above the glass; it handles dirt, snow, ice and cloudbursts and remains the required system.
+- Wiper paper Draft 14 (B22, B34): as a kit for existing cars, keeping the car's own wiper; the bottom speaker strip on a rail clamped under the fixed wiper pivot nuts, with cowl clips between them.
