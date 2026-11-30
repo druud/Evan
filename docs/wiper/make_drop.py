@@ -24,8 +24,8 @@ ZETA = 0.1                  # damping ratio of that mode
 F_R = 28e-6                 # pinning force on coated glass, N (Table tab:surfaces)
 V_SLIP = 0.1                # contact-line speed at a net force of F_R, m/s
 L_NEED = 159.0              # steady level at the focus that just unpins the drop (Table tab:focus), dB
-L_RATED = 158.8             # focus level at rated drive in the field model with 10 x 5 panels (linear), dB
-L_NL = 152.9                # the same with the estimated non-linear loss, dB
+L_RATED = 164.9             # focus level at rated drive in the field model with 10 x 5 panels and the glass reflection (linear), dB
+L_NL = 158.9                # the same with the estimated non-linear loss, dB
 K_SP = M * (2 * math.pi * F0) ** 2
 C_D = 2 * ZETA * M * 2 * math.pi * F0
 XI = F_R / V_SLIP
@@ -92,10 +92,10 @@ for name, col, ls, sp, thr, pk in res:
 a.axvline(L_RATED, color=TXT2, lw=0.8, ls=":")
 a.text(L_RATED - 0.3, 0.45, "rated drive", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
 a.axvline(L_NL, color=TXT2, lw=0.8, ls=":")
-a.text(L_NL + 0.3, 0.33, "rated, non-linear", rotation=90, ha="left", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
+a.text(L_NL - 0.3, 0.45, "non-linear", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
 a.set_xlabel("mean level at the focus (dB)"); a.set_ylabel("drop speed (mm/s)")
 a.set_title("(a) speed of a 1 mm drop", fontsize=9)
-a.set_xlim(146, 163); a.set_ylim(0, 80)
+a.set_xlim(146, 167); a.set_ylim(0, 100)
 a.legend(fontsize=6.5, frameon=True, facecolor="white", edgecolor="none", framealpha=1, loc="upper left")
 a.grid(color=GRID, lw=0.5)
 b = axs[1]

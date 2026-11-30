@@ -37,6 +37,7 @@ SPK_STEP = float(os.environ.get("MODEL_STEP", 0.15))       # speaker spacing alo
 NX_E, NZ_E = (int(x) for x in os.environ.get("MODEL_PANEL", "10x5").split("x"))   # elements per speaker along the edge and in height
 L_FOCUS_DB = 159.0                      # level needed at the focus on coated glass, 1 mm drop (sec:focus)
 GROUND = -1.1                           # ground height relative to the glass centre, m
+REFL = float(os.environ.get("MODEL_REFL", 1.0))  # pressure reflection coefficient of the glass for points on it (B66); 0: free field
 R_ZONE = 4.0                            # radius of the pedestrian zone around the glass centre, m
 
 EX = np.array([1.0, 0.0, 0.0])                                  # across the car
@@ -102,7 +103,7 @@ def green(pts, sel=None, onglass=True):
     if onglass:                          # the line of sight must stay above the tangent plane at the point
         nrm = normal(pts)
         vis = np.einsum("pek,pk->pe", -d, nrm) > 0
-        g = g * vis
+        g = (1 + REFL) * g * vis         # direct plus reflected wave at a point on the rigid glass
     return g
 
 def field(pts, w, sel, onglass=True, chunk=4000):
@@ -177,6 +178,13 @@ def nl_check(w):
 nl = {}
 for name, w in (("rated", w_phase / drive_phase), ("needed", w_phase)):
     nl[name] = nl_check(w)
+lo, hi = -20.0, 20.0                                    # drive (dB re rated) at which the focus reaches L_FOCUS_DB with the non-linear loss
+for _ in range(25):
+    mid = (lo + hi) / 2
+    if nl_check(w_phase / drive_phase * 10 ** (mid / 20))[2] < L_FOCUS_DB: lo = mid
+    else: hi = mid
+drive_nl = (lo + hi) / 2
+nl["needed with loss"] = nl_check(w_phase / drive_phase * 10 ** (drive_nl / 20))
 xs = {L: (RHO_A * C_A ** 2) / (BETA_NL * K * math.sqrt(2) * P_REF * 10 ** (L / 20)) for L in (140, 150, 154, 160)}
 
 # Pedestrian zone: cylinder of radius R_ZONE, 0.5-2.0 m above the ground, all around the glass centre
@@ -236,6 +244,7 @@ print(f"Phase-only drive for {L_FOCUS_DB:.0f} dB: {20*math.log10(drive_phase):+.
 print(f"Spot (-6 dB main lobe) {spot_u*1e3:.1f} x {spot_v*1e3:.1f} mm (across x up); glass map: median {np.median(L_glass):.0f} dB, 99th percentile {np.percentile(L_glass,99):.0f} dB, focus {L_glass.max():.0f} dB")
 for name, (sg, l_lin, l_nl) in nl.items():
     print(f"Non-linear check at {name} drive: shock parameter per beam at the focus min/median/max {sg.min():.2f}/{np.median(sg):.2f}/{sg.max():.2f} (shock forms at 1); focus {l_lin:.1f} dB linear, {l_nl:.1f} dB with the loss of the fundamental ({l_nl-l_lin:+.1f} dB)")
+print(f"Drive for {L_FOCUS_DB:.0f} dB at the focus with the non-linear loss: {drive_nl:+.1f} dB re rated (reflection coefficient {REFL})")
 print("  plane-wave shock distance at 40 kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
 print(f"Pedestrian zone at {R_ZONE} m, phase-only: mean {m0:.0f} dB, max {x0:.0f} dB at {math.degrees(PHf[ih]):.0f} deg, {ZZf[ih]-GROUND:.2f} m high")
 print(f"Head patch 20 x 20 cm at that point, phase-only: mean {mp0:.0f} dB")
