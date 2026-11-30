@@ -269,3 +269,60 @@ for a, L, t in ((axs[1], Lp0, "(b) square, no nulls"), (axs[2], L_err5, "(c) 11 
 axs[1].set_ylabel("cm")
 for a in axs: a.grid(False)
 fig.tight_layout(); fig.savefig(OUT + "model_quiet.pdf", metadata=META); plt.close(fig)
+
+# Control chain (B08): camera image of the wet glass -> wet map -> sparse targets -> one matrix product -> element drive
+rng = np.random.default_rng(7)
+n_cl = 6
+cl_c = np.column_stack([rng.uniform(-0.6, 0.6, n_cl), rng.uniform(-0.4, 0.4, n_cl)])
+drops = [np.column_stack([rng.normal(cu, 0.04, 80), rng.normal(cv, 0.03, 80)]) for cu, cv in cl_c]
+drops.append(np.column_stack([rng.uniform(-W / 2, W / 2, 600), rng.uniform(-H / 2, H / 2, 600)]))
+drops = np.vstack(drops)
+dd = np.clip(rng.lognormal(math.log(0.8e-3), 0.5, len(drops)), 0.2e-3, 3e-3)      # drop diameters, m
+CELL = 0.01
+wet = np.zeros((int(H / CELL), int(W / CELL)))
+iu = np.clip(((drops[:, 0] + W / 2) / CELL).astype(int), 0, wet.shape[1] - 1)
+iv = np.clip(((drops[:, 1] + H / 2) / CELL).astype(int), 0, wet.shape[0] - 1)
+np.add.at(wet, (iv, iu), dd ** 2 * math.pi / 4 / CELL ** 2)                        # wetted fraction per 1 cm cell
+ky = np.fft.fftfreq(wet.shape[0]); kx = np.fft.fftfreq(wet.shape[1])
+blur = np.real(np.fft.ifft2(np.fft.fft2(wet) * np.exp(-2 * (math.pi * 3) ** 2 * (ky[:, None] ** 2 + kx[None, :] ** 2))))  # 3 cm Gaussian
+N_FOC = 4
+foci, m = [], blur.copy()
+for _ in range(N_FOC):                                                            # largest concentrations, at least 15 cm apart
+    i = np.unravel_index(np.argmax(m), m.shape)
+    fu, fv = (i[1] + 0.5) * CELL - W / 2, (i[0] + 0.5) * CELL - H / 2
+    foci.append((fu, fv))
+    yy, xx = np.ogrid[:m.shape[0], :m.shape[1]]
+    m[(yy - i[0]) ** 2 + (xx - i[1]) ** 2 < 15 ** 2] = -1
+w_all = np.zeros(len(EP), complex); sel_all = np.zeros(len(EP), bool); pushes = []
+for fu, fv in foci:                                                               # push up and away from the centre line
+    pf = surf(fu, fv)[None, :]; nf = normal(pf)[0]
+    pv = math.copysign(0.5, fu) * EX + 0.866 * EV; pv -= nf * pv.dot(nf); pv /= np.linalg.norm(pv); pushes.append(pv)
+    dr = pf[0] - EP; dr /= np.linalg.norm(dr, axis=1, keepdims=True)
+    g = green(pf, None)[0]
+    s = (dr @ pv > 0.5) & (np.abs(g) > 0)
+    w_all[s] += np.conj(g[s]) / np.abs(g[s]) / np.abs(g[s]).sum()                # one row of the physics matrix, conjugated
+    sel_all |= s
+w_c = w_all[sel_all]
+w_c = np.exp(1j * np.angle(w_c))                                                  # phase-only: every element at rated drive
+L_foc = [float(db(field(surf(fu, fv)[None, :], w_c, sel_all))[0]) for fu, fv in foci]
+L_ctl = db(field(surf(U2, V2).reshape(-1, 3), w_c, sel_all)).reshape(U2.shape)
+macs = sel_all.sum() * N_FOC
+print(f"Control chain: {len(drops)} drops, {N_FOC} targets, {sel_all.sum()} elements driven; levels at the targets at rated drive: " + ", ".join(f"{x:.0f}" for x in L_foc) + " dB")
+print(f"  one frame: {macs} complex multiply-adds; at 100 frames/s {macs*100/1e6:.1f} million per second")
+print(f"  phase steps of 1/64 period: step {360/64:.1f} deg, rms error {360/64/math.sqrt(12):.1f} deg")
+
+fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.7))
+im = axs[0].imshow(blur * 100, origin="lower", extent=[-W / 2, W / 2, -H / 2, H / 2], cmap=CM)
+axs[0].scatter(drops[:, 0], drops[:, 1], s=(dd * 1e3) ** 2 * 0.6, color="white", linewidth=0, alpha=0.7)
+fig.colorbar(im, ax=axs[0], fraction=0.046, pad=0.03, label="wetted area (%)")
+axs[0].set_title("(a) drops, wet map, targets", fontsize=9)
+im = axs[1].imshow(L_ctl, origin="lower", extent=[-W / 2, W / 2, -H / 2, H / 2], cmap=CM, vmin=110, vmax=160)
+fig.colorbar(im, ax=axs[1], fraction=0.046, pad=0.03, label="level (dB)")
+axs[1].set_title(f"(b) sound level, {N_FOC} foci at rated drive", fontsize=9)
+for a in axs:
+    for (fu, fv), pv in zip(foci, pushes):
+        a.plot(fu, fv, "x", color=S2, ms=6, mew=1.5)
+        a.annotate("", xy=(fu + 0.12 * pv.dot(EX), fv + 0.12 * pv.dot(EV)), xytext=(fu, fv),
+                   arrowprops=dict(arrowstyle="->", color=S2, lw=1.2))
+    a.set_xlabel("across (m)"); a.set_ylabel("up the glass (m)"); a.grid(False)
+fig.tight_layout(); fig.savefig(OUT + "model_control.pdf", metadata=META); plt.close(fig)
