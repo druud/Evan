@@ -58,3 +58,4 @@ Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a l
 - Wiper paper Draft 30 (B98): the ram-air duct as a funnel and two hoses with water traps, into a slot in the bottom speaker rail, for a kit; and a simple experiment anyone can start with now (funnel, hoses, slot, spray bottle, phone video at steady speeds), results welcome.
 - Wiper paper Draft 31: the hoses rise from the funnel to the glass, so caught water runs back out of a drain hole at the funnel (no water trap); air speed in each hose corrected to about 1.5 m/s.
 - Wiper paper Draft 32: a separate funnel per side, each with its own hose, flap and drain hole.
+- Wiper paper Draft 33: in its simplest form the ram-air jet has no flap and no drain hole: always on while driving, caught water runs out of the funnel's mouth; a flap only if needed against whistle, dust or snow.
