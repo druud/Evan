@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{39}% incremented per publication round
+\newcommand{\DraftNo}{40}% incremented per publication round
 \date{1 December 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -631,6 +631,19 @@ For this study that leads to three points:
 \item \textbf{Air:} a centrifugal blower with a flat duct over part of the glass width, up to about 30\unit{m/s} (about 110\unit{km/h}); an anemometer for the speed profile above the glass; a slot at the base of the glass, fed from the same blower at the pressures of a ram-air duct (about 50--500\unit{Pa}), with vanes turning its jet outwards by 0 to 45$^\circ$ (B94, B97).
 \item \textbf{Measurement:} a camera behind the glass with a high-contrast chart to measure the cleared area and image sharpness; a high-speed camera (borrowed or hired) for drop motion; miniature accelerometers at several points, and a laser vibrometer if one can be borrowed, for the vibration field; a measurement microphone with ultrasonic range at the driver's head position; thermocouples on the glass and the transducers.
 \end{itemize}
+
+\Head{2.5}{\subsection{Starter set for steps 1 and 2}}
+\FirstPar{Steps~1 and~2 (Table~\ref{tab:tests}) need far less than the full rig, and anyone with a workbench can run them (B115):}
+\begin{itemize}
+\item \textbf{Glass:} one pane of laminated glass, a used windscreen or an offcut of at least 30 by 30\unit{cm}, half of it coated with a commercial water repellent; a wooden frame that holds it at its edges and tilts it to about 30$^\circ$.
+\item \textbf{Sound:} one flat phased array of about 256 transducers of 10\unit{mm} at 40\unit{kHz}~\cite{murata} on some 17 by 17\unit{cm}, the size used for mid-air manipulation, where it gave 2585\unit{Pa} (162\unit{dB}) at a focus 20\unit{cm} away~\cite{pmcfocus}: about the level the drop model needs. A driver per element with phase steps of 1/64 period or finer and burst gating, for example an FPGA board with transistor drivers; a laboratory power supply that logs voltage and current. A stand holds the array 20--40\unit{cm} from the glass at a grazing angle, as an edge speaker would be.
+\item \textbf{Level:} a measurement microphone that reaches beyond 40\unit{kHz}, small enough to serve as a probe at the glass, with a calibrator.
+\item \textbf{Water:} a hand spray bottle with a fine and a coarse setting; a syringe or pipette for single drops of 1 to 3\unit{mm} (0.5 to 14\unit{mg}, checked on a milligram scale); tap and distilled water.
+\item \textbf{Camera:} a camera of at least 1000 frames per second (high-speed cameras can be hired), fixed behind the glass; steady, flicker-free LED light and a dark background; a second camera from the side as the reference; a trigger line from the drive to the camera, so that frames and bursts share one clock.
+\item \textbf{Analysis:} a computer that reads, per frame, the change of the image at the focus and correlates it with the burst sequence: the reading of step~2.
+\item \textbf{Safety:} the focus and its surroundings are far above the 100\unit{dB} guideline for the public at 40\unit{kHz}~\cite{irpa1984,icnirp2024}; keep head and hands out of the beams, wear ear protection, and keep pets away.
+\end{itemize}
+Everything is measured on a real wet screen; we would like to hear the results.
 
 \Head{2.5}{\subsection{Programme}}
 \begin{table}[H]
