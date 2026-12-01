@@ -16,6 +16,13 @@ Status: concept study. The first concept had four in-wheel motors; it was replac
 
 Labels like A10 mark options and decisions; `[A10]` marks where a label is introduced. Some labels are introduced in project documents that are not published.
 
+## Experiments wanted
+Two experiments for the windscreen study need no special equipment beyond a workbench, and the results are useful data (B119):
+- **Ram-air jet** (B98): two funnels at the front of the car, a hose from each to a slot along the base of the windscreen, a spray bottle or real rain, and a phone filming the glass at a few steady speeds on a quiet road, with and without the jet. How far up and out the drops go, and from which speed on, is what we would like to know.
+- **Starter set** (B115, B118): a laminated pane in a tilting frame, one 256-element 40 kHz phased array, a probe microphone, a spray bottle and a high-speed camera, to measure how drops respond to focused ultrasound and how well a camera reads it. The field model predicts the level and spot size to check against. Mind the safety notes: the focus is far above exposure guidelines.
+
+Both are described in [docs/wiper/wiper_paper.pdf](docs/wiper/wiper_paper.pdf) (sections on airflow and on the test rig). Results are welcome as an issue in this repository.
+
 ## Openness
 Evan does not patent its work. Everything here is published so it can be used, improved, and cannot be claimed by others later. See [LICENSE](LICENSE): CC BY 4.0 for documents and drawings, CERN-OHL-P v2 for hardware designs, MIT for code.
 
