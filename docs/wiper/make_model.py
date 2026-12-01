@@ -58,10 +58,15 @@ def normal(p):
     d = p - CTR
     return d / np.linalg.norm(d, axis=-1, keepdims=True)
 
-def j1(x):                              # Bessel J1 by its integral
-    t = np.linspace(0, math.pi, 65)
-    wts = np.full(t.size, 1.0); wts[0] = wts[-1] = 0.5
-    return (np.cos(t - x[..., None] * np.sin(t)) * wts).sum(-1) * (t[1] - t[0]) / math.pi
+def j1(x):                              # Bessel J1: polynomial approximations of Abramowitz and Stegun 9.4.4 (|x| <= 3) and 9.4.6 (x >= 3), error below 1e-7
+    x = np.asarray(x, float); ax = np.abs(x)
+    y = (np.minimum(ax, 3.0) / 3.0) ** 2
+    small = x * (0.5 + y * (-0.56249985 + y * (0.21093573 + y * (-0.03954289 + y * (0.00443319 + y * (-0.00031761 + y * 0.00001109))))))
+    t = 3.0 / np.maximum(ax, 3.0)
+    f1 = 0.79788456 + t * (0.00000156 + t * (0.01659667 + t * (0.00017105 + t * (-0.00249511 + t * (0.00113653 - t * 0.00020033)))))
+    th = ax - 2.35619449 + t * (0.12499612 + t * (0.00005650 + t * (-0.00637879 + t * (0.00074348 + t * (0.00079824 - t * 0.00029166)))))
+    large = np.sign(x) * f1 * np.cos(th) / np.sqrt(np.maximum(ax, 3.0))
+    return np.where(ax <= 3.0, small, large)
 
 def piston(cos_t):
     s = np.sqrt(np.clip(1 - cos_t ** 2, 0, 1))
@@ -102,7 +107,7 @@ EP, EA = np.array(elem_pos), np.array(elem_axis)
 ESPK, EEDGE = np.array(elem_spk), np.array(elem_edge)
 SP, SEDGE = np.array(spk_pos), np.array(spk_edge)
 
-def green(pts, sel=None, onglass=True):
+def green_py(pts, sel=None, onglass=True):
     """Pressure per unit drive (Pa per element at P1_ELEM) from the selected elements at the points: shape (npts, nel)."""
     ep = EP if sel is None else EP[sel]; ea = EA if sel is None else EA[sel]
     d = pts[:, None, :] - ep[None, :, :]
@@ -115,10 +120,49 @@ def green(pts, sel=None, onglass=True):
         g = (1 + REFL) * g * vis         # direct plus reflected wave at a point on the rigid glass
     return g
 
-def field(pts, w, sel, onglass=True, chunk=4000):
+def field_py(pts, w, sel, onglass=True, chunk=4000):
     out = np.empty(len(pts), complex)
     for i in range(0, len(pts), chunk):
-        out[i:i + chunk] = green(pts[i:i + chunk], sel, onglass) @ w
+        out[i:i + chunk] = green_py(pts[i:i + chunk], sel, onglass) @ w
+    return out
+
+# C++ core (fieldcore.cpp, B125): built on first use into libfieldcore.so; FIELD_PY=1 or a failed build selects the Python versions above
+import ctypes, subprocess
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_LIB = None
+if os.environ.get("FIELD_PY") != "1":
+    _src, _so = os.path.join(_HERE, "fieldcore.cpp"), os.path.join(_HERE, "libfieldcore.so")
+    try:
+        if not os.path.exists(_so) or os.path.getmtime(_so) < os.path.getmtime(_src):
+            subprocess.run(["g++", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", "-o", _so, _src], check=True)
+        _LIB = ctypes.CDLL(_so)
+        _P = ctypes.POINTER(ctypes.c_double); _D = ctypes.c_double; _I = ctypes.c_int
+        _LIB.green_c.argtypes = [_I, _P, _I, _P, _P, _P, _D, _D, _D, _D, _D, _P]
+        _LIB.field_c.argtypes = [_I, _P, _I, _P, _P, _P, _D, _D, _D, _D, _D, _P, _P]
+    except (OSError, subprocess.CalledProcessError):
+        _LIB = None
+
+def _c_args(pts, sel, onglass):
+    ep = np.ascontiguousarray(EP if sel is None else EP[sel], float); ea = np.ascontiguousarray(EA if sel is None else EA[sel], float)
+    pts = np.ascontiguousarray(pts, float).reshape(-1, 3)
+    nrm = np.ascontiguousarray(normal(pts), float) if onglass else None
+    ptr = lambda a: None if a is None else a.ctypes.data_as(_P)
+    keep = (ep, ea, pts, nrm)
+    return keep, [len(pts), ptr(pts), len(ep), ptr(ep), ptr(ea), ptr(nrm), K, ALPHA, P1_ELEM * HORN_GAIN, K * A_MOUTH, REFL]
+
+def green(pts, sel=None, onglass=True):
+    """Pressure per unit drive (Pa per element at P1_ELEM) from the selected elements at the points: shape (npts, nel)."""
+    if _LIB is None: return green_py(pts, sel, onglass)
+    keep, args = _c_args(pts, sel, onglass)
+    out = np.empty((args[0], args[2]), complex)
+    _LIB.green_c(*args, out.ctypes.data_as(_P))
+    return out
+
+def field(pts, w, sel, onglass=True, chunk=4000):
+    if _LIB is None: return field_py(pts, w, sel, onglass, chunk)
+    keep, args = _c_args(pts, sel, onglass)
+    w = np.ascontiguousarray(w, complex); out = np.empty(args[0], complex)
+    _LIB.field_c(*args, w.ctypes.data_as(_P), out.ctypes.data_as(_P))
     return out
 
 # Coverage: number of speakers that see each point of the glass

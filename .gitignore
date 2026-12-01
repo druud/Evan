@@ -29,3 +29,5 @@ _*/
 
 # Python bytecode
 __pycache__/
+# Built C++ core of the field model
+*.so
