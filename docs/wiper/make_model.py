@@ -27,7 +27,8 @@ ALPHA = ALPHA_DB / (20 / math.log(10))  # Np/m
 P_REF = 20e-6
 P1_ELEM = 6.0                           # Pa at 1 m on axis per element (about 120 dB at 30 cm, verify)
 A_PISTON = 4.5e-3                       # element radius, m
-PITCH = 10e-3                           # element pitch, m
+PITCH = float(os.environ.get("MODEL_PITCH", 10e-3))          # element pitch, m
+A_MOUTH = float(os.environ.get("MODEL_HORN", A_PISTON))      # radiating radius: the piston, or the mouth of a horn on it (B81), m
 R_GLASS = 5.0                           # radius of curvature of the outer glass surface, m (verify)
 W, H = (float(x) for x in os.environ.get("MODEL_GLASS", "1.5x1.0").split("x"))  # glass width and slant height, m
 BETA = math.radians(30)                 # inclination to the horizontal
@@ -64,9 +65,17 @@ def j1(x):                              # Bessel J1 by its integral
 
 def piston(cos_t):
     s = np.sqrt(np.clip(1 - cos_t ** 2, 0, 1))
-    x = K * A_PISTON * s
+    x = K * A_MOUTH * s
     d = np.where(x < 1e-6, 1.0, 2 * j1(x) / np.where(x < 1e-6, 1, x))
     return np.where(cos_t > 0, d, 0.0)
+
+def dir_factor(a):                      # directivity factor of a baffled piston of radius a: 4 pi / integral of D^2 over the half space
+    th = np.linspace(0, math.pi / 2, 2001)
+    x = K * a * np.sin(th)
+    d = np.where(x < 1e-6, 1.0, 2 * j1(x) / np.where(x < 1e-6, 1, x))
+    return 4 * math.pi / (2 * math.pi * np.trapezoid(d ** 2 * np.sin(th), th))
+
+HORN_GAIN = math.sqrt(dir_factor(A_MOUTH) / dir_factor(A_PISTON))   # same radiated power in a narrower beam: on-axis pressure gain
 
 # Speakers along the four edges; each a panel of NX_E x NZ_E elements aimed along the glass at the centre
 edges = {
@@ -99,7 +108,7 @@ def green(pts, sel=None, onglass=True):
     d = pts[:, None, :] - ep[None, :, :]
     r = np.linalg.norm(d, axis=-1)
     cos_t = np.einsum("pek,ek->pe", d, ea) / r
-    g = P1_ELEM * piston(cos_t) * np.exp(1j * K * r - ALPHA * r) / r
+    g = P1_ELEM * HORN_GAIN * piston(cos_t) * np.exp(1j * K * r - ALPHA * r) / r
     if onglass:                          # the line of sight must stay above the tangent plane at the point
         nrm = normal(pts)
         vis = np.einsum("pek,pk->pe", -d, nrm) > 0
@@ -237,7 +246,7 @@ for ph_deg, amp_db in ((1, 0.1), (5, 0.5), (10, 1.0)):   # rms phase and amplitu
     err.append((ph_deg, amp_db, float(np.mean(red))))
     if ph_deg == 5: L_err5 = Le
 
-print(f"Wavelength {LAM*1e3:.1f} mm; {len(SP)} speakers, {len(EP)} elements; glass radius {R_GLASS} m, speaker height {H_SPK*100:.0f}-{(H_SPK+PITCH*(NZ_E-1))*100:.0f} cm, panels {NX_E} x {NZ_E}")
+print(f"Wavelength {LAM*1e3:.1f} mm; {len(SP)} speakers, {len(EP)} elements; glass radius {R_GLASS} m, speaker height {H_SPK*100:.0f}-{(H_SPK+PITCH*(NZ_E-1))*100:.0f} cm, panels {NX_E} x {NZ_E}, pitch {PITCH*1e3:.0f} mm, radiating radius {A_MOUTH*1e3:.1f} mm (on-axis gain {20*math.log10(HORN_GAIN):+.1f} dB)")
 print(f"Reach of one speaker d = sqrt(2 R h) = {math.sqrt(2*R_GLASS*H_SPK):.2f} m; coverage min/median/max {cover.min()}/{int(np.median(cover))}/{cover.max()} speakers; area seen by >=3: {100*(cover>=3).mean():.0f} %")
 print(f"Focus at u={FU}, v={FV}: {SEL.sum()} elements in {n_spk} speakers used")
 print(f"Phase-only drive for {L_FOCUS_DB:.0f} dB: {20*math.log10(drive_phase):+.1f} dB re rated element drive; full-drive focus {db(p_full):.1f} dB")
