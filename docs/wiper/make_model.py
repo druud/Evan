@@ -134,7 +134,9 @@ if os.environ.get("FIELD_PY") != "1":
     _src, _so = os.path.join(_HERE, "fieldcore.cpp"), os.path.join(_HERE, "libfieldcore.so")
     try:
         if not os.path.exists(_so) or os.path.getmtime(_so) < os.path.getmtime(_src):
-            subprocess.run(["g++", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", "-o", _so, _src], check=True)
+            for _cmd in (["g++", "-O3", "-march=native", "-fopenmp"], ["clang++", "-O3", "-Xpreprocessor", "-fopenmp", "-lomp"], ["c++", "-O3"]):   # OpenMP, macOS clang with libomp, single thread
+                if subprocess.run(_cmd + ["-shared", "-fPIC", "-o", _so, _src], capture_output=True).returncode == 0: break
+            else: raise OSError("fieldcore.cpp: no compiler succeeded")
         _LIB = ctypes.CDLL(_so)
         _P = ctypes.POINTER(ctypes.c_double); _D = ctypes.c_double; _I = ctypes.c_int
         _LIB.green_c.argtypes = [_I, _P, _I, _P, _P, _P, _D, _D, _D, _D, _D, _P]
