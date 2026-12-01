@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{28}% incremented per publication round
+\newcommand{\DraftNo}{29}% incremented per publication round
 \date{1 December 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -278,6 +278,8 @@ Its weaknesses are the openings for an alternative: wear and smearing, the unwip
 \Head{2.5}{\subsection{The car's airflow and air blades}}
 \FirstPar{At speed the flow over the windscreen does work for free (Figure~\ref{fig:shedding}). It pushes drops upwards and over the roof, but only above some 50--90\unit{km/h} for millimetre drops, and it does nothing at a standstill. An air blade, a thin jet blown up the glass from a slot at its base, extends this to low speeds. A slot 1.2\unit{m} long and 1\unit{mm} wide at 40--60\unit{m/s} needs 50--70\unit{l/s} of air and about 50--160\unit{W} of air power (perhaps two to three times that at the fan). That is affordable, but the jet slows and spreads within some tens of centimetres, so a tall windscreen may need a second slot, and the hiss of the jet will be heard inside.}
 
+Air that the car catches anyway can feed such a slot without a fan (B94). An intake at the grille or at the front edge of the bonnet leads a duct under the bonnet to the slot at the base of the glass, and a flap opens it when the camera sees water. The ram pressure is about 120\unit{Pa} at 50\unit{km/h} and 460\unit{Pa} at 100\unit{km/h}, enough for a jet of roughly 0.8 times the car's speed (our estimates). That is far below an air blade at a standstill, but it acts where the car's own flow is weakest: at the base of the glass the flow stalls in the corner of the cowl, so the lower part of the glass sees much less than the car's speed. A jet there lifts the drops into the faster flow above, which may lower the speed at which the airflow clears the glass from 50--90\unit{km/h} towards town speeds. At higher speeds vanes in the slot turn the jet outwards, each half of the slot towards its own pillar, so that the water leaves the glass at the sides by the shortest way instead of crossing the whole glass upwards (B97); the pillars then need a channel that keeps it off the side windows and mirrors. The duct and intake suit a new car better than a kit. The rig tests the jet at the base and the vane angle (section~\ref{sec:rig}).
+
 \Head{2.5}{\subsection{Low-frequency shaking}}
 \FirstPar{A drop is a small oscillator. Its basic shape mode (the Rayleigh $n=2$ mode of a free drop) has the frequency
 \[
@@ -381,6 +383,7 @@ Method & Works best & Power & Main problem \\
 Coating & at speed, with large drops & none & wear; small drops stay \\
 Car airflow & above 50--90\unit{km/h} & none & nothing at standstill \\
 Air blade & low speed and standstill & 50--160\unit{W} air & jet range, noise \\
+Ram-air jet & town and above & none (caught air) & duct under the bonnet \\
 Low-frequency shaking & parked car, short bursts & small & 80--100\unit{dB} of audible noise \\
 Ultrasonic bending waves & helping the above & 0.4--200\unit{W}, set by the laminate's damping & effect on drops unproven; cabin ultrasound \\
 Surface acoustic waves & sensor windows, camera zone & mW per drop & scale to a whole windscreen \\
@@ -455,8 +458,8 @@ This gives the design rules for the ultrasonic part:
 Situation & Mode \\
 \midrule
 Parked, before driving off & Short low-frequency bursts or air blade, then ultrasound; wiper if the glass stays wet \\
-Standstill and town, 0--50\unit{km/h} & Focused ultrasound pushing drops down and sideways; air blade if fitted; wiper on demand \\
-Rural and motorway, above about 60\unit{km/h} & Airflow does most of the work; focused ultrasound picks off the small drops, pushing up and sideways \\
+Standstill and town, 0--50\unit{km/h} & Focused ultrasound pushing drops down and sideways; air blade if fitted, ram-air jet in town; wiper on demand \\
+Rural and motorway, above about 60\unit{km/h} & Airflow does most of the work, with the ram-air jet turned outwards if fitted; focused ultrasound picks off the small drops, pushing up and sideways \\
 Drizzle and spray from other cars & Focused ultrasound as a sweeping row of foci; surface-wave zone for the camera \\
 Dirt, insects, salt & Washer fluid with ultrasound, then wiper \\
 Snow and ice & Heating and wiper; ultrasound off until the glass is clear \\
@@ -607,7 +610,7 @@ For this study that leads to three points:
 \item \textbf{Actuators:} bolt-clamped (Langevin) ultrasonic transducers of 28 and 40\unit{kHz} as used in ultrasonic cleaning baths, and piezoceramic discs and patches, bonded with epoxy in the black band; two electrodynamic exciters as used for glass loudspeakers, for 40--1000\unit{Hz}; later one megahertz wedge transducer for a camera zone. For the focused scheme: three to eight small 40\unit{kHz} phased-array panels on stands at the bottom edge and pillar positions, driven by one multichannel controller.
 \item \textbf{Drive:} signal generator, a frequency-tracking ultrasonic driver per transducer group, and an audio amplifier for the exciters; voltage and current logged to give electrical power.
 \item \textbf{Rain:} a row of spray nozzles on a manifold with a flow meter, calibrated with collection trays to 1, 5, 20 and 50\unit{mm/h}; a fine-mist nozzle for drizzle; a syringe pump for single drops of known size.
-\item \textbf{Air:} a centrifugal blower with a flat duct over part of the glass width, up to about 30\unit{m/s} (about 110\unit{km/h}); an anemometer for the speed profile above the glass.
+\item \textbf{Air:} a centrifugal blower with a flat duct over part of the glass width, up to about 30\unit{m/s} (about 110\unit{km/h}); an anemometer for the speed profile above the glass; a slot at the base of the glass, fed from the same blower at the pressures of a ram-air duct (about 50--500\unit{Pa}), with vanes turning its jet outwards by 0 to 45$^\circ$ (B94, B97).
 \item \textbf{Measurement:} a camera behind the glass with a high-contrast chart to measure the cleared area and image sharpness; a high-speed camera (borrowed or hired) for drop motion; miniature accelerometers at several points, and a laser vibrometer if one can be borrowed, for the vibration field; a measurement microphone with ultrasonic range at the driver's head position; thermocouples on the glass and the transducers.
 \end{itemize}
 
@@ -626,7 +629,7 @@ Step & Content and result \\
 4. Noise and exposure & Audible and ultrasonic sound pressure at the driver's head and outside the car for each mode; the depth of the nulls; how much arriving sound the opposite-edge elements take up as active absorbers; audible by-products of the bursts. \\
 5. Surfaces & Advancing and receding angles on untreated and coated glass, new and after abrasion (tilting-plate method with single drops). Gives $F_r$ for Figure~\ref{fig:shedding}. \\
 6. Air & Shedding speed of single drops against drop size with the blower; gives $k_u$. \\
-7. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and mode (wiper as reference). \\
+7. Rain & Cleared area and image quality against time for rain rate, tilt, air speed, coating and mode (wiper as reference); the ram-air jet at the base and its vane angle. \\
 8. Dirt & Washer fluid with standard road dirt and insect residue; how well the camera tells dirt, insects, snow and smears from water, and when it calls the wiper (hit rate, false wipes). \\
 9. Endurance & Hours of operation: transducer temperature, coating wear, mounts. \\
 10. Car & The best combination on a car with the same windscreen, at a closed test site: standstill, town and motorway speeds; the car's own wiper passing under the bottom row of speakers. \\
