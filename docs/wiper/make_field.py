@@ -70,8 +70,6 @@ for ph, amp in ((1, 0.1), (5, 0.5), (10, 1.0)):
         e = 10 ** (rng.normal(0, amp, len(EP)) / 20) * np.exp(1j * np.radians(rng.normal(0, ph, len(EP))))
         m.append(level(cs, RAD, wq * e)[0])
     print(f"  with {ph} deg and {amp} dB rms element errors: spots {np.mean(m):.0f} dB mean")
-k2a3 = {d: K ** 2 * (d / 2) ** 3 for d in (1e-3, 3e-3)}
-print("  scattered by a drop at 3 cm, rigid-sphere Rayleigh estimate: " + ", ".join(f"{d*1e3:.0f} mm {20*math.log10(v/0.03):.0f} dB" for d, v in k2a3.items()) + " re the incident wave")
 
 import matplotlib
 matplotlib.use("Agg")
