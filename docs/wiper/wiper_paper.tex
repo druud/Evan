@@ -64,7 +64,7 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large The most feasible system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{46}% incremented per publication round
+\newcommand{\DraftNo}{47}% incremented per publication round
 \date{1 December 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
@@ -643,7 +643,7 @@ For this study that leads to three points:
 \item \textbf{Analysis:} a computer that reads, per frame, the change of the image at the focus and correlates it with the burst sequence: the reading of step~2.
 \item \textbf{Safety:} the focus and its surroundings are far above the 100\unit{dB} guideline for the public at 40\unit{kHz}~\cite{irpa1984,icnirp2024}; keep head and hands out of the beams, wear ear protection, and keep pets away.
 \end{itemize}
-The field model predicts what this set should show (B118, script \texttt{make\_starter.py}): aimed at a point of a flat pane from 20, 30 or 40\unit{cm}, the array gives 176, 173 or 171\unit{dB} there at rated drive in linear acoustics, the reflection from the pane included; the non-linear loss takes some 8\unit{dB} off, as in the check against the levitator (section~\ref{sec:model}). That is above the 151--159\unit{dB} that the drop model needs, so the set can step its drive down and find the threshold. The spot measures 10 by 10\unit{mm} at 20\unit{cm} and 19 by 19\unit{mm} at 40\unit{cm} when the array faces the pane; at a grazing angle it stretches along the beam by $1/\sin$ of the angle, to 28 by 14\unit{mm} at 30\unit{cm} and 30$^\circ$. Probe and camera measure level and spot against these numbers, a direct check of the model. Everything is measured on a real wet screen; we would like to hear the results. A one-page build sheet with these parts, the measurements and the predictions is published with the paper (\texttt{starter\_set.md}, B130).
+The field model predicts what this set should show (B118, script \texttt{make\_starter.py}): aimed at a point of a flat pane from 20, 30 or 40\unit{cm}, the array gives 176, 173 or 171\unit{dB} there at rated drive in linear acoustics, the reflection from the pane included; the non-linear loss takes some 8\unit{dB} off, as in the check against the levitator (section~\ref{sec:model}). That is above the 151--159\unit{dB} that the drop model needs, so the set can step its drive down and find the threshold. The spot measures 10 by 10\unit{mm} at 20\unit{cm} and 19 by 19\unit{mm} at 40\unit{cm} when the array faces the pane; at a grazing angle it stretches along the beam by $1/\sin$ of the angle, to 28 by 14\unit{mm} at 30\unit{cm} and 30$^\circ$. Probe and camera measure level and spot against these numbers, a direct check of the model. Everything is measured on a real wet screen; we would like to hear the results. A one-page build sheet with these parts, the measurements and the predictions is published with the paper (\texttt{starter\_set.md}, B130), with a table of the element delays for a chosen distance and angle (\texttt{starter\_phases.csv}, B132).
 
 \Head{2.5}{\subsection{Programme}}
 \begin{table}[H]

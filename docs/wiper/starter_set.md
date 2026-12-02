@@ -16,6 +16,15 @@ The focus and its surroundings are far above the 100 dB guideline for the public
 | Camera | A camera of at least 1000 frames per second (can be hired), fixed behind the glass; steady, flicker-free LED light and a dark background; a second camera from the side as the reference; a trigger line from the drive to the camera, so that frames and bursts share one clock. |
 | Analysis | A computer that reads, per frame, the change of the image at the focus and correlates it with the burst sequence. |
 
+## Drive table
+[starter_phases.csv](starter_phases.csv) gives, per element, its position and the delay of its drive in 1/64 period for a focus 30 cm away with the array axis 30 degrees above the pane (B132). For another set-up:
+
+```bash
+STARTER_DIST=0.2 STARTER_ELEV=45 python3 make_starter.py
+```
+
+The table assumes 343 m/s (20 degrees C); a few kelvin off shifts the focus by millimetres, so check the spot with the probe.
+
 ## Step 1: drops under focused ultrasound
 1. Focus on a dry point of the pane. Map the level with the probe against drive and distance; find the -3 dB spot by moving the probe across and along the beam.
 2. Place single drops of 1, 2 and 3 mm on the coated and the uncoated half. Step the drive down from rated until the drop no longer moves; note the level at which it unpins and its speed above that.
