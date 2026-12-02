@@ -268,6 +268,7 @@ def patch_stats(w):
     L = db(p).reshape(PA.shape)
     return L, 10 * np.log10(np.mean(np.abs(p.reshape(PA.shape)[inner]) ** 2) / P_REF ** 2)
 Lp0, mp0 = patch_stats(w_phase)
+REG_NULL = 1e-5                                          # regularisation of the null solve, relative to the mean row power
 trade = []
 for n in (3, 5, 7, 11):                                  # n x n null points on a 20 x 20 cm patch
     _, _, NP = patch(n, 0.20)
@@ -275,7 +276,8 @@ for n in (3, 5, 7, 11):                                  # n x n null points on 
     # minimum |w|^2 subject to gf.w = p_target and Gn.w = 0
     G = np.vstack([gf[None, :], Gn])
     b = np.zeros(G.shape[0], complex); b[0] = p_target
-    w = G.conj().T @ np.linalg.solve(G @ G.conj().T, b)
+    GG = G @ G.conj().T
+    w = G.conj().T @ np.linalg.solve(GG + REG_NULL * np.trace(GG).real / len(GG) * np.eye(len(GG)), b)
     L, mp = patch_stats(w)
     trade.append((n, mp0 - mp, 20 * np.log10(np.abs(w).max() / np.abs(w_phase).max()),
                   10 * np.log10(np.sum(np.abs(w) ** 2) / np.sum(np.abs(w_phase) ** 2)), L, w))
