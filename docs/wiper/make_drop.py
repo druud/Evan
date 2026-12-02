@@ -26,6 +26,7 @@ V_SLIP = 0.1                # contact-line speed at a net force of F_R, m/s
 L_NEED = 159.0              # steady level at the focus that just unpins the drop (Table tab:focus), dB
 L_RATED = 164.9             # focus level at rated drive in the field model with 10 x 5 panels and the glass reflection (linear), dB
 L_NL = 158.9                # the same with the estimated non-linear loss, dB
+L_77 = 165.0                # focus level at rated drive with 7 x 7 panels, non-linear loss included, dB
 K_SP = M * (2 * math.pi * F0) ** 2
 C_D = 2 * ZETA * M * 2 * math.pi * F0
 XI = F_R / V_SLIP
@@ -89,10 +90,10 @@ fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={"width_ratios": [
 a = axs[0]
 for name, col, ls, sp, thr, pk in res:
     a.plot(LEV, sp * 1e3, color=col, ls=ls, label=name)
-a.axvline(L_RATED, color=TXT2, lw=0.8, ls=":")
-a.text(L_RATED - 0.3, 0.45, "rated drive", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
 a.axvline(L_NL, color=TXT2, lw=0.8, ls=":")
-a.text(L_NL - 0.3, 0.45, "non-linear", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
+a.text(L_NL - 0.3, 0.45, "10 x 5", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
+a.axvline(L_77, color=TXT2, lw=0.8, ls=":")
+a.text(L_77 - 0.3, 0.45, "7 x 7", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
 a.set_xlabel("mean level at the focus (dB)"); a.set_ylabel("drop speed (mm/s)")
 a.set_title("(a) speed of a 1 mm drop", fontsize=9)
 a.set_xlim(146, 167); a.set_ylim(0, 100)
