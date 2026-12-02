@@ -1,0 +1,43 @@
+# Starter set: drops under focused ultrasound
+
+A bench set for steps 1 and 2 of the test programme in [wiper_paper.pdf](wiper_paper.pdf) (B115, B118, B130). It answers the two largest unknowns of the windscreen system: how fast a drop on glass moves at a given level of focused 40 kHz sound, and whether a camera sees where the sound acts.
+
+## Safety first
+The focus and its surroundings are far above the 100 dB guideline for the public at 40 kHz (IRPA 1984; ICNIRP 2024). Keep head and hands out of the beams, wear ear protection, keep pets away (dogs hear up to about 45 kHz, cats further), and switch the array off before reaching in.
+
+## Parts
+| Part | What |
+|---|---|
+| Glass | One pane of laminated glass (a used windscreen or an offcut of at least 30 by 30 cm), half of it coated with a commercial water repellent; a wooden frame that holds it at its edges and tilts it to about 30 degrees. |
+| Array | 16 by 16 transducers of 10 mm at 40 kHz on about 17 by 17 cm (pitch 10.5 mm); a driver per element with phase steps of 1/64 period or finer and burst gating, for example an FPGA board with transistor drivers; a stand that holds the array 20-40 cm from the glass at a grazing angle. |
+| Power | A laboratory power supply that logs voltage and current. |
+| Level | A measurement microphone that reaches beyond 40 kHz, small enough to serve as a probe at the glass, with a calibrator. |
+| Water | A hand spray bottle with a fine and a coarse setting; a syringe or pipette for single drops of 1 to 3 mm (0.5 to 14 mg, checked on a milligram scale); tap and distilled water. |
+| Camera | A camera of at least 1000 frames per second (can be hired), fixed behind the glass; steady, flicker-free LED light and a dark background; a second camera from the side as the reference; a trigger line from the drive to the camera, so that frames and bursts share one clock. |
+| Analysis | A computer that reads, per frame, the change of the image at the focus and correlates it with the burst sequence. |
+
+## Step 1: drops under focused ultrasound
+1. Focus on a dry point of the pane. Map the level with the probe against drive and distance; find the -3 dB spot by moving the probe across and along the beam.
+2. Place single drops of 1, 2 and 3 mm on the coated and the uncoated half. Step the drive down from rated until the drop no longer moves; note the level at which it unpins and its speed above that.
+3. Repeat with waveforms: continuous; square bursts; Gaussian bursts at 25 % duty with the burst rate swept from 50 Hz to 2 kHz (the drop model expects the least level near 300 Hz for 1 mm).
+4. Repeat with sprayed glass: how many drops a spot moves, and whether they merge.
+
+## Step 2: the camera sees the sound
+1. Spray the glass, drive one focus at a fixed level with a known burst sequence, and record.
+2. Correlate the image change per frame with the sequence: the drops that respond mark the focus. Compare with the side camera.
+3. Repeat the same reading a few hundred times; report its spread in percent of its mean against frames per reading and the number and size of drops in the focus. The target is about 1 % in 10 frames (10 ms); a noisier reading costs its square in time.
+4. Drive two foci with different sequences and check that they separate.
+
+## What the field model predicts
+Linear acoustics at rated drive, reflection from the pane included (script `make_starter.py`); the non-linear loss takes about 8 dB off.
+
+| Distance | Focus level | Spot facing the pane | Spot at 30 degrees |
+|---|---|---|---|
+| 20 cm | 176 dB | 10 by 10 mm | 19 by 10 mm |
+| 30 cm | 173 dB | 14 by 14 mm | 28 by 14 mm |
+| 40 cm | 171 dB | 19 by 19 mm | 37 by 19 mm |
+
+The drop model needs about 151-159 dB, so the set has margin to step its drive down and find the threshold. Spot sizes are -3 dB widths, along the beam by across it.
+
+## Results
+Every result on a real wet screen helps, also a negative one. Please report as an issue in this repository: set-up (array, distance, angle, glass, coating), probe levels, thresholds per drop size and waveform, camera readings, and photos or video.

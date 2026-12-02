@@ -19,7 +19,7 @@ Labels like A10 mark options and decisions; `[A10]` marks where a label is intro
 ## Experiments wanted
 Two experiments for the windscreen study need no special equipment beyond a workbench, and the results are useful data (B119):
 - **Ram-air jet** (B98): two funnels at the front of the car, a hose from each to a slot along the base of the windscreen, a spray bottle or real rain, and a phone filming the glass at a few steady speeds on a quiet road, with and without the jet. How far up and out the drops go, and from which speed on, is what we would like to know.
-- **Starter set** (B115, B118): a laminated pane in a tilting frame, one 256-element 40 kHz phased array, a probe microphone, a spray bottle and a high-speed camera, to measure how drops respond to focused ultrasound and how well a camera reads it. The field model predicts the level and spot size to check against. Mind the safety notes: the focus is far above exposure guidelines.
+- **Starter set** (B115, B118): a laminated pane in a tilting frame, one 256-element 40 kHz phased array, a probe microphone, a spray bottle and a high-speed camera, to measure how drops respond to focused ultrasound and how well a camera reads it. The field model predicts the level and spot size to check against. Build sheet: [docs/wiper/starter_set.md](docs/wiper/starter_set.md) (B130). Mind the safety notes: the focus is far above exposure guidelines.
 
 Both are described in [docs/wiper/wiper_paper.pdf](docs/wiper/wiper_paper.pdf) (sections on airflow and on the test rig). Results are welcome as an issue in this repository.
 
