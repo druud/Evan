@@ -115,6 +115,8 @@ def seq_levels(slot, rule):
 print(f"Sequence in time (B147): drive limited to rated per element, element time constant {TAU*1e3:.2f} ms; per focus: mean over the period / mean in its slot (dB)")
 for slot in (1.9e-3, 1.0e-3, 0.83e-3, 0.5e-3):
     print(f"  slot {slot*1e3:.2f} ms (burst rate {1/(len(FOCI)*slot):.0f} Hz):")
+    got = {}
     for rule in ("lone", "clip", "split", "assign"):
-        r = seq_levels(slot, rule)
+        r = got[rule] = seq_levels(slot, rule)
         print(f"    {rule:6s}: mean {r[:,0].min():.1f}-{r[:,0].max():.1f} dB, in slot {r[:,1].min():.1f}-{r[:,1].max():.1f} dB, share of the energy in the own slot {r[:,2].min():.2f}-{r[:,2].max():.2f}")
+    print("    per focus, mean level: clipping costs " + ", ".join(f"{x:.2f}" for x in got["lone"][:, 0] - got["clip"][:, 0]) + " dB; splitting is worse than clipping by " + ", ".join(f"{x:.2f}" for x in got["clip"][:, 0] - got["split"][:, 0]) + " dB")

@@ -38,11 +38,13 @@ The paper's push on a drop comes from the scattering series of a rigid sphere, p
 | 2 mm | 23.4 / 2.6 / 3.0 degrees | 77.0 / 24.8 / 28.0 degrees |
 | 3 mm | 16.1 / 4.6 / 4.9 degrees | 70.9 / 39.1 / 40.7 degrees |
 
-4. Measure the advancing and receding contact angles of the coated half with a few drops on a tilting plate: the hysteresis sets the need almost as much as the force does.
+4. What counts as a pass (force within 1.5 dB of the series with absorption): 2 mm at 150 dB 2.1 to 4.2 degrees; 3 mm at 150 dB 3.5 to 6.9 degrees; 1 mm at 150 dB 0.9 to 1.8 degrees (0.4 to 0.7 degrees would be the series without absorption); 1 mm at 160 dB above 9 degrees (above 17 degrees with a distorted wave: the harmonics push). Raising the level in steps of 3 dB should double the tangent of the angle per step from 140 to 155 dB; a faster rise at the top points to harmonics or an air stream.
+5. Measure the air speed at the focus with the bead away (hot wire or a strand of smoke): the model has no stream; under 0.5 m/s at 150 dB passes. If there is more, short bursts at a low duty and the same peak level show the push without the stream.
+6. Measure the advancing and receding contact angles of the coated half with a few drops on a tilting plate: the hysteresis sets the need almost as much as the force does.
 
 ## Step 1: drops under focused ultrasound
 1. Focus on a dry point of the pane. Map the level with the probe against drive and distance; find the -3 dB spot by moving the probe across and along the beam.
-2. Place single drops of 1, 2 and 3 mm on the coated and the uncoated half. Step the drive down from rated until the drop no longer moves; note the level at which it unpins and its speed above that.
+2. Step 0b of the paper: place single drops of 0.5, 1, 1.5, 2 and 3 mm on the coated and the uncoated half. Step the drive up until the drop moves; note the level at which it unpins and its speed above that, and record the spectrum and the air speed at the drop's place. A threshold inside the band of the table below supports the model (with strong harmonics, at its lower edge); below the band points to an air stream or a drop that changes shape, above it to more loss, more pinning or a weaker reflection. A 0.5 mm drop is not expected to move at all.
 3. Repeat with waveforms: continuous; square bursts; Gaussian bursts at 25 % duty with the burst rate swept from 50 Hz to 2 kHz (the drop model expects the least level near its resonance: about 300 Hz for 1 mm, 160 Hz for 1.5 mm, 105 Hz for 2 mm).
 4. Repeat with sprayed glass: how many drops a spot moves, and whether they merge.
 
