@@ -19,7 +19,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig", "")
 META = {"CreationDate": None, "ModDate": None}
 
 # Constants
-from common import (G_ACC, RHO_W, RHO_A, GAMMA, C_W, C_A, SURF, L_77, L_NL, cap, retention, need_level)
+from common import (G_ACC, RHO_W, RHO_A, GAMMA, C_W, C_A, SURF, L_77, L_NL, cap, retention, need_level, K_U, CD)
 L_VAP = 2.26e6                      # J/kg
 RHO_G, G_GLASS, NU_G = 2520.0, 29.8e9, 0.22
 E_GLASS = 2 * G_GLASS * (1 + NU_G)
@@ -27,7 +27,6 @@ H_GLASS = 4.2e-3                    # two 2.1 mm plies, PVB not counted in the s
 RHO_PVB, H_PVB = 1070.0, 0.76e-3
 MS = RHO_G * H_GLASS + RHO_PVB * H_PVB  # areal mass, kg/m2
 A_SCREEN, BETA = 1.5, math.radians(30)  # windscreen area, angle to the horizontal
-K_U, CD = 0.5, 1.0                  # local air speed fraction, drop drag coefficient
 
 def lwc(R):                         # Marshall-Palmer liquid water content, kg/m3 (R in mm/h)
     lam = 4.1 * R ** -0.21          # 1/mm

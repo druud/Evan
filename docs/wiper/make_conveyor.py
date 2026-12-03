@@ -86,8 +86,9 @@ fig.tight_layout()
 fig.savefig(OUT + f"conveyor_{NX_E}x{NZ_E}_{F/1e3:.0f}k.pdf", metadata=META)
 
 # Following a sliding pattern (B151): overdamped contact-line slip as in make_drop.py (speed V_SLIP at a net force of the pinning force),
-# gravity along the glass included; the phase of the lower group ramps so that the nodes move 5 mm; non-linear loss included
-from common import G_ACC, RHO_W
+# gravity and air drag along the glass included (air pushes up the glass, make_figures.py drag model); the phase of the lower group ramps so that
+# the nodes move 5 mm; non-linear loss included
+from common import G_ACC, RHO_W, K_U, CD
 V_SLIP = 0.1
 def parts(a, b):                                     # |a + e^{i phi} b|^2 = c0 + Re(c1 e^{i phi})
     return np.abs(a) ** 2 + np.abs(b) ** 2, 2 * np.conj(a) * b
@@ -115,10 +116,14 @@ def node_track(dirn):                                # the potential minimum tha
 SPEEDS = np.logspace(-3, 1, 41)                       # node speed, m/s
 TRAVEL, N = 5e-3, 40000
 print(f"Following the sliding pattern (contact-line slip {V_SLIP} m/s at a net force of the pinning force; glass at {math.degrees(BETA):.0f} deg):")
-for d in (0.5e-3, 0.75e-3, 1e-3):
-    Fr = retention(d, *SURF["hydrophobic coating"])[0]; V = math.pi * d ** 3 / 6; Gs = RHO_W * V * G_ACC * math.sin(BETA)
+for d, kmh in ((d, k) for d in (0.5e-3, 0.75e-3, 1e-3) for k in (0, 30, 50, 80)):
+    Fr, _, Af = retention(d, *SURF["hydrophobic coating"]); V = math.pi * d ** 3 / 6
+    Fa = 0.5 * RHO_A * CD * Af * (K_U * kmh / 3.6) ** 2
+    Gs = RHO_W * V * G_ACC * math.sin(BETA) - Fa                # net force down the glass without sound
     xi = Fr / V_SLIP
     out = []
+    if abs(Gs) > Fr:
+        print(f"  {d*1e3:.2f} mm at {kmh} km/h: air {Fa/Fr:.2f} of pinning; moves {'up' if Gs < 0 else 'down'} the glass without sound"); continue
     for sgn, word in ((+1, "up"), (-1, "down")):
         best = None
         for dirn in (+1, -1):                        # sign of the phase ramp; keep the one that moves the drop in the asked direction
@@ -135,4 +140,4 @@ for d in (0.5e-3, 0.75e-3, 1e-3):
         slow = lock[lock == SPEEDS[:len(lock)]] if len(lock) else lock
         out.append(f"{word} {slow.max()*1e3:.0f} mm/s (node {best[2]*1e3:.1f} mm, drop {best[0][0]*1e3:.1f} mm at the slowest)" if len(slow) else
                    f"{word}: not carried (node {best[2]*1e3:.1f} mm, drop {best[0][0]*1e3:.2f} mm at the slowest)")
-    print(f"  {d*1e3:.2f} mm: gravity along the glass {Gs/Fr:.2f} of pinning; fastest node speed the drop follows over 5 mm: " + ", ".join(out))
+    print(f"  {d*1e3:.2f} mm at {kmh} km/h: gravity less air along the glass {Gs/Fr:+.2f} of pinning; fastest node speed the drop follows over 5 mm: " + ", ".join(out))

@@ -8,6 +8,7 @@ P_REF = 20e-6
 F_US = 40e3
 K_US = 2 * math.pi * F_US / C_A
 K_RET = 1.0                         # retention factor
+K_U, CD = 0.5, 1.0                  # local air speed at the drop as a fraction of the car speed, drop drag coefficient
 
 SURF = {  # name: (advancing, receding) contact angle, degrees; assumed values
     "untreated glass": (40, 15),
