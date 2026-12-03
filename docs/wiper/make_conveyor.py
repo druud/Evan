@@ -84,3 +84,55 @@ ax[1].axhline(0, color="grey", lw=0.6)
 ax[1].set_xlabel("Drop diameter (mm)"); ax[1].set_ylabel("Force over pinning (dB)"); ax[1].legend(fontsize=7); ax[1].set_title("(b)", fontsize=9)
 fig.tight_layout()
 fig.savefig(OUT + f"conveyor_{NX_E}x{NZ_E}_{F/1e3:.0f}k.pdf", metadata=META)
+
+# Following a sliding pattern (B151): overdamped contact-line slip as in make_drop.py (speed V_SLIP at a net force of the pinning force),
+# gravity along the glass included; the phase of the lower group ramps so that the nodes move 5 mm; non-linear loss included
+from common import G_ACC, RHO_W
+V_SLIP = 0.1
+def parts(a, b):                                     # |a + e^{i phi} b|^2 = c0 + Re(c1 e^{i phi})
+    return np.abs(a) ** 2 + np.abs(b) ** 2, 2 * np.conj(a) * b
+pu, pd = fu * field(line(0.0), wu, su), fd * field(line(0.0), wd, sd)
+gu = (fu * field(line(H_), wu, su) - fu * field(line(-H_), wu, su)) / (2 * H_)
+gd = (fd * field(line(H_), wd, sd) - fd * field(line(-H_), wd, sd)) / (2 * H_)
+cp = parts(pu, pd); cs = parts(np.gradient(pu, S), np.gradient(pd, S)); ca = parts(gu, gd)
+KP, KV = 1 / (2 * RHO_A * C_A ** 2), 0.75 * RHO_A / (OMEGA * RHO_A) ** 2
+F0 = -np.gradient(KP * cp[0] - KV * (cs[0] + ca[0]), S)
+F1 = -np.gradient(KP * cp[1] - KV * (cs[1] + ca[1]), S)
+def fpv(x, ph):                                      # force per volume along the glass at positions x for phases ph, N/m^3
+    c = np.interp(x, S, F1.real) + 1j * np.interp(x, S, F1.imag)
+    return np.interp(x, S, F0) + (c * np.exp(1j * ph)).real
+Ut = -np.cumsum(F0 + F1.real) * (S[1] - S[0]); near = np.abs(S) < 3e-3
+x_start = S[near][np.argmin(Ut[near])]
+PH_PER_M = (math.pi / 2) / 1.35e-3
+UF0, UF1 = np.cumsum(-F0) * (S[1] - S[0]), np.cumsum(-F1) * (S[1] - S[0])
+def node_track(dirn):                                # the potential minimum that starts at x_start, followed to the end of the ramp
+    xn = x_start
+    for k in range(1, 201):
+        u = UF0 + (UF1 * np.exp(1j * dirn * PH_PER_M * TRAVEL * k / 200)).real
+        loc = np.where((u[1:-1] < u[:-2]) & (u[1:-1] < u[2:]))[0] + 1
+        xn = S[loc[np.argmin(np.abs(S[loc] - xn))]]
+    return xn
+SPEEDS = np.logspace(-3, 1, 41)                       # node speed, m/s
+TRAVEL, N = 5e-3, 40000
+print(f"Following the sliding pattern (contact-line slip {V_SLIP} m/s at a net force of the pinning force; glass at {math.degrees(BETA):.0f} deg):")
+for d in (0.5e-3, 0.75e-3, 1e-3):
+    Fr = retention(d, *SURF["hydrophobic coating"])[0]; V = math.pi * d ** 3 / 6; Gs = RHO_W * V * G_ACC * math.sin(BETA)
+    xi = Fr / V_SLIP
+    out = []
+    for sgn, word in ((+1, "up"), (-1, "down")):
+        best = None
+        for dirn in (+1, -1):                        # sign of the phase ramp; keep the one that moves the drop in the asked direction
+            x = np.full(len(SPEEDS), x_start); dt = TRAVEL / (SPEEDS * N)
+            for k in range(N):
+                ph = dirn * PH_PER_M * TRAVEL * k / N
+                f = V * fpv(x, ph) - Gs
+                v = np.sign(f) * np.maximum(np.abs(f) - Fr, 0) / xi
+                x = x + np.clip(v * dt, -1e-6, 1e-6)
+            nd = node_track(dirn)
+            moved = (x - x_start) * sgn
+            if (nd - x_start) * sgn > 0: best = (moved, np.abs(x - nd), (nd - x_start) * sgn)
+        lock = SPEEDS[(best[1] < 1.0e-3) & (best[0] > 0.5 * best[2])]
+        slow = lock[lock == SPEEDS[:len(lock)]] if len(lock) else lock
+        out.append(f"{word} {slow.max()*1e3:.0f} mm/s (node {best[2]*1e3:.1f} mm, drop {best[0][0]*1e3:.1f} mm at the slowest)" if len(slow) else
+                   f"{word}: not carried (node {best[2]*1e3:.1f} mm, drop {best[0][0]*1e3:.2f} mm at the slowest)")
+    print(f"  {d*1e3:.2f} mm: gravity along the glass {Gs/Fr:.2f} of pinning; fastest node speed the drop follows over 5 mm: " + ", ".join(out))
