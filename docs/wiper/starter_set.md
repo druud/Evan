@@ -27,7 +27,7 @@ STARTER_DIST=0.2 STARTER_ELEV=45 python3 make_starter.py
 The table assumes 343 m/s (20 degrees C); a few kelvin off shifts the focus by millimetres, so check the spot with the probe.
 
 ## Step 0: the force law
-The paper's push on a drop comes from the scattering series of a rigid sphere, plus the sound absorbed in the boundary layer on the drop; earlier drafts used a mirror law that is 10 to 20 dB stronger for millimetre drops. A bead on a thread decides between them.
+The paper's push on a drop comes from the scattering series of a rigid sphere, plus the sound absorbed in the boundary layer on the drop; earlier drafts used a mirror law that is 5 to 20 dB stronger for beads of 3 to 1 mm. A bead on a thread decides between them.
 1. Hang a bead in the free focus, away from the pane and any reflector (a standing wave pulls far harder). Measure the level and the spectrum at the bead's place with the probe, without the bead: at 160 dB the wave is distorted, and its harmonics push a small bead further.
 2. Read the deflection from the side, for 1, 2 and 3 mm beads, at a few levels, also at 140 to 150 dB, where the wave is clean.
 3. Compare with the table (mirror law / series / series with absorption, fundamental alone):
@@ -72,7 +72,7 @@ That leaves roughly 168, 165 and 163 dB. What a drop on the coated half needs (s
 | 2 mm | 160 to 163 dB | 153 to 156 dB |
 | 3 mm | 157 to 159 dB | 150 to 152 dB |
 
-So the set should move drops of 2 mm and more at all three distances, 1.5 mm drops with steady sound from 20 cm and with bursts from all three, and 1 mm drops with bursts from 20 cm, from further off only if the harmonics push. Stepping the drive down finds the threshold per size. Spot sizes are -3 dB widths, along the beam by across it.
+Bursts of 25 % duty at rated drive have a mean level 6 dB below steady sound, so with one focus they gain only 1 to 2 dB. The set should then move drops of 2 mm and more at all three distances, 1.5 mm drops from 20 cm, and from further off only if the harmonics push, and 1 mm drops only from 20 cm and only if the harmonics push. With 6 dB of short overdrive, if the elements take it, bursts reach 1.5 mm drops from all three distances and 1 mm drops from 20 cm with the fundamental alone. Stepping the drive down finds the threshold per size. Spot sizes are -3 dB widths, along the beam by across it.
 
 ## Results
 Every result on a real wet screen helps, also a negative one. Please report as an issue in this repository: set-up (array, distance, angle, glass, coating), probe levels, thresholds per drop size and waveform, camera readings, and photos or video.
