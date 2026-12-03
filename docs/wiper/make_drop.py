@@ -49,6 +49,15 @@ def square_train(rate, duty):
     e = ((T * rate) % 1.0 < duty).astype(float)
     return e / e.mean()
 
+TAU_EL = 20 / (math.pi * 40e3)                # amplitude time constant of an element, Q 20 at 40 kHz, s
+def ringup_train(rate, duty):                 # intensity envelope of square drive slots through the element ring-up, mean 1
+    on = ((T * rate) % 1.0 < duty).astype(float)
+    a = np.zeros_like(T); x = 0.0
+    for i, u in enumerate(on):
+        x += (u - x) * DT / TAU_EL; a[i] = x
+    e = a ** 2
+    return e / e[T > T_SKIP].mean()
+
 def speed(env, rel, d):                       # mean contact-line speed for each mean level re the steady need, m/s
     m, f0, Fr, _ = drop(d)
     k_sp = m * (2 * math.pi * f0) ** 2; c_d = 2 * ZETA * m * 2 * math.pi * f0; xi = Fr / V_SLIP
@@ -84,6 +93,12 @@ for name, envf, col, ls in WAVES:
     t = thresh(env, D_REF)
     pk = 10 * math.log10(env[T > T_SKIP].max())
     print(f"  {name}: unpins at {t:+.2f} dB re steady ({L1 + t:.1f} dB mean), peak/mean {pk:.1f} dB")
+
+for d in (0.75e-3, 1e-3, 1.5e-3, 2e-3):      # square slots through the element ring-up against Gaussian bursts, both at the drop resonance (B166)
+    f0 = drop(d)[1]; g = gauss_train(f0, 0.25); r = ringup_train(f0, 0.25)
+    pg, pr = (10 * math.log10(x[T > T_SKIP].max()) for x in (g, r))
+    tg, tr = thresh(g, d), thresh(r, d)
+    print(f"  {d*1e3:.2f} mm, slots through the element ring-up (Q 20): unpins at {tr:+.2f} dB mean re steady (Gaussian {tg:+.2f}), peak/mean {pr:.2f} dB (Gaussian {pg:.2f}); at the same peak {(tg + pg) - (tr + pr):+.2f} dB against Gaussian")
 
 RATES = np.array([0.2, 0.3, 0.5, 0.7, 0.85, 1.0, 1.15, 1.3, 1.6, 2.0, 3.0, 5.0])   # burst rate / drop resonance
 thr_rate = [thresh(gauss_train(r * f1, 0.25), D_REF) for r in RATES]
