@@ -49,3 +49,50 @@ for slot in (1e-3, 0.75e-3, 0.5e-3, 0.25e-3):         # mean intensity of a burs
 for base in (1e3, 4e3):
     rates = sorted({round(base / n) for n in range(len(FOCI), 41) if 150 <= base / n <= 500})
     print(f"  burst rates with {len(FOCI)} foci in turn at a {base/1e3:.0f} kHz rhythm, 150-500 Hz: " + ", ".join(str(r) for r in rates[::-1]) + " Hz")
+
+# Sequence in time (B147): four foci in turn, each element starting its burst for a focus earlier by its travel time to it, so that the bursts arrive in the focus's slot.
+# Elements serving several foci then overlap their bursts. Drive rules for an element: "lone" each focus as if the others did not exist (exceeds rated drive where bursts overlap);
+# "clip" the sum of its bursts, limited to rated drive with the phase of the sum; "split" the sum divided by the number of its bursts active at that moment; "assign" each shared element serves only the focus it reaches most strongly.
+# Element ring-up: first order with time constant TAU on the complex envelope. Square bursts, one slot each; levels are rms over the period and over the focus's own slot.
+DT = 5e-6
+DLY = np.array([[np.linalg.norm(surf(*FOCI[i]) - EP[e]) / C_A for e in range(len(EP))] for i in range(len(FOCI))])
+PH_W = np.where(use, np.conj(A_F) / np.maximum(np.abs(A_F), 1e-30), 0)
+strongest = np.argmax(np.abs(A_F), 0)
+
+def seq_levels(slot, rule):
+    nf = len(FOCI); n = int(round(nf * slot / DT)); ns = int(round(slot / DT)); t = np.arange(n)
+    act = np.zeros((nf, len(EP), n), bool)
+    for i in range(nf):
+        for e in np.where(use[i])[0]:
+            if rule == "assign" and strongest[e] != i: continue
+            d = int(round(DLY[i, e] / DT))
+            act[i, e] = ((t + d) % n >= i * ns) & ((t + d) % n < (i + 1) * ns)
+    comp = act * PH_W[:, :, None]                      # (focus, element, time)
+    s = comp.sum(0)
+    if rule == "clip": s = np.where(np.abs(s) > 1, s / np.maximum(np.abs(s), 1e-30), s)
+    if rule == "split": s = s / np.maximum(act.sum(0), 1)
+    a = math.exp(-DT / TAU)
+    def ring(x):                                       # first-order ring-up, periodic steady state
+        y = np.zeros(x.shape[:-1], complex)
+        for _ in range(3):
+            out = np.empty_like(x)
+            for k in range(x.shape[-1]): y = a * y + (1 - a) * x[..., k]; out[..., k] = y
+        return out
+    res = []
+    for i in range(nf):
+        x = ring(comp[i] if rule == "lone" else s)
+        p = np.zeros(n, complex)
+        for e in np.where(use[i])[0]:
+            p += A_F[i, e] * np.roll(x[e], int(round(DLY[i, e] / DT)))
+        own = slice(i * ns, (i + 1) * ns)
+        res.append((10 * math.log10(np.mean(np.abs(p) ** 2)) - 20 * math.log10(P_REF),
+                    10 * math.log10(np.mean(np.abs(p[own]) ** 2)) - 20 * math.log10(P_REF),
+                    np.mean(np.abs(p[own]) ** 2) / np.mean(np.abs(p) ** 2) / nf))
+    return np.array(res)
+
+print(f"Sequence in time (B147): drive limited to rated per element, element time constant {TAU*1e3:.2f} ms; per focus: mean over the period / mean in its slot (dB)")
+for slot in (1.9e-3, 1.0e-3, 0.83e-3, 0.5e-3):
+    print(f"  slot {slot*1e3:.2f} ms (burst rate {1/(len(FOCI)*slot):.0f} Hz):")
+    for rule in ("lone", "clip", "split", "assign"):
+        r = seq_levels(slot, rule)
+        print(f"    {rule:6s}: mean {r[:,0].min():.1f}-{r[:,0].max():.1f} dB, in slot {r[:,1].min():.1f}-{r[:,1].max():.1f} dB, share of the energy in the own slot {r[:,2].min():.2f}-{r[:,2].max():.2f}")

@@ -19,14 +19,14 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("M
 META = {"CreationDate": None, "ModDate": None}
 
 # Constants
-F, C_A = 40e3, 343.0
+F, C_A = float(os.environ.get("MODEL_F", 40e3)), 343.0      # frequency, Hz; speed of sound, m/s
 LAM = C_A / F
 K = 2 * math.pi / LAM
-ALPHA_DB = 1.3                          # air absorption at 40 kHz, dB/m (verify)
+ALPHA_DB = float(os.environ.get("MODEL_ALPHA", 1.3))       # air absorption, dB/m: 1.3 at 40 kHz, 2.6 at 80 kHz (ISO 9613-1, 20 C, 50 %)
 ALPHA = ALPHA_DB / (20 / math.log(10))  # Np/m
 P_REF = 20e-6
-P1_ELEM = 6.0                           # Pa at 1 m on axis per element (about 120 dB at 30 cm, verify)
-A_PISTON = 4.5e-3                       # element radius, m
+P1_ELEM = float(os.environ.get("MODEL_P1", 6.0))          # Pa at 1 m on axis per element at rated drive (about 120 dB at 30 cm, verify)
+A_PISTON = float(os.environ.get("MODEL_PISTON", 4.5e-3))   # element radius, m
 PITCH = float(os.environ.get("MODEL_PITCH", 10e-3))          # element pitch, m
 A_MOUTH = float(os.environ.get("MODEL_HORN", A_PISTON))      # radiating radius: the piston, or the mouth of a horn on it (B81), m
 R_GLASS = 5.0                           # radius of curvature of the outer glass surface, m (verify)
@@ -317,7 +317,7 @@ print(f"Spot (main lobe, across x up the glass): -3 dB {spot3_u*1e3:.1f} x {spot
 for name, (sg, l_lin, l_nl) in nl.items():
     print(f"Non-linear check at {name} drive: shock parameter per beam at the focus min/median/max {sg.min():.2f}/{np.median(sg):.2f}/{sg.max():.2f} (shock forms at 1); focus {l_lin:.1f} dB linear, {l_nl:.1f} dB with the loss of the fundamental ({l_nl-l_lin:+.1f} dB)")
 print(f"Drive for {L_FOCUS_DB:.0f} dB at the focus with the non-linear loss: {drive_nl:+.1f} dB re rated (reflection coefficient {REFL})")
-print("  plane-wave shock distance at 40 kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
+print(f"  plane-wave shock distance at {F/1e3:.0f} kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
 print(f"Zone and patch levels below at the drive for {L_FOCUS_DB:.0f} dB with the non-linear loss ({Z_OFF:+.1f} dB over the linear phase-only drive)")
 for r_, mn, mx in near:
     print(f"  cylinder at {r_:.0f} m, 0.5-2.5 m high: mean {mn:.0f} dB, max {mx:.0f} dB; at rated drive {mn - drive_nl:.0f} / {mx - drive_nl:.0f} dB")
