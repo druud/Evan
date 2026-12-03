@@ -1,7 +1,7 @@
-# Radiation force on water drops on the glass (B144): rigid-sphere scattering series, the level that unpins drops of each size, sensitivity to the contact-angle hysteresis, gradient force in the focus, a standing wave for comparison, and the predictions of a bead-pendulum test. Prints the numbers used in the text.
+# Radiation force on water drops on the glass (B144, B157): rigid-sphere scattering series, absorption in the boundary layers on the drop, harmonics of the distorted wave, the level that unpins drops of each size, sensitivity to the contact-angle hysteresis, gradient force in the focus, a standing wave for comparison, and the predictions of a bead-pendulum test. Prints the numbers used in the text.
 import math
-from common import (G_ACC, RHO_W, RHO_A, C_A, P_REF, K_US, SURF, L_77, L_NL, retention, push_eff,
-                    drop_push, r_image, level, intensity, need_level)
+from common import (G_ACC, RHO_W, RHO_A, C_A, P_REF, K_US, F_US, NU_A, PR_A, SURF, L_77, L_NL, HARM_77, HARM_105, HARM_SAW, retention, push_eff,
+                    absorb_eff, drop_eff, drop_push, r_image, level, intensity, need_level)
 
 SIZES = (0.5e-3, 1e-3, 1.5e-3, 2e-3, 3e-3)
 
@@ -24,25 +24,39 @@ for d in (1e-3, 2e-3, 3e-3, 10e-3):
     print(f"  free sphere {d*1e3:.0f} mm: ka {x:.3f}, Y {push_eff(x):.4f}, {10*math.log10(2/push_eff(x)):.1f} dB below the mirror law")
 
 print("Drop and image as one sphere: " + ", ".join(f"{d*1e3:.1f} mm kR {K_US*r_image(d):.2f}" for d in SIZES))
-print("Steady level at the glass that unpins a drop, 40 kHz (series; mirror law of earlier drafts in brackets):")
+dv = math.sqrt(2 * NU_A / (2 * math.pi * F_US))
+print(f"Boundary layers on the drop at 40 kHz: viscous {dv*1e6:.1f} um, thermal {dv/math.sqrt(PR_A)*1e6:.1f} um")
+print("Push over the scattering series, drop and image as one sphere (dB): absorption added; harmonics 2 to 4 of a sawtooth added as well (2nd only in brackets)")
+for d in SIZES:
+    r = r_image(d); y = push_eff(K_US * r)
+    g = [10 * math.log10(drop_eff(r, K_US, True, h) / y) for h in ((), HARM_SAW, HARM_SAW[:1])]
+    print(f"  {d*1e3:.1f} mm: absorption {absorb_eff(r, K_US)/y:.2f} of the series push, {g[0]:+.1f} dB; with harmonics {g[1]:+.1f} dB ({g[2]:+.1f})")
+print("Steady level of the fundamental at the glass that unpins a drop, 40 kHz: with harmonics 2 to 4 of a sawtooth - fundamental only [scattering series alone; mirror law of earlier drafts]:")
 for name, (ta, tr) in SURF.items():
-    row = [f"{d*1e3:.1f} mm {need_level(d, ta, tr):.1f} ({mirror_level(d, ta, tr):.0f})" for d in SIZES]
+    row = [f"{d*1e3:.1f} mm {need_level(d, ta, tr, harm=HARM_SAW):.1f}-{need_level(d, ta, tr):.1f} [{need_level(d, ta, tr, absorb=False):.1f}; {mirror_level(d, ta, tr):.0f}]" for d in SIZES]
     print(f"  {name} ({ta}/{tr} deg): " + "; ".join(row))
 
 ta, tr = SURF["hydrophobic coating"]
 print("Hysteresis on the coating (advancing 110 deg):")
 for hy in (20, 10, 5):
-    print(f"  {hy:2d} deg: " + ", ".join(f"{d*1e3:.1f} mm {need_level(d, 110, 110 - hy):.1f}" for d in SIZES) + " dB")
+    print(f"  {hy:2d} deg: " + ", ".join(f"{d*1e3:.1f} mm {need_level(d, 110, 110 - hy, harm=HARM_SAW):.1f}-{need_level(d, 110, 110 - hy):.1f}" for d in SIZES) + " dB")
 
 print(f"Coated glass against the field model (7 x 7 {L_77} dB, 10 x 5 {L_NL} dB at rated drive, non-linear loss included):")
-for d in SIZES:
-    L = need_level(d, ta, tr)
-    print(f"  {d*1e3:.1f} mm: need {L:.1f} dB, 7 x 7 {L_77 - L:+.1f} dB, 10 x 5 {L_NL - L:+.1f} dB")
+for d in SIZES + (0.75e-3, 1.25e-3, 1.75e-3):
+    L, L7, L5 = need_level(d, ta, tr), need_level(d, ta, tr, harm=HARM_77), need_level(d, ta, tr, harm=HARM_105)
+    print(f"  {d*1e3:.2f} mm: need {L7:.1f}-{L:.1f} dB, 7 x 7 {L_77 - L:+.1f} to {L_77 - L7:+.1f} dB, 10 x 5 {L_NL - L:+.1f} to {L_NL - L5:+.1f} dB (harmonics of each focus from the field model)")
+for name, hm in (("fundamental only", ()), ("with harmonics", HARM_77)):
+    lo, hi = 0.5e-3, 3e-3
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if need_level(mid, ta, tr, harm=hm) > L_77: lo = mid
+        else: hi = mid
+    print(f"  7 x 7, steady, {name}: unpins from {hi*1e3:.2f} mm up")
 
 print("Higher frequency (coated glass; air absorption at 20 C, 50 %):")
 for f in (40e3, 80e3, 120e3):
     k = 2 * math.pi * f / C_A
-    print(f"  {f/1e3:.0f} kHz, {iso9613(f):.1f} dB/m: " + ", ".join(f"{d*1e3:.1f} mm {need_level(d, ta, tr, k):.1f}" for d in SIZES) + " dB")
+    print(f"  {f/1e3:.0f} kHz, {iso9613(f):.1f} dB/m: " + ", ".join(f"{d*1e3:.1f} mm {need_level(d, ta, tr, k, harm=HARM_SAW):.1f}-{need_level(d, ta, tr, k):.1f}" for d in SIZES) + " dB")
 
 # Gradient force across a focus with Gaussian intensity profile exp(-2 x^2 / w^2), small-sphere (Gorkov) potential in a travelling wave
 W3 = 5.4e-3                                            # -3 dB width of the spot across the beams, 7 x 7 layout, m
@@ -52,8 +66,8 @@ for d in SIZES:
     rs = r_image(d)
     E = intensity(L_77) / C_A
     f_lat = 0.5 * (4 / 3 * math.pi * rs ** 3) * E * 2 * math.exp(-0.5) / w / 4
-    f_push = drop_push(d, intensity(L_77))
-    print(f"  {d*1e3:.1f} mm at {L_77} dB: lateral up to {f_lat*1e6:.2f} uN, push {f_push*1e6:.2f} uN, ratio {f_lat/f_push:.1f}")
+    f_push, f_hi = drop_push(d, intensity(L_77)), drop_push(d, intensity(L_77), harm=HARM_77)
+    print(f"  {d*1e3:.1f} mm at {L_77} dB: lateral up to {f_lat*1e6:.2f} uN, push {f_push*1e6:.2f} to {f_hi*1e6:.2f} uN, ratio {f_lat/f_push:.1f} to {f_lat/f_hi:.1f}")
 
 # Standing wave of two opposing beams along the glass (Gorkov, small rigid sphere): peak force (5/6) pi R^3 k p0^2 / (rho c^2) on the cap plus image, half on the drop
 print("Standing wave of two opposing beams, coated glass:")
@@ -62,10 +76,10 @@ for d in (1e-3, 2e-3):
     p0 = math.sqrt(Fr / (0.5 * 5 / 6 * math.pi * rs ** 3 * K_US / (RHO_A * C_A ** 2)))
     print(f"  {d*1e3:.0f} mm: antinode {20*math.log10(p0/math.sqrt(2)/P_REF):.1f} dB rms, each beam {20*math.log10(p0/2/math.sqrt(2)/P_REF):.1f} dB at the glass")
 
-print("Bead pendulum in a free travelling focus (water-density bead on a thread): deflection, mirror law / series:")
+print("Bead pendulum in a free travelling focus (water-density bead on a thread): deflection, mirror law / series / series with absorption:")
 for d in (1e-3, 2e-3, 3e-3):
     a = d / 2; m = RHO_W * math.pi * d ** 3 / 6
     for L in (150, 160):
         I = intensity(L)
-        fp = 2 * I * math.pi * a * a / C_A; fs = push_eff(K_US * a) * I * math.pi * a * a / C_A
-        print(f"  {d*1e3:.0f} mm at {L} dB: {math.degrees(math.atan(fp/(m*G_ACC))):.1f} / {math.degrees(math.atan(fs/(m*G_ACC))):.1f} deg ({fp*1e6:.2f} / {fs*1e6:.3f} uN)")
+        fp = 2 * I * math.pi * a * a / C_A; fs = push_eff(K_US * a) * I * math.pi * a * a / C_A; fa = drop_eff(a, K_US) * I * math.pi * a * a / C_A
+        print(f"  {d*1e3:.0f} mm at {L} dB: {math.degrees(math.atan(fp/(m*G_ACC))):.1f} / {math.degrees(math.atan(fs/(m*G_ACC))):.1f} / {math.degrees(math.atan(fa/(m*G_ACC))):.1f} deg ({fp*1e6:.2f} / {fs*1e6:.3f} / {fa*1e6:.3f} uN)")

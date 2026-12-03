@@ -27,16 +27,16 @@ STARTER_DIST=0.2 STARTER_ELEV=45 python3 make_starter.py
 The table assumes 343 m/s (20 degrees C); a few kelvin off shifts the focus by millimetres, so check the spot with the probe.
 
 ## Step 0: the force law
-The paper's push on a drop comes from the scattering series of a rigid sphere; earlier drafts used a mirror law that is 10 to 20 dB stronger for millimetre drops. A bead on a thread decides between them.
-1. Hang a bead in the free focus, away from the pane and any reflector (a standing wave pulls far harder). Measure the level at the bead's place with the probe, without the bead.
-2. Read the deflection from the side, for 1, 2 and 3 mm beads, at a few levels.
-3. Compare with the table (mirror law / series):
+The paper's push on a drop comes from the scattering series of a rigid sphere, plus the sound absorbed in the boundary layer on the drop; earlier drafts used a mirror law that is 10 to 20 dB stronger for millimetre drops. A bead on a thread decides between them.
+1. Hang a bead in the free focus, away from the pane and any reflector (a standing wave pulls far harder). Measure the level and the spectrum at the bead's place with the probe, without the bead: at 160 dB the wave is distorted, and its harmonics push a small bead further.
+2. Read the deflection from the side, for 1, 2 and 3 mm beads, at a few levels, also at 140 to 150 dB, where the wave is clean.
+3. Compare with the table (mirror law / series / series with absorption, fundamental alone):
 
 | Bead | 150 dB | 160 dB |
 |---|---|---|
-| 1 mm | 40.9 / 0.5 degrees | 83.4 / 4.8 degrees |
-| 2 mm | 23.4 / 2.6 degrees | 77.0 / 24.8 degrees |
-| 3 mm | 16.1 / 4.6 degrees | 70.9 / 39.1 degrees |
+| 1 mm | 40.9 / 0.5 / 1.3 degrees | 83.4 / 4.8 / 12.6 degrees |
+| 2 mm | 23.4 / 2.6 / 3.0 degrees | 77.0 / 24.8 / 28.0 degrees |
+| 3 mm | 16.1 / 4.6 / 4.9 degrees | 70.9 / 39.1 / 40.7 degrees |
 
 4. Measure the advancing and receding contact angles of the coated half with a few drops on a tilting plate: the hysteresis sets the need almost as much as the force does.
 
@@ -61,16 +61,16 @@ Linear acoustics at rated drive, reflection from the pane included (script `make
 | 30 cm | 173 dB | 14 by 14 mm | 28 by 14 mm |
 | 40 cm | 171 dB | 19 by 19 mm | 37 by 19 mm |
 
-That leaves roughly 168, 165 and 163 dB. What a drop on the coated half needs (steady sound / mean level with bursts at its resonance; scripts `make_force.py` and `make_drop.py`, 20 degrees of hysteresis assumed):
+That leaves roughly 168, 165 and 163 dB. What a drop on the coated half needs (steady sound / mean level with bursts at its resonance; scripts `make_force.py` and `make_drop.py`, 20 degrees of hysteresis assumed), as a band: from the harmonics of the distorted wave pushing in full, to the fundamental alone:
 
 | Drop | Steady | Bursts |
 |---|---|---|
-| 1 mm | 176 dB | 168 dB |
-| 1.5 mm | 168 dB | 160 dB |
-| 2 mm | 163 dB | 156 dB |
-| 3 mm | 159 dB | 152 dB |
+| 1 mm | 167 to 173 dB | 159 to 165 dB |
+| 1.5 mm | 163 to 167 dB | 156 to 160 dB |
+| 2 mm | 160 to 163 dB | 153 to 156 dB |
+| 3 mm | 157 to 159 dB | 150 to 152 dB |
 
-So the set should move drops of 2 mm and more at all three distances, 1.5 mm drops with bursts, and 1 mm drops at best with bursts from 20 cm. Stepping the drive down finds the threshold per size. Spot sizes are -3 dB widths, along the beam by across it.
+So the set should move drops of 2 mm and more at all three distances, 1.5 mm drops with steady sound from 20 cm and with bursts from all three, and 1 mm drops with bursts from 20 cm, from further off only if the harmonics push. Stepping the drive down finds the threshold per size. Spot sizes are -3 dB widths, along the beam by across it.
 
 ## Results
 Every result on a real wet screen helps, also a negative one. Please report as an issue in this repository: set-up (array, distance, angle, glass, coating), probe levels, thresholds per drop size and waveform, camera readings, and photos or video.

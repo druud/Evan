@@ -1,10 +1,10 @@
-# Drop model for the waveform choice (B12): a pinned drop on coated glass as a mass on a spring with a stick-slip contact line, driven by the acoustic radiation force of different burst shapes at equal mean intensity; steady need per drop size from common.need_level (B144). Writes fig/drop_model.pdf and prints the numbers used in the text.
+# Drop model for the waveform choice (B12): a pinned drop on coated glass as a mass on a spring with a stick-slip contact line, driven by the acoustic radiation force of different burst shapes at equal mean intensity; steady need per drop size from common.need_level (B144), as a band from the fundamental alone to the harmonics of the 7 x 7 focus (B157). Writes fig/drop_model.pdf and prints the numbers used in the text.
 import math
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from common import RHO_W, SURF, L_NL, L_77, retention, need_level
+from common import RHO_W, SURF, L_NL, L_77, HARM_77, retention, need_level
 
 S1, S2, S3, S4 = "#0072B2", "#D55E00", "#009E73", "#CC79A7"  # Okabe-Ito blue, vermillion, green, purple
 S5, S6 = "#E69F00", "#000000"                                # Okabe-Ito orange, black
@@ -93,20 +93,24 @@ res = []
 for d in SIZES:
     m, f0, Fr, L = drop(d)
     tc = thresh(np.ones_like(T), d); tb = thresh(gauss_train(f0, 0.25), d)
-    sp = speed(gauss_train(f0, 0.25), [L_BURST_77 - L], d)[0]
-    res.append((d, L + tc, L + tb))
-    print(f"  {d*1e3:.2f} mm: resonance {f0:.0f} Hz, steady need {L:.1f} dB; continuous unpins at {L + tc:.1f}, resonant bursts at {L + tb:.1f} dB mean; "
-          f"7 x 7 at rated drive: continuous {L_77 - (L + tc):+.1f} dB, bursts {L_BURST_77 - (L + tb):+.1f} dB (speed {sp*1e3:.0f} mm/s)")
+    hg = L - need_level(d, TA, TR, harm=HARM_77)             # lower need with the harmonics of the 7 x 7 focus, dB
+    sp = speed(gauss_train(f0, 0.25), [L_BURST_77 - L, L_BURST_77 - L + hg], d)
+    sc = speed(np.ones_like(T), [L_77 - L, L_77 - L + hg], d)
+    res.append((d, L + tc, L + tb, hg))
+    print(f"  {d*1e3:.2f} mm: resonance {f0:.0f} Hz, steady need {L - hg:.1f}-{L:.1f} dB; continuous unpins at {L + tc - hg:.1f}-{L + tc:.1f}, resonant bursts at {L + tb - hg:.1f}-{L + tb:.1f} dB mean; "
+          f"7 x 7 at rated drive: continuous {L_77 - (L + tc):+.1f} to {L_77 - (L + tc) + hg:+.1f} dB (speed {sc[0]*1e3:.0f} to {sc[1]*1e3:.0f} mm/s), bursts {L_BURST_77 - (L + tb):+.1f} to {L_BURST_77 - (L + tb) + hg:+.1f} dB (speed {sp[0]*1e3:.0f} to {sp[1]*1e3:.0f} mm/s)")
 
 fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={"width_ratios": [1.2, 1]})
 a = axs[0]
 ds = [r[0] * 1e3 for r in res]
-a.plot(ds, [r[1] for r in res], color=S6, marker="o", ms=3, label="continuous sound")
-a.plot(ds, [r[2] for r in res], color=S2, marker="o", ms=3, label="Gaussian bursts at the drop resonance")
+for j, col, lab in ((1, S6, "continuous sound"), (2, S2, "Gaussian bursts at the drop resonance")):
+    a.fill_between(ds, [r[j] - r[3] for r in res], [r[j] for r in res], color=col, alpha=0.25, lw=0)
+    a.plot(ds, [r[j] for r in res], color=col, marker="o", ms=3, label=lab)
+    a.plot(ds, [r[j] - r[3] for r in res], color=col, lw=0.8, ls="--")
 for L, txt, ls in ((L_77, "7 x 7, rated, continuous", "-"), (L_BURST_77, "7 x 7, rated, bursts (mean)", "--"), (L_NL, "10 x 5, rated, continuous", ":")):
     a.axhline(L, color=TXT2, lw=0.8, ls=ls)
     a.text(2.98, L + 0.4, txt, ha="right", va="bottom", fontsize=6.5, color=TXT2)
-a.set_xlabel("drop diameter (mm)"); a.set_ylabel("mean level at the glass to unpin (dB)")
+a.set_xlabel("drop diameter (mm)"); a.set_ylabel("mean level of the fundamental to unpin (dB)")
 a.set_title("(a) coated glass, by drop size", fontsize=9)
 a.set_xlim(0.5, 3); a.set_ylim(145, 192)
 a.legend(fontsize=6.5, frameon=True, facecolor="white", edgecolor="none", framealpha=1, loc="upper right")

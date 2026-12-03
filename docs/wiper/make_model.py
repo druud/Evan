@@ -224,9 +224,19 @@ def fund(sig):
     if sig >= 3: return 2 / (1 + sig)
     a, b = math.log(fund(1.0)), math.log(fund(3.0))
     return math.exp(a + (b - a) * (sig - 1) / 2)
+def jn(n, z):                           # Bessel J_n by its power series, z of order 1
+    s, term, m = 0.0, (z / 2) ** n / math.factorial(n), 0
+    while abs(term) > 1e-16: s += term; m += 1; term *= -(z * z / 4) / (m * (m + n))
+    return s
+def harm(n, sig):                       # harmonic n of the distorted wave over the undistorted amplitude: Fubini 2 J_n(n sigma)/(n sigma), sawtooth 2/(n (1 + sigma)), log-interpolated as fund
+    if sig <= 1: return 2 * jn(n, n * sig) / (n * sig) if sig > 1e-6 else float(n == 1)
+    if sig >= 3: return 2 / (n * (1 + sig))
+    a, b = math.log(harm(n, 1.0)), math.log(harm(n, 3.0))
+    return math.exp(a + (b - a) * (sig - 1) / 2)
 SPK_USED = sorted(set(ESPK[SEL]))
-def nl_check(w):
+def nl_check(w, harmonics=False):       # shock parameter per speaker, focus level linear and with the loss; with harmonics: also harmonics 2 to 4 at the focus over the fundamental, all beams in phase
     sigs, contrib, contrib_nl = [], 0j, 0j
+    hs = np.zeros(3)
     for sp in SPK_USED:
         m = ESPK[SEL] == sp
         msel = SEL.copy(); msel[SEL] = m
@@ -236,6 +246,8 @@ def nl_check(w):
         sig = BETA_NL * K / (RHO_A * C_A ** 2) * pk.sum() * ds
         c = gf[m] @ w[m]
         sigs.append(sig); contrib += c; contrib_nl += fund(sig) * c
+        hs += [harm(n, sig) * abs(c) for n in (2, 3, 4)]
+    if harmonics: return np.array(sigs), db(contrib), db(contrib_nl), hs / abs(contrib_nl)
     return np.array(sigs), db(contrib), db(contrib_nl)
 nl = {}
 for name, w in (("rated", w_phase / drive_phase), ("needed", w_phase)):
@@ -316,6 +328,8 @@ print(f"Phase-only drive for {L_FOCUS_DB:.0f} dB: {20*math.log10(drive_phase):+.
 print(f"Spot (main lobe, across x up the glass): -3 dB {spot3_u*1e3:.1f} x {spot3_v*1e3:.1f} mm, -6 dB {spot_u*1e3:.1f} x {spot_v*1e3:.1f} mm" + (" (clipped by the window)" if clip_v else "") + f"; glass map: median {np.median(L_glass):.0f} dB, 99th percentile {np.percentile(L_glass,99):.0f} dB, focus {L_glass.max():.0f} dB")
 for name, (sg, l_lin, l_nl) in nl.items():
     print(f"Non-linear check at {name} drive: shock parameter per beam at the focus min/median/max {sg.min():.2f}/{np.median(sg):.2f}/{sg.max():.2f} (shock forms at 1); focus {l_lin:.1f} dB linear, {l_nl:.1f} dB with the loss of the fundamental ({l_nl-l_lin:+.1f} dB)")
+hm = nl_check(w_phase / drive_phase, harmonics=True)[3]
+print("Harmonics at the focus at rated drive, pressure over the fundamental after its loss, all beams in phase: " + ", ".join(f"n = {n}: {h:.3f} ({20*math.log10(h):+.1f} dB)" for n, h in zip((2, 3, 4), hm)))
 print(f"Drive for {L_FOCUS_DB:.0f} dB at the focus with the non-linear loss: {drive_nl:+.1f} dB re rated (reflection coefficient {REFL})")
 print(f"  plane-wave shock distance at {F/1e3:.0f} kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
 print(f"Zone and patch levels below at the drive for {L_FOCUS_DB:.0f} dB with the non-linear loss ({Z_OFF:+.1f} dB over the linear phase-only drive)")

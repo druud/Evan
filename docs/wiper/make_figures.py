@@ -19,7 +19,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig", "")
 META = {"CreationDate": None, "ModDate": None}
 
 # Constants
-from common import (G_ACC, RHO_W, RHO_A, GAMMA, C_W, C_A, SURF, L_77, L_NL, cap, retention, need_level, K_U, CD)
+from common import (G_ACC, RHO_W, RHO_A, GAMMA, C_W, C_A, SURF, L_77, L_NL, HARM_SAW, cap, retention, need_level, K_U, CD)
 L_VAP = 2.26e6                      # J/kg
 RHO_G, G_GLASS, NU_G = 2520.0, 29.8e9, 0.22
 E_GLASS = 2 * G_GLASS * (1 + NU_G)
@@ -228,19 +228,21 @@ style_title(ax, "28 kHz, actuators along top and bottom edges")
 fig.tight_layout(); fig.savefig(OUT + "layout.pdf", metadata=META); plt.close(fig)
 
 
-# ---- focused ultrasound through the air (A86): steady level at the glass that unpins a drop (rigid-sphere series, common.need_level; B144)
+# ---- focused ultrasound through the air (A86): steady level of the fundamental at the glass that unpins a drop (common.need_level; B144), as a band from the fundamental alone to a sawtooth with harmonics 2 to 4 in phase (B157)
 DS = [0.5e-3 + i * 0.125e-3 for i in range(21)]
 for name, (ta, tr) in SURF.items():
-    print(f"focus {name}: steady level to unpin " + ", ".join(f"{d*1e3:.1f} mm {need_level(d, ta, tr):.1f}" for d in (0.5e-3, 1e-3, 1.5e-3, 2e-3, 3e-3)) + " dB")
+    print(f"focus {name}: steady level to unpin " + ", ".join(f"{d*1e3:.1f} mm {need_level(d, ta, tr, harm=HARM_SAW):.1f}-{need_level(d, ta, tr):.1f}" for d in (0.5e-3, 1e-3, 1.5e-3, 2e-3, 3e-3)) + " dB")
 print(f"40 kHz: wavelength {C_A/40e3*1e3:.1f} mm")
 fig, ax = plt.subplots(figsize=(5.4, 3.0))
 for (name, (ta, tr)), c in zip(SURF.items(), (S2, S1, S3)):
+    ax.fill_between([d * 1e3 for d in DS], [need_level(d, ta, tr, harm=HARM_SAW) for d in DS], [need_level(d, ta, tr) for d in DS], color=c, alpha=0.3, lw=0)
     ax.plot([d * 1e3 for d in DS], [need_level(d, ta, tr) for d in DS], color=c, label=name)
+    ax.plot([d * 1e3 for d in DS], [need_level(d, ta, tr, harm=HARM_SAW) for d in DS], color=c, lw=0.8, ls="--")
 for L, txt, ls in ((L_77, "7 x 7 layout, rated drive", "-"), (L_NL, "10 x 5 layout, rated drive", ":")):
     ax.axhline(L, color=TXT2, lw=0.8, ls=ls)
     ax.text(2.98, L + 0.5, txt, ha="right", va="bottom", fontsize=7, color=TXT2)
 ax.set_xlim(0.5, 3); ax.set_ylim(140, 195)
-ax.set_xlabel("Drop diameter (mm)"); ax.set_ylabel("Steady level at the glass to unpin (dB)")
+ax.set_xlabel("Drop diameter (mm)"); ax.set_ylabel("Steady level of the fundamental to unpin (dB)")
 ax.legend(frameon=False, fontsize=8, loc="upper right")
 style_title(ax, "Pushing a drop along the glass with 40 kHz from the edges")
 fig.tight_layout(); fig.savefig(OUT + "focus.pdf", metadata=META); plt.close(fig)
