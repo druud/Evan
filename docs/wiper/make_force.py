@@ -69,6 +69,15 @@ for d in SIZES:
     f_push, f_hi = drop_push(d, intensity(L_77)), drop_push(d, intensity(L_77), harm=HARM_77)
     print(f"  {d*1e3:.1f} mm at {L_77} dB: lateral up to {f_lat*1e6:.2f} uN, push {f_push*1e6:.2f} to {f_hi*1e6:.2f} uN, ratio {f_lat/f_push:.1f} to {f_lat/f_hi:.1f}")
 
+# Air stream along the beams (B161): the sound lost before the focus leaves its momentum in the air; speed of an air stream whose drag on the drop equals the push, and the pinning force
+from common import L_77_LIN, CD
+e_lin, e_nl = (P_REF * 10 ** (L_77_LIN / 20)) ** 2 / (RHO_A * C_A ** 2), (P_REF * 10 ** (L_77 / 20)) ** 2 / (RHO_A * C_A ** 2)
+print(f"Air stream: momentum flux at the focus {e_lin:.0f} Pa in linear acoustics, {e_nl:.0f} Pa in the fundamental after the loss; if the difference were all dynamic pressure of a stream: {math.sqrt(2*(e_lin-e_nl)/RHO_A):.0f} m/s (upper bound)")
+for d in SIZES:
+    Fr, _, A = retention(d, ta, tr)
+    v = [math.sqrt(2 * f / (RHO_A * CD * A)) for f in (drop_push(d, intensity(L_77)), drop_push(d, intensity(L_77), harm=HARM_77), Fr)]
+    print(f"  {d*1e3:.1f} mm: air speed at the drop whose drag equals the push at {L_77} dB {v[0]:.1f} to {v[1]:.1f} m/s, the pinning force {v[2]:.1f} m/s")
+
 # Standing wave of two opposing beams along the glass (Gorkov, small rigid sphere): peak force (5/6) pi R^3 k p0^2 / (rho c^2) on the cap plus image, half on the drop
 print("Standing wave of two opposing beams, coated glass:")
 for d in (1e-3, 2e-3):

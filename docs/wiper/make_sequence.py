@@ -43,6 +43,28 @@ for i in range(len(FOCI)):
     fl.append(db(A_F[i] @ wi)); acc += zone_int(wi) / len(FOCI)
 print(f"  in turn: foci {min(fl):.1f}-{max(fl):.1f} dB in their slots, {min(fl)-6.02:.1f}-{max(fl)-6.02:.1f} dB on average; zone mean {zdb(acc)[0]:.0f} dB, max {zdb(acc)[1]:.0f} dB over the sequence")
 
+# Non-linear loss of both ways (B161): each speaker's beam distorts on its own along its ray to each focus, as nl_check of make_model.py, with all the elements that speaker drives
+BETA_NL, RHO_NL, N_RAY = 1.2, 1.2, 400
+def fund(sig):                                         # fundamental left after distortion, as make_model.py
+    if sig <= 1: return float(2 * j1(np.array(sig)) / sig) if sig > 1e-6 else 1.0
+    if sig >= 3: return 2 / (1 + sig)
+    a, b = math.log(fund(1.0)), math.log(fund(3.0)); return math.exp(a + (b - a) * (sig - 1) / 2)
+def nl_focus(i, w):                                    # level at focus i for the drive w: linear, with the loss; median shock parameter
+    pf = surf(*FOCI[i]); lin, nlv, sigs = 0j, 0j, []
+    for sp in sorted(set(ESPK[use[i]])):
+        m = ESPK == sp
+        ray = SP[sp] + np.linspace(0, 1, N_RAY)[1:, None] * (pf - SP[sp])
+        pk = np.sqrt(2) * np.abs(field(ray, w[m], m, onglass=False))
+        sig = BETA_NL * K / (RHO_NL * C_A ** 2) * pk.sum() * np.linalg.norm(pf - SP[sp]) / (N_RAY - 1)
+        c = A_F[i, m] @ w[m]
+        lin += c; nlv += fund(sig) * c; sigs.append(sig)
+    return db(lin), db(nlv), np.median(sigs)
+n_once = np.array([nl_focus(i, wp) for i in range(len(FOCI))])
+n_turn = np.array([nl_focus(i, np.conj(A_F[i]) / np.maximum(np.abs(A_F[i]), 1e-30) * use[i]) for i in range(len(FOCI))])
+print("  with the non-linear loss, per focus: four at once " + ", ".join(f"{a:.1f}" for a in n_once[:, 1]) + f" dB (loss {(n_once[:,0]-n_once[:,1]).min():.1f}-{(n_once[:,0]-n_once[:,1]).max():.1f} dB, median shock parameter {n_once[:,2].min():.1f}-{n_once[:,2].max():.1f}); "
+      "in turn, in the slot " + ", ".join(f"{a:.1f}" for a in n_turn[:, 1]) + f" dB (loss {(n_turn[:,0]-n_turn[:,1]).min():.1f}-{(n_turn[:,0]-n_turn[:,1]).max():.1f} dB, shock parameter {n_turn[:,2].min():.1f}-{n_turn[:,2].max():.1f}), "
+      "on average " + ", ".join(f"{a-6.02:.1f}" for a in n_turn[:, 1]) + " dB; in turn on average less at once: " + ", ".join(f"{a-6.02-b:+.1f}" for a, b in zip(n_turn[:, 1], n_once[:, 1])) + " dB")
+
 for slot in (1e-3, 0.75e-3, 0.5e-3, 0.25e-3):         # mean intensity of a burst of this length after switching, re steady state
     t = np.linspace(0, slot, 2001); a = 1 - np.exp(-t / TAU)
     print(f"  burst {slot*1e3:.2f} ms: mean focus intensity {10*math.log10(np.trapezoid(a**2, t)/slot):+.1f} dB re steady state")

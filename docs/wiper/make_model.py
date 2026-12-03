@@ -329,6 +329,8 @@ print(f"Spot (main lobe, across x up the glass): -3 dB {spot3_u*1e3:.1f} x {spot
 for name, (sg, l_lin, l_nl) in nl.items():
     print(f"Non-linear check at {name} drive: shock parameter per beam at the focus min/median/max {sg.min():.2f}/{np.median(sg):.2f}/{sg.max():.2f} (shock forms at 1); focus {l_lin:.1f} dB linear, {l_nl:.1f} dB with the loss of the fundamental ({l_nl-l_lin:+.1f} dB)")
 hm = nl_check(w_phase / drive_phase, harmonics=True)[3]
+md = (np.abs(gf)[:, None] * dirs[SEL]).sum(0) / np.abs(gf).sum()     # mean direction of travel of the beams at the focus, weighted by their pressure there
+print(f"Beams at the focus: net momentum flux {np.linalg.norm(md):.3f} of that of one plane wave of the same pressure ({10*math.log10(np.linalg.norm(md)):+.1f} dB in the push), {md @ push:.3f} along the asked push ({10*math.log10(md @ push):+.1f} dB)")
 print("Harmonics at the focus at rated drive, pressure over the fundamental after its loss, all beams in phase: " + ", ".join(f"n = {n}: {h:.3f} ({20*math.log10(h):+.1f} dB)" for n, h in zip((2, 3, 4), hm)))
 print(f"Drive for {L_FOCUS_DB:.0f} dB at the focus with the non-linear loss: {drive_nl:+.1f} dB re rated (reflection coefficient {REFL})")
 print(f"  plane-wave shock distance at {F/1e3:.0f} kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
