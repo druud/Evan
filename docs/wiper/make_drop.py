@@ -1,9 +1,10 @@
-# Drop model for the waveform choice (B12): a pinned 1 mm drop as a mass on a spring with a stick-slip contact line, driven by the acoustic radiation force of different burst shapes at equal mean intensity. Writes fig/drop_model.pdf and prints the numbers used in the text.
+# Drop model for the waveform choice (B12): a pinned drop on coated glass as a mass on a spring with a stick-slip contact line, driven by the acoustic radiation force of different burst shapes at equal mean intensity; steady need per drop size from common.need_level (B144). Writes fig/drop_model.pdf and prints the numbers used in the text.
 import math
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from common import RHO_W, SURF, L_NL, L_77, retention, need_level
 
 S1, S2, S3, S4 = "#0072B2", "#D55E00", "#009E73", "#CC79A7"  # Okabe-Ito blue, vermillion, green, purple
 S5, S6 = "#E69F00", "#000000"                                # Okabe-Ito orange, black
@@ -17,25 +18,24 @@ plt.rcParams.update({
 OUT = "fig/"
 META = {"CreationDate": None, "ModDate": None}
 
-# Drop and surface (assumptions, to be measured on the rig)
-M = 0.52e-6                 # mass of a 1 mm drop, kg
-F0 = 300.0                  # shape resonance of the drop on the glass, Hz (free drop 340 Hz)
+# Drop and surface (assumptions, to be measured on the rig); a 1 mm drop on coated glass, other sizes scaled from it
+D_REF = 1e-3                # reference drop diameter, m
+F0_REF = 300.0              # shape resonance of a 1 mm drop on the glass, Hz (free drop 340 Hz); scaled with d^-1.5 as the free drop
 ZETA = 0.1                  # damping ratio of that mode
-F_R = 28e-6                 # pinning force on coated glass, N (Table tab:surfaces)
 V_SLIP = 0.1                # contact-line speed at a net force of F_R, m/s
-L_NEED = 159.0              # steady level at the focus that just unpins the drop (Table tab:focus), dB
-L_RATED = 164.9             # focus level at rated drive in the field model with 10 x 5 panels and the glass reflection (linear), dB
-L_NL = 158.9                # the same with the estimated non-linear loss, dB
-L_77 = 165.0                # focus level at rated drive with 7 x 7 panels, non-linear loss included, dB
-K_SP = M * (2 * math.pi * F0) ** 2
-C_D = 2 * ZETA * M * 2 * math.pi * F0
-XI = F_R / V_SLIP
+TA, TR = SURF["hydrophobic coating"]
+SIZES = (0.5e-3, 0.75e-3, 1e-3, 1.25e-3, 1.5e-3, 1.75e-3, 2e-3, 2.5e-3, 3e-3)
+L_BURST_77, L_BURST_105 = L_77 - 6.0, L_NL - 6.0  # mean level of Gaussian bursts at 25 % duty with rated peaks
+
+def drop(d):                # mass, resonance, pinning force, steady level that unpins
+    Fr, V, _ = retention(d, TA, TR)
+    return RHO_W * V, F0_REF * (d / D_REF) ** -1.5, Fr, need_level(d, TA, TR)
 
 DT, T_END, T_SKIP = 4e-6, 0.12, 0.02
 T = np.arange(0, T_END, DT)
 rng = np.random.default_rng(3)
 
-def gauss_train(rate, duty, jitter=0.0):     # intensity envelope of Gaussian bursts, mean 1
+def gauss_train(rate, duty, jitter=0.0):     # intensity envelope of Gaussian bursts, mean 1; each burst shifted by up to +-jitter of the period
     tau = duty / (math.sqrt(2 * math.pi) * rate)
     n = int(T_END * rate) + 2
     tn = (np.arange(n) + 0.5) / rate + jitter / rate * rng.uniform(-1, 1, n)
@@ -49,63 +49,75 @@ def square_train(rate, duty):
     e = ((T * rate) % 1.0 < duty).astype(float)
     return e / e.mean()
 
-WAVES = [
-    ("continuous", np.ones_like(T), S6, "-"),
-    ("square bursts, 1 kHz, duty 25 %", square_train(1000, 0.25), S4, "-"),
-    ("Gaussian bursts, 1 kHz, duty 25 %", gauss_train(1000, 0.25), S1, "-"),
-    ("sine modulation at the drop resonance", 1 + np.cos(2 * math.pi * F0 * T), S3, "-"),
-    ("Gaussian bursts at the drop resonance", gauss_train(F0, 0.25), S2, "-"),
-    ("as above, rate jittered by 10 %", gauss_train(F0, 0.25, 0.1), S5, "--"),
-]
-
-def speed(env, levels):                       # mean contact-line speed for each mean level, m/s
-    phi = 10 ** ((np.asarray(levels) - L_NEED) / 10)       # mean force / pinning force
+def speed(env, rel, d):                       # mean contact-line speed for each mean level re the steady need, m/s
+    m, f0, Fr, _ = drop(d)
+    k_sp = m * (2 * math.pi * f0) ** 2; c_d = 2 * ZETA * m * 2 * math.pi * f0; xi = Fr / V_SLIP
+    phi = 10 ** (np.asarray(rel) / 10)        # mean force / pinning force
     x = np.zeros(len(phi)); v = np.zeros(len(phi)); y = np.zeros(len(phi)); y_skip = None
     for i, e in enumerate(env):
-        f = phi * F_R * e
-        fs = K_SP * (x - y)
-        a = (f - fs - C_D * v) / M
+        f = phi * Fr * e
+        fs = k_sp * (x - y)
+        a = (f - fs - c_d * v) / m
         v += a * DT; x += v * DT
-        y += np.where(np.abs(fs) > F_R, (fs - np.sign(fs) * F_R) / XI, 0.0) * DT
+        y += np.where(np.abs(fs) > Fr, (fs - np.sign(fs) * Fr) / xi, 0.0) * DT
         if y_skip is None and T[i] >= T_SKIP: y_skip = y.copy()
     return (y - y_skip) / (T_END - T_SKIP)
 
-LEV = np.arange(140.0, 166.01, 0.5)
-res = []
-for name, env, col, ls in WAVES:
-    sp = speed(env, LEV)
-    thr = LEV[np.argmax(sp > 1e-3)] if (sp > 1e-3).any() else float("nan")
+STEP = 0.25
+REL = np.arange(-14.0, 2.01, STEP)            # mean level re the steady need, dB
+def thresh(env, d):                           # lowest mean level (re steady need, on the STEP grid) at which the drop moves faster than 1 mm/s
+    sp = speed(env, REL, d)
+    return REL[np.argmax(sp > 1e-3)] if (sp > 1e-3).any() else float("nan")
+
+m1, f1, Fr1, L1 = drop(D_REF)
+print(f"Drop model, coated glass, level grid {STEP} dB. 1 mm drop: mass {m1*1e6:.2f} mg, resonance {f1:.0f} Hz, pinning {Fr1*1e6:.1f} uN, steady need {L1:.1f} dB")
+WAVES = [
+    ("continuous", lambda f0: np.ones_like(T), S6, "-"),
+    ("square bursts, 1 kHz, duty 25 %", lambda f0: square_train(1000, 0.25), S4, "-"),
+    ("Gaussian bursts, 1 kHz, duty 25 %", lambda f0: gauss_train(1000, 0.25), S1, "-"),
+    ("sine modulation at the drop resonance", lambda f0: 1 + np.cos(2 * math.pi * f0 * T), S3, "-"),
+    ("Gaussian bursts at the drop resonance", lambda f0: gauss_train(f0, 0.25), S2, "-"),
+    ("as above, burst times jittered by up to 10 % of the period", lambda f0: gauss_train(f0, 0.25, 0.1), S5, "--"),
+]
+for name, envf, col, ls in WAVES:
+    env = envf(f1)
+    t = thresh(env, D_REF)
     pk = 10 * math.log10(env[T > T_SKIP].max())
-    res.append((name, col, ls, sp, thr, pk))
-    print(f"{name}: unpins (1 mm/s) at a mean level of {thr:.1f} dB, peak {thr + pk:.1f} dB (peak/mean {pk:.1f} dB); at {L_RATED} dB mean: {1e3*sp[np.argmin(np.abs(LEV-L_RATED))]:.1f} mm/s")
+    print(f"  {name}: unpins at {t:+.2f} dB re steady ({L1 + t:.1f} dB mean), peak/mean {pk:.1f} dB")
 
-RATES = np.array([50, 75, 100, 150, 200, 250, 280, 300, 320, 350, 400, 500, 700, 1000, 1500, 2000])
-thr_rate = []
-for r in RATES:
-    sp = speed(gauss_train(r, 0.25), LEV)
-    thr_rate.append(LEV[np.argmax(sp > 1e-3)] if (sp > 1e-3).any() else np.nan)
-print("Threshold of Gaussian bursts (duty 25 %) against burst rate: " + ", ".join(f"{r} Hz {t:.1f} dB" for r, t in zip(RATES, thr_rate)))
+RATES = np.array([0.2, 0.3, 0.5, 0.7, 0.85, 1.0, 1.15, 1.3, 1.6, 2.0, 3.0, 5.0])   # burst rate / drop resonance
+thr_rate = [thresh(gauss_train(r * f1, 0.25), D_REF) for r in RATES]
+print("  Gaussian bursts (duty 25 %) against burst rate: " + ", ".join(f"{r*f1:.0f} Hz {t:+.2f} dB" for r, t in zip(RATES, thr_rate)))
 
-fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={"width_ratios": [1.25, 1]})
+res = []
+for d in SIZES:
+    m, f0, Fr, L = drop(d)
+    tc = thresh(np.ones_like(T), d); tb = thresh(gauss_train(f0, 0.25), d)
+    sp = speed(gauss_train(f0, 0.25), [L_BURST_77 - L], d)[0]
+    res.append((d, L + tc, L + tb))
+    print(f"  {d*1e3:.2f} mm: resonance {f0:.0f} Hz, steady need {L:.1f} dB; continuous unpins at {L + tc:.1f}, resonant bursts at {L + tb:.1f} dB mean; "
+          f"7 x 7 at rated drive: continuous {L_77 - (L + tc):+.1f} dB, bursts {L_BURST_77 - (L + tb):+.1f} dB (speed {sp*1e3:.0f} mm/s)")
+
+fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={"width_ratios": [1.2, 1]})
 a = axs[0]
-for name, col, ls, sp, thr, pk in res:
-    a.plot(LEV, sp * 1e3, color=col, ls=ls, label=name)
-a.axvline(L_NL, color=TXT2, lw=0.8, ls=":")
-a.text(L_NL - 0.3, 0.45, "10 x 5", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
-a.axvline(L_77, color=TXT2, lw=0.8, ls=":")
-a.text(L_77 - 0.3, 0.45, "7 x 7", rotation=90, ha="right", va="center", fontsize=7, color=TXT2, transform=a.get_xaxis_transform())
-a.set_xlabel("mean level at the focus (dB)"); a.set_ylabel("drop speed (mm/s)")
-a.set_title("(a) speed of a 1 mm drop", fontsize=9)
-a.set_xlim(146, 167); a.set_ylim(0, 100)
-a.legend(fontsize=6.5, frameon=True, facecolor="white", edgecolor="none", framealpha=1, loc="upper left")
+ds = [r[0] * 1e3 for r in res]
+a.plot(ds, [r[1] for r in res], color=S6, marker="o", ms=3, label="continuous sound")
+a.plot(ds, [r[2] for r in res], color=S2, marker="o", ms=3, label="Gaussian bursts at the drop resonance")
+for L, txt, ls in ((L_77, "7 x 7, rated, continuous", "-"), (L_BURST_77, "7 x 7, rated, bursts (mean)", "--"), (L_NL, "10 x 5, rated, continuous", ":")):
+    a.axhline(L, color=TXT2, lw=0.8, ls=ls)
+    a.text(2.98, L + 0.4, txt, ha="right", va="bottom", fontsize=6.5, color=TXT2)
+a.set_xlabel("drop diameter (mm)"); a.set_ylabel("mean level at the glass to unpin (dB)")
+a.set_title("(a) coated glass, by drop size", fontsize=9)
+a.set_xlim(0.5, 3); a.set_ylim(145, 192)
+a.legend(fontsize=6.5, frameon=True, facecolor="white", edgecolor="none", framealpha=1, loc="upper right")
 a.grid(color=GRID, lw=0.5)
 b = axs[1]
 b.semilogx(RATES, thr_rate, color=S2, marker="o", ms=3)
-b.axvline(F0, color=TXT2, lw=0.8, ls=":")
-b.text(F0 * 1.05, 0.98, "drop resonance", rotation=90, ha="left", va="top", fontsize=7, color=TXT2, transform=b.get_xaxis_transform())
-b.axhline(L_NEED, color=S6, lw=0.8, ls="--")
-b.set_xlabel("burst rate (Hz)"); b.set_ylabel("mean level to unpin (dB)")
-b.set_title("(b) Gaussian bursts, duty 25 %", fontsize=9)
+b.axvline(1.0, color=TXT2, lw=0.8, ls=":")
+b.text(1.05, 0.98, "drop resonance", rotation=90, ha="left", va="top", fontsize=7, color=TXT2, transform=b.get_xaxis_transform())
+b.axhline(0.0, color=S6, lw=0.8, ls="--")
+b.set_xlabel("burst rate / drop resonance"); b.set_ylabel("mean level to unpin, re continuous (dB)")
+b.set_title("(b) 1 mm drop, Gaussian bursts, duty 25 %", fontsize=9)
 b.grid(color=GRID, lw=0.5)
 fig.tight_layout()
 fig.savefig(OUT + "drop_model.pdf", bbox_inches="tight", metadata=META); plt.close(fig)

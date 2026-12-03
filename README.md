@@ -10,7 +10,7 @@ Status: concept study. The first concept had four in-wheel motors; it was replac
 - [Plan.md](Plan.md): the technical plan.
 - [History.md](History.md): technical decisions, newest last.
 - [docs/paper/evan_paper.pdf](docs/paper/evan_paper.pdf): concept paper "Evan: electrifying passenger cars using in-wheel motors and e-axles" (LaTeX source, figure and model scripts alongside). Written as a journey shared by inventor, AI tool and reader: it retraces the path from the first concept with four in-wheel motors to the current layout, keeps the failed and dropped ideas, and compares both layouts wherever there are numbers.
-- [docs/wiper/wiper_paper.pdf](docs/wiper/wiper_paper.pdf): side study "Clear glass by focused sound: ultrasound from the edges of a car windscreen" (A76, A79): the most feasible system first, then the journey to it and a test-rig design, in the same journey style (LaTeX source and figure script alongside).
+- [docs/wiper/wiper_paper.pdf](docs/wiper/wiper_paper.pdf): side study "Clear glass by focused sound: ultrasound from the edges of a car windscreen" (A76, A79): the most feasible system first, then the journey to it and a test-rig design, in the same journey style. Alongside: the LaTeX source, the Python scripts that compute every number and figure (`make_*.py`, with shared constants in `common.py`; they need NumPy 2.0 or later and Matplotlib), a C++ core for the field model (`fieldcore.cpp`, optional), the starter-set build sheet and its delay table. The 7 by 7 layout runs with `MODEL_PANEL=7x7 MODEL_STEP=0.075`.
 - [docs/wheel-motor.svg](docs/wheel-motor.svg): cutaway of the rear wheel unit; sources in [docs/cutaway/](docs/cutaway/).
 - [docs/analysis/](docs/analysis/): brake heat check (A05), reuse of donor parts (A22), conversion kit (A29), viability levers (A44).
 
@@ -19,7 +19,7 @@ Labels like A10 mark options and decisions; `[A10]` marks where a label is intro
 ## Experiments wanted
 Two experiments for the windscreen study need no special equipment beyond a workbench, and the results are useful data (B119):
 - **Ram-air jet** (B98): two funnels at the front of the car, a hose from each to a slot along the base of the windscreen, a spray bottle or real rain, and a phone filming the glass at a few steady speeds on a quiet road, with and without the jet. How far up and out the drops go, and from which speed on, is what we would like to know.
-- **Starter set** (B115, B118): a laminated pane in a tilting frame, one 256-element 40 kHz phased array, a probe microphone, a spray bottle and a high-speed camera, to measure how drops respond to focused ultrasound and how well a camera reads it. The field model predicts the level and spot size to check against. Build sheet: [docs/wiper/starter_set.md](docs/wiper/starter_set.md) (B130). Mind the safety notes: the focus is far above exposure guidelines.
+- **Starter set** (B115, B118): a laminated pane in a tilting frame, one 256-element 40 kHz phased array, a probe microphone, a spray bottle and a high-speed camera, to test the force law with a bead on a thread, then measure how drops of each size respond to focused ultrasound and how well a camera reads it. The field model predicts the level and spot size to check against. Build sheet: [docs/wiper/starter_set.md](docs/wiper/starter_set.md) (B130). Mind the safety notes: the focus is far above exposure guidelines.
 
 Both are described in [docs/wiper/wiper_paper.pdf](docs/wiper/wiper_paper.pdf) (sections on airflow and on the test rig). Results are welcome as an issue in this repository.
 

@@ -56,5 +56,5 @@ for dia in (1e-3, 2e-3, 3e-3, 5e-3):
         ps = scatter(a, amp, dirs, pts)
         rel = 20 * np.log10(np.abs(ps) / abs(p_inc))
         parts.append(f"{rho*100:.0f} cm {10*math.log10(np.mean(10**(rel/10))):+.0f} dB mean, {rel.max():+.0f} max")
-    ray = 20 * math.log10(K ** 2 * a ** 3 / 0.03)
+    ray = 20 * math.log10(K ** 2 * a ** 3 / 0.03 * abs(1 - 1.5 * math.cos(math.pi)) / 3)   # rigid sphere, small ka: |p_s/p_i| = (ka)^2 a / r * (1 - 1.5 cos theta) / 3, theta = 180 deg (back towards the source)
     print(f"  {dia*1e3:.0f} mm (ka {K*a:.2f}): " + "; ".join(parts) + f" re the focus (Rayleigh estimate at 3 cm {ray:+.0f} dB)")

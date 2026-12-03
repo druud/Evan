@@ -6,7 +6,7 @@ import numpy as np
 
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_field.py")).read()
 exec(SRC[:SRC.index("f0 = db(A_F @ w0)")])
-OUT = os.environ.get("FIELD_OUT", "fig/")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("FIELD_OUT", "fig/"))
 
 T_READ = 0.01                                          # time per reading: a few bursts at about 300 Hz seen by the camera, s (assumed)
 SIG_PANEL, SIG_PH, SIG_DB = 60.0, 5.0, 0.5             # rms errors before calibration: phase per panel (deg), phase (deg) and level (dB) per element

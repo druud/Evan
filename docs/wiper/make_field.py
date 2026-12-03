@@ -6,7 +6,7 @@ import numpy as np
 
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_model.py")).read()
 exec(SRC[:SRC.index("# Coverage:")])
-OUT = os.environ.get("FIELD_OUT", "fig/")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("FIELD_OUT", "fig/"))
 
 FOCI = [(0.30, 0.15), (-0.35, -0.10), (0.10, -0.25), (-0.10, 0.25)]          # (u, v) on the glass, m
 STEP_C = LAM / 8                                                               # spacing of the constraint points in a quieting spot
@@ -52,7 +52,7 @@ def level(cs, rad, w):                  # mean and maximum level over the spots 
     return 10 * np.log10(np.mean(np.abs(p) ** 2) / P_REF ** 2), db(p).max()
 
 f0 = db(A_F @ w0)
-print(f"Field synthesis: {len(EP)} elements, {len(FOCI)} foci; phase-only at rated drive: foci {f0.min():.1f}-{f0.max():.1f} dB")
+print(f"Field synthesis: {len(EP)} elements, {len(FOCI)} foci; summed patterns scaled to the largest element (rms drive {np.sqrt(np.mean(np.abs(w0[np.abs(w0) > 0]) ** 2)):.2f}): foci {f0.min():.1f}-{f0.max():.1f} dB")
 for rad in (0.005, 0.01):
     for dist in (0.03, 0.05):
         for name, angs in (("beside", (90, -90)), ("along", (0, 180))):

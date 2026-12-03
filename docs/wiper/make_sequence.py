@@ -24,7 +24,18 @@ def zdb(i):
 once = zone_int(w0)
 print(f"Sequence: {len(EP)} elements, {len(FOCI)} foci, element Q {Q_EL:.0f} (time constant {TAU*1e3:.2f} ms)")
 f_once = db(A_F @ w0)
-print(f"  four at once, phase-only at rated drive: foci {f_once.min():.1f}-{f_once.max():.1f} dB; zone mean {zdb(once)[0]:.0f} dB, max {zdb(once)[1]:.0f} dB")
+on = np.abs(w0) > 0
+print(f"  four at once, summed per-focus phases, strongest element at rated drive (rms drive {np.sqrt(np.mean(np.abs(w0[on])**2)):.2f} of rated): foci {f_once.min():.1f}-{f_once.max():.1f} dB; zone mean {zdb(once)[0]:.0f} dB, max {zdb(once)[1]:.0f} dB")
+wp = np.exp(1j * np.angle(w0)) * on
+f_po = db(A_F @ wp); po = zone_int(wp)
+print(f"  four at once, phase-only (every element in use at rated drive): foci {f_po.min():.1f}-{f_po.max():.1f} dB; zone mean {zdb(po)[0]:.0f} dB, max {zdb(po)[1]:.0f} dB")
+use = np.abs(A_F) > 0
+shared = use.sum(0) > 1
+dt = []
+for e in np.where(shared)[0]:                         # spread of the travel times from a shared element to the foci it serves
+    r = [np.linalg.norm(surf(*FOCI[i]) - EP[e]) for i in range(len(FOCI)) if use[i, e]]
+    dt.append((max(r) - min(r)) / C_A)
+print(f"  elements serving more than one focus: {shared.sum()} of {use.any(0).sum()}; travel-time spread to their foci up to {max(dt)*1e3:.2f} ms, median {np.median(dt)*1e3:.2f} ms")
 
 acc, fl = np.zeros(len(PZ)), []
 for i in range(len(FOCI)):

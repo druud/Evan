@@ -15,7 +15,7 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False,
     "lines.linewidth": 1.5, "pdf.fonttype": 42,
 })
-OUT = os.environ.get("MODEL_OUT", "fig/")                     # figure directory; a variant run writes elsewhere
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get("MODEL_OUT", "fig/"))   # figure path prefix, relative to this script; a variant run writes elsewhere
 META = {"CreationDate": None, "ModDate": None}
 
 # Constants
@@ -36,7 +36,7 @@ H_SPK = 0.06                            # height of the lower element row above 
 GAP = 0.02                              # distance of the speakers outside the glass edge, m
 SPK_STEP = float(os.environ.get("MODEL_STEP", 0.15))       # speaker spacing along the edges, m
 NX_E, NZ_E = (int(x) for x in os.environ.get("MODEL_PANEL", "10x5").split("x"))   # elements per speaker along the edge and in height
-L_FOCUS_DB = 159.0                      # level needed at the focus on coated glass, 1 mm drop (sec:focus)
+L_FOCUS_DB = 159.0                      # reference level at the focus for drive, nulls and exposure (sec:model)
 GROUND = -1.1                           # ground height relative to the glass centre, m
 REFL = float(os.environ.get("MODEL_REFL", 1.0))  # pressure reflection coefficient of the glass for points on it (B66); 0: free field
 R_ZONE = 4.0                            # radius of the pedestrian zone around the glass centre, m
@@ -135,7 +135,10 @@ if os.environ.get("FIELD_PY") != "1":
     try:
         if not os.path.exists(_so) or os.path.getmtime(_so) < os.path.getmtime(_src):
             for _cmd in (["g++", "-O3", "-march=native", "-fopenmp"], ["clang++", "-O3", "-Xpreprocessor", "-fopenmp", "-lomp"], ["c++", "-O3"]):   # OpenMP, macOS clang with libomp, single thread
-                if subprocess.run(_cmd + ["-shared", "-fPIC", "-o", _so, _src], capture_output=True).returncode == 0: break
+                try:
+                    if subprocess.run(_cmd + ["-shared", "-fPIC", "-o", _so, _src], capture_output=True).returncode == 0: break
+                except FileNotFoundError:
+                    continue
             else: raise OSError("fieldcore.cpp: no compiler succeeded")
         _LIB = ctypes.CDLL(_so)
         _P = ctypes.POINTER(ctypes.c_double); _D = ctypes.c_double; _I = ctypes.c_int
@@ -143,6 +146,7 @@ if os.environ.get("FIELD_PY") != "1":
         _LIB.field_c.argtypes = [_I, _P, _I, _P, _P, _P, _D, _D, _D, _D, _D, _P, _P]
     except (OSError, subprocess.CalledProcessError):
         _LIB = None
+print("Field core: " + ("C++ (libfieldcore.so)" if _LIB is not None else "Python"))
 
 def _c_args(pts, sel, onglass):
     ep = np.ascontiguousarray(EP if sel is None else EP[sel], float); ea = np.ascontiguousarray(EA if sel is None else EA[sel], float)
@@ -195,18 +199,21 @@ w_phase = w_phase * drive_phase
 gu2 = np.linspace(-W / 2, W / 2, 501); gv2 = np.linspace(-H / 2, H / 2, 335)
 U2, V2 = np.meshgrid(gu2, gv2)
 L_glass = db(field(surf(U2, V2).reshape(-1, 3), w_phase, SEL)).reshape(U2.shape)
-zu = FU + np.linspace(-0.02, 0.02, 81); zv = FV + np.linspace(-0.02, 0.02, 81)
+ZH = 0.04                               # half-size of the window around the focus, m
+zu = FU + np.linspace(-ZH, ZH, 161); zv = FV + np.linspace(-ZH, ZH, 161)
 ZU, ZV = np.meshgrid(zu, zv)
 L_zoom = db(field(surf(ZU, ZV).reshape(-1, 3), w_phase, SEL)).reshape(ZU.shape)
-def width6(line, step):                 # -6 dB width of the main lobe through the maximum
-    i0 = int(np.argmax(line)); thr = line[i0] - 6
+def width(line, step, drop):            # width of the main lobe through the maximum, down to drop dB below it
+    i0 = int(np.argmax(line)); thr = line[i0] - drop
     a = i0
     while a > 0 and line[a - 1] >= thr: a -= 1
     b = i0
     while b < len(line) - 1 and line[b + 1] >= thr: b += 1
     return (b - a + 1) * step
 iz = np.unravel_index(np.argmax(L_zoom), L_zoom.shape)
-spot_u = width6(L_zoom[iz[0], :], zu[1] - zu[0]); spot_v = width6(L_zoom[:, iz[1]], zv[1] - zv[0])
+spot_u = width(L_zoom[iz[0], :], zu[1] - zu[0], 6); spot_v = width(L_zoom[:, iz[1]], zv[1] - zv[0], 6)
+spot3_u = width(L_zoom[iz[0], :], zu[1] - zu[0], 3); spot3_v = width(L_zoom[:, iz[1]], zv[1] - zv[0], 3)
+clip_v = spot_v >= 2 * ZH - 1e-9
 
 # Non-linear check (B14): each speaker's beam distorts on its own along its ray to the focus (crossing beams hardly interact);
 # shock parameter sigma = beta k / (rho c^2) * integral of the peak pressure along the ray; fundamental left: Fubini (sigma <= 1), Fay 2/(1+sigma) (sigma >= 3), log-interpolated between
@@ -240,18 +247,19 @@ for _ in range(25):
     else: hi = mid
 drive_nl = (lo + hi) / 2
 nl["needed with loss"] = nl_check(w_phase / drive_phase * 10 ** (drive_nl / 20))
+Z_OFF = drive_nl - 20 * math.log10(drive_phase)          # zone and patch levels are given at the drive for L_FOCUS_DB with the non-linear loss
 xs = {L: (RHO_A * C_A ** 2) / (BETA_NL * K * math.sqrt(2) * P_REF * 10 ** (L / 20)) for L in (140, 150, 154, 160)}
 
 # Pedestrian zone: cylinder of radius R_ZONE, 0.5-2.0 m above the ground, all around the glass centre
-def zone(nphi, nz):
+def zone(nphi, nz, r=R_ZONE, z0=0.5, z1=2.0):
     phi = np.linspace(-math.pi, math.pi, nphi, endpoint=False)
-    z = np.linspace(GROUND + 0.5, GROUND + 2.0, nz)
+    z = np.linspace(GROUND + z0, GROUND + z1, nz)
     PH, ZZ = np.meshgrid(phi, z)
-    pts = np.stack([R_ZONE * np.sin(PH), R_ZONE * np.cos(PH), ZZ], -1).reshape(-1, 3)
+    pts = np.stack([r * np.sin(PH), r * np.cos(PH), ZZ], -1).reshape(-1, 3)
     return PH, ZZ, pts
 
 # Nulls on a head-sized patch at the loudest point of the zone: least drive power with the focus fixed and zero at the null points
-L_z0 = db(field(pz_f := zone(2520, 150)[2], w_phase, SEL, onglass=False)).reshape(150, 2520)
+L_z0 = db(field(pz_f := zone(2520, 150)[2], w_phase, SEL, onglass=False)).reshape(150, 2520) + Z_OFF
 PHf, ZZf, _ = zone(2520, 150)
 m0 = 10 * np.log10(np.mean((P_REF * 10 ** (L_z0 / 20)) ** 2) / P_REF ** 2); x0 = L_z0.max()
 ih = np.unravel_index(np.argmax(L_z0), L_z0.shape)
@@ -265,8 +273,8 @@ PA, PB, PP = patch(61, 0.30)
 def patch_stats(w):
     p = field(PP.reshape(-1, 3), w, SEL, onglass=False)
     inner = (np.abs(PA) <= 0.10) & (np.abs(PB) <= 0.10)
-    L = db(p).reshape(PA.shape)
-    return L, 10 * np.log10(np.mean(np.abs(p.reshape(PA.shape)[inner]) ** 2) / P_REF ** 2)
+    L = db(p).reshape(PA.shape) + Z_OFF
+    return L, 10 * np.log10(np.mean(np.abs(p.reshape(PA.shape)[inner]) ** 2) / P_REF ** 2) + Z_OFF
 Lp0, mp0 = patch_stats(w_phase)
 REG_NULL = 1e-5                                          # regularisation of the null solve, relative to the mean row power
 trade = []
@@ -282,7 +290,11 @@ for n in (3, 5, 7, 11):                                  # n x n null points on 
     trade.append((n, mp0 - mp, 20 * np.log10(np.abs(w).max() / np.abs(w_phase).max()),
                   10 * np.log10(np.sum(np.abs(w) ** 2) / np.sum(np.abs(w_phase) ** 2)), L, w))
 best = [t for t in trade if t[0] == 11][0]
-mz_best = 10 * np.log10(np.mean(np.abs(field(pz_f, best[5], SEL, onglass=False)) ** 2) / P_REF ** 2)
+mz_best = 10 * np.log10(np.mean(np.abs(field(pz_f, best[5], SEL, onglass=False)) ** 2) / P_REF ** 2) + Z_OFF
+near = []
+for r_ in (1.0, 2.0, 4.0):                               # nearer cylinders and up to 2.5 m height; at 1 m the cylinder passes through bonnet and cabin, so its values are upper limits
+    Lr = db(field(zone(720, 41, r_, 0.5, 2.5)[2], w_phase, SEL, onglass=False)) + Z_OFF
+    near.append((r_, 10 * np.log10(np.mean(10 ** (Lr / 10))), Lr.max()))
 rng = np.random.default_rng(1)
 err = []
 for ph_deg, amp_db in ((1, 0.1), (5, 0.5), (10, 1.0)):   # rms phase and amplitude errors of the elements
@@ -297,12 +309,18 @@ for ph_deg, amp_db in ((1, 0.1), (5, 0.5), (10, 1.0)):   # rms phase and amplitu
 print(f"Wavelength {LAM*1e3:.1f} mm; {len(SP)} speakers, {len(EP)} elements; glass radius {R_GLASS} m, speaker height {H_SPK*100:.0f}-{(H_SPK+PITCH*(NZ_E-1))*100:.0f} cm, panels {NX_E} x {NZ_E}, pitch {PITCH*1e3:.0f} mm, radiating radius {A_MOUTH*1e3:.1f} mm (on-axis gain {20*math.log10(HORN_GAIN):+.1f} dB)")
 print(f"Reach of one speaker d = sqrt(2 R h) = {math.sqrt(2*R_GLASS*H_SPK):.2f} m; coverage min/median/max {cover.min()}/{int(np.median(cover))}/{cover.max()} speakers; area seen by >=3: {100*(cover>=3).mean():.0f} %")
 print(f"Focus at u={FU}, v={FV}: {SEL.sum()} elements in {n_spk} speakers used")
+_d = PF[0] - EP[SEL]; _d /= np.linalg.norm(_d, axis=1, keepdims=True)
+_net = (np.abs(gf) * np.abs(w_phase)) @ _d; _net -= normal(PF)[0] * _net.dot(normal(PF)[0])
+print(f"Net push direction at the focus (amplitude-weighted beam directions): {math.degrees(math.atan2(abs(_net.dot(EX)), _net.dot(EV))):.0f} deg from straight up the glass")
 print(f"Phase-only drive for {L_FOCUS_DB:.0f} dB: {20*math.log10(drive_phase):+.1f} dB re rated element drive; full-drive focus {db(p_full):.1f} dB")
-print(f"Spot (-6 dB main lobe) {spot_u*1e3:.1f} x {spot_v*1e3:.1f} mm (across x up); glass map: median {np.median(L_glass):.0f} dB, 99th percentile {np.percentile(L_glass,99):.0f} dB, focus {L_glass.max():.0f} dB")
+print(f"Spot (main lobe, across x up the glass): -3 dB {spot3_u*1e3:.1f} x {spot3_v*1e3:.1f} mm, -6 dB {spot_u*1e3:.1f} x {spot_v*1e3:.1f} mm" + (" (clipped by the window)" if clip_v else "") + f"; glass map: median {np.median(L_glass):.0f} dB, 99th percentile {np.percentile(L_glass,99):.0f} dB, focus {L_glass.max():.0f} dB")
 for name, (sg, l_lin, l_nl) in nl.items():
     print(f"Non-linear check at {name} drive: shock parameter per beam at the focus min/median/max {sg.min():.2f}/{np.median(sg):.2f}/{sg.max():.2f} (shock forms at 1); focus {l_lin:.1f} dB linear, {l_nl:.1f} dB with the loss of the fundamental ({l_nl-l_lin:+.1f} dB)")
 print(f"Drive for {L_FOCUS_DB:.0f} dB at the focus with the non-linear loss: {drive_nl:+.1f} dB re rated (reflection coefficient {REFL})")
 print("  plane-wave shock distance at 40 kHz: " + ", ".join(f"{L} dB {x:.2f} m" for L, x in xs.items()))
+print(f"Zone and patch levels below at the drive for {L_FOCUS_DB:.0f} dB with the non-linear loss ({Z_OFF:+.1f} dB over the linear phase-only drive)")
+for r_, mn, mx in near:
+    print(f"  cylinder at {r_:.0f} m, 0.5-2.5 m high: mean {mn:.0f} dB, max {mx:.0f} dB; at rated drive {mn - drive_nl:.0f} / {mx - drive_nl:.0f} dB")
 print(f"Pedestrian zone at {R_ZONE} m, phase-only: mean {m0:.0f} dB, max {x0:.0f} dB at {math.degrees(PHf[ih]):.0f} deg, {ZZf[ih]-GROUND:.2f} m high")
 print(f"Head patch 20 x 20 cm at that point, phase-only: mean {mp0:.0f} dB")
 for n, dm, dpk, dpw, _, _ in trade:
@@ -344,7 +362,7 @@ im = axs[1].imshow(L_glass, origin="lower", extent=ext, cmap=CM, vmin=110, vmax=
 axs[1].plot(FU, FV, "x", color=S2, ms=5)
 fig.colorbar(im, ax=axs[1], fraction=0.046, pad=0.03, label="level (dB)")
 axs[1].set_title("(b) level; focus: cross", fontsize=9)
-im = axs[2].imshow(L_zoom, origin="lower", extent=[-20, 20, -20, 20], cmap=CM, vmin=130, vmax=160)
+im = axs[2].imshow(L_zoom, origin="lower", extent=[-ZH * 1e3, ZH * 1e3, -ZH * 1e3, ZH * 1e3], cmap=CM, vmin=130, vmax=160)
 axs[2].set_title("(c) around the focus", fontsize=9)
 fig.colorbar(im, ax=axs[2], fraction=0.046, pad=0.03)
 axs[2].set_xlabel("mm"); axs[2].set_ylabel("mm")
@@ -380,8 +398,10 @@ wet = np.zeros((int(H / CELL), int(W / CELL)))
 iu = np.clip(((drops[:, 0] + W / 2) / CELL).astype(int), 0, wet.shape[1] - 1)
 iv = np.clip(((drops[:, 1] + H / 2) / CELL).astype(int), 0, wet.shape[0] - 1)
 np.add.at(wet, (iv, iu), dd ** 2 * math.pi / 4 / CELL ** 2)                        # wetted fraction per 1 cm cell
-ky = np.fft.fftfreq(wet.shape[0]); kx = np.fft.fftfreq(wet.shape[1])
-blur = np.real(np.fft.ifft2(np.fft.fft2(wet) * np.exp(-2 * (math.pi * 3) ** 2 * (ky[:, None] ** 2 + kx[None, :] ** 2))))  # 3 cm Gaussian
+PAD = 12                                                                          # zero padding in cells, so that the blur does not wrap round the glass edges
+wp = np.pad(wet, PAD)
+ky = np.fft.fftfreq(wp.shape[0]); kx = np.fft.fftfreq(wp.shape[1])
+blur = np.real(np.fft.ifft2(np.fft.fft2(wp) * np.exp(-2 * (math.pi * 3) ** 2 * (ky[:, None] ** 2 + kx[None, :] ** 2))))[PAD:-PAD, PAD:-PAD]  # 3 cm Gaussian
 N_FOC = 4
 foci, m = [], blur.copy()
 for _ in range(N_FOC):                                                            # largest concentrations, at least 15 cm apart
@@ -391,7 +411,7 @@ for _ in range(N_FOC):                                                          
     yy, xx = np.ogrid[:m.shape[0], :m.shape[1]]
     m[(yy - i[0]) ** 2 + (xx - i[1]) ** 2 < 15 ** 2] = -1
 def drive(up):                                                                    # push up (at speed) or down (standstill) and away from the centre line
-    w_all = np.zeros(len(EP), complex); sel_all = np.zeros(len(EP), bool); pushes = []
+    w_all = np.zeros(len(EP), complex); sel_all = np.zeros(len(EP), bool); pushes = []; nets = []
     for fu, fv in foci:
         pf = surf(fu, fv)[None, :]; nf = normal(pf)[0]
         pv = math.copysign(0.5, fu) * EX + (0.866 if up else -0.866) * EV; pv -= nf * pv.dot(nf); pv /= np.linalg.norm(pv); pushes.append(pv)
@@ -400,13 +420,15 @@ def drive(up):                                                                  
         s_ = (dr @ pv > 0.5) & (np.abs(g) > 0)
         w_all[s_] += np.conj(g[s_]) / np.abs(g[s_]) / np.abs(g[s_]).sum()        # one row of the physics matrix, conjugated
         sel_all |= s_
+        net = np.abs(g[s_]) @ dr[s_]; net -= nf * net.dot(nf)                       # amplitude-weighted beam direction at the focus
+        nets.append(math.degrees(math.acos(np.clip(net.dot(pv) / np.linalg.norm(net), -1, 1))))
     w_c = np.exp(1j * np.angle(w_all[sel_all]))                                   # phase-only: every element at rated drive
     L_foc = [float(db(field(surf(fu, fv)[None, :], w_c, sel_all))[0]) for fu, fv in foci]
     L_map = db(field(surf(U2, V2).reshape(-1, 3), w_c, sel_all)).reshape(U2.shape)
-    return sel_all, pushes, L_foc, L_map
+    return sel_all, pushes, L_foc, L_map, nets
 modes = {"down": drive(False), "up": drive(True)}
-for name, (sel_all, pushes, L_foc, _) in modes.items():
-    print(f"Control chain, push {name} and out: {len(drops)} drops, {N_FOC} targets, {sel_all.sum()} elements driven; levels at the targets at rated drive: " + ", ".join(f"{x:.0f}" for x in L_foc) + " dB")
+for name, (sel_all, pushes, L_foc, _, nets) in modes.items():
+    print(f"Control chain, push {name} and out: {len(drops)} drops, {N_FOC} targets, {sel_all.sum()} elements driven; levels at the targets at rated drive: " + ", ".join(f"{x:.0f}" for x in L_foc) + " dB; net push off the chosen direction: " + ", ".join(f"{x:.0f}" for x in nets) + " deg")
 macs = modes["up"][0].sum() * N_FOC
 print(f"  one frame: {macs} complex multiply-adds; at 1000 frames/s {macs*1000/1e6:.1f} million per second")
 print(f"  phase steps of 1/64 period: step {360/64:.1f} deg, rms error {360/64/math.sqrt(12):.1f} deg")
@@ -418,7 +440,7 @@ axs[0].scatter(drops[:, 0], drops[:, 1], s=(dd * 1e3) ** 2 * 0.4, color="white",
 fig.colorbar(im, ax=axs[0], orientation="horizontal", fraction=0.06, pad=0.22, label="wetted area (%)")
 axs[0].set_title("(a) drops, wet map, targets", fontsize=9)
 for a, name, t in ((axs[1], "down", "(b) standstill: down and out"), (axs[2], "up", "(c) at speed: up and out")):
-    _, pushes, _, L_map = modes[name]
+    _, pushes, _, L_map, _ = modes[name]
     im = a.imshow(L_map, origin="lower", extent=ext, cmap=CM, vmin=110, vmax=160)
     a.set_title(t, fontsize=9)
     for (fu, fv), pv in zip(foci, pushes):

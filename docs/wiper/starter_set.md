@@ -1,9 +1,9 @@
 # Starter set: drops under focused ultrasound
 
-A bench set for steps 1 and 2 of the test programme in [wiper_paper.pdf](wiper_paper.pdf) (B115, B118, B130). It answers the two largest unknowns of the windscreen system: how fast a drop on glass moves at a given level of focused 40 kHz sound, and whether a camera sees where the sound acts.
+A bench set for steps 0, 1 and 2 of the test programme in [wiper_paper.pdf](wiper_paper.pdf) (B115, B118, B130). It first tests the force law of the paper, then answers the two largest unknowns of the windscreen system: how fast a drop on glass moves at a given level of focused 40 kHz sound, and whether a camera sees where the sound acts.
 
 ## Safety first
-The focus and its surroundings are far above the 100 dB guideline for the public at 40 kHz (IRPA 1984; ICNIRP 2024). Keep head and hands out of the beams, wear ear protection, keep pets away (dogs hear up to about 45 kHz, cats further), and switch the array off before reaching in.
+The focus and its surroundings are far above the 100 dB guideline for the public at 40 kHz (IRPA 1984; ICNIRP 2024). Keep head and hands out of the beams, wear ear protection, keep pets away (dogs hear up to about 45 kHz, cats up to about 79 kHz; Wikipedia, "Hearing range"), and switch the array off before reaching in.
 
 ## Parts
 | Part | What |
@@ -14,6 +14,7 @@ The focus and its surroundings are far above the 100 dB guideline for the public
 | Level | A measurement microphone that reaches beyond 40 kHz, small enough to serve as a probe at the glass, with a calibrator. |
 | Water | A hand spray bottle with a fine and a coarse setting; a syringe or pipette for single drops of 1 to 3 mm (0.5 to 14 mg, checked on a milligram scale); tap and distilled water. |
 | Camera | A camera of at least 1000 frames per second (can be hired), fixed behind the glass; steady, flicker-free LED light and a dark background; a second camera from the side as the reference; a trigger line from the drive to the camera, so that frames and bursts share one clock. |
+| Beads | Beads of about water density (for example polyethylene or polypropylene, 0.9-1.0 g/cm3) of 1, 2 and 3 mm, a thin thread of about 10 cm, a protractor or a side camera. |
 | Analysis | A computer that reads, per frame, the change of the image at the focus and correlates it with the burst sequence. |
 
 ## Drive table
@@ -25,10 +26,24 @@ STARTER_DIST=0.2 STARTER_ELEV=45 python3 make_starter.py
 
 The table assumes 343 m/s (20 degrees C); a few kelvin off shifts the focus by millimetres, so check the spot with the probe.
 
+## Step 0: the force law
+The paper's push on a drop comes from the scattering series of a rigid sphere; earlier drafts used a mirror law that is 10 to 20 dB stronger for millimetre drops. A bead on a thread decides between them.
+1. Hang a bead in the free focus, away from the pane and any reflector (a standing wave pulls far harder). Measure the level at the bead's place with the probe, without the bead.
+2. Read the deflection from the side, for 1, 2 and 3 mm beads, at a few levels.
+3. Compare with the table (mirror law / series):
+
+| Bead | 150 dB | 160 dB |
+|---|---|---|
+| 1 mm | 40.9 / 0.5 degrees | 83.4 / 4.8 degrees |
+| 2 mm | 23.4 / 2.6 degrees | 77.0 / 24.8 degrees |
+| 3 mm | 16.1 / 4.6 degrees | 70.9 / 39.1 degrees |
+
+4. Measure the advancing and receding contact angles of the coated half with a few drops on a tilting plate: the hysteresis sets the need almost as much as the force does.
+
 ## Step 1: drops under focused ultrasound
 1. Focus on a dry point of the pane. Map the level with the probe against drive and distance; find the -3 dB spot by moving the probe across and along the beam.
 2. Place single drops of 1, 2 and 3 mm on the coated and the uncoated half. Step the drive down from rated until the drop no longer moves; note the level at which it unpins and its speed above that.
-3. Repeat with waveforms: continuous; square bursts; Gaussian bursts at 25 % duty with the burst rate swept from 50 Hz to 2 kHz (the drop model expects the least level near 300 Hz for 1 mm).
+3. Repeat with waveforms: continuous; square bursts; Gaussian bursts at 25 % duty with the burst rate swept from 50 Hz to 2 kHz (the drop model expects the least level near its resonance: about 300 Hz for 1 mm, 160 Hz for 1.5 mm, 105 Hz for 2 mm).
 4. Repeat with sprayed glass: how many drops a spot moves, and whether they merge.
 
 ## Step 2: the camera sees the sound
@@ -46,7 +61,16 @@ Linear acoustics at rated drive, reflection from the pane included (script `make
 | 30 cm | 173 dB | 14 by 14 mm | 28 by 14 mm |
 | 40 cm | 171 dB | 19 by 19 mm | 37 by 19 mm |
 
-The drop model needs about 151-159 dB, so the set has margin to step its drive down and find the threshold. Spot sizes are -3 dB widths, along the beam by across it.
+That leaves roughly 168, 165 and 163 dB. What a drop on the coated half needs (steady sound / mean level with bursts at its resonance; scripts `make_force.py` and `make_drop.py`, 20 degrees of hysteresis assumed):
+
+| Drop | Steady | Bursts |
+|---|---|---|
+| 1 mm | 176 dB | 168 dB |
+| 1.5 mm | 168 dB | 160 dB |
+| 2 mm | 163 dB | 156 dB |
+| 3 mm | 159 dB | 152 dB |
+
+So the set should move drops of 2 mm and more at all three distances, 1.5 mm drops with bursts, and 1 mm drops at best with bursts from 20 cm. Stepping the drive down finds the threshold per size. Spot sizes are -3 dB widths, along the beam by across it.
 
 ## Results
 Every result on a real wet screen helps, also a negative one. Please report as an issue in this repository: set-up (array, distance, angle, glass, coating), probe levels, thresholds per drop size and waveform, camera readings, and photos or video.
