@@ -14,20 +14,5 @@ Icon
 .DocumentRevisions-V100
 .apdisk
 
-# Local-only folders: every _*/ (_keep/, _old/, _tmp/)
+# Local-only folders: every _*/ (_keep/, _old/, _tmp/, _build/, __pycache__/)
 _*/
-
-
-# LaTeX build products
-*.aux
-*.log
-*.toc
-*.out
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-
-# Python bytecode
-__pycache__/
-# Built C++ core of the field model
-*.so

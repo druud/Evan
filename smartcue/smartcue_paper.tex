@@ -1,0 +1,515 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{rotating}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\unit}[1]{\,\mbox{#1}}
+\newcommand{\dg}{\ensuremath{^\circ}}
+
+\title{\textbf{SmartCue: a snooker training cue that tells the hand what to do next}\\[4pt]\large Three designs: SmartCue, SmartCue Basic and a headset}
+\author{Evan project}
+\newcommand{\DraftNo}{1}% incremented per publication round
+\date{5 December 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A novice at snooker gets little feedback on the cue action itself: whether the cue ran straight, whether there was a pause at the back, whether the cue slowed before the ball, and whether the shot had the right pace. We describe a training cue that senses its own motion and answers through the hand, with short buzzes in the grip as a phone gives them, between the phases of the stroke and never during the delivery. It looks, weighs and balances like a normal cue: a motion sensor, haptic actuators, a battery and a small circuit board sit in a 16\unit{mm} bore in the butt, where a normal cue carries its lead weight, and a brass slug at the bottom of the bore restores the balance. Three designs share that butt, the stroke detector and the haptic patterns. \emph{SmartCue} adds pressure and touch sensing in the grip and Bluetooth Low Energy to a phone app, and scales to clubs with a device per table, cue racks and a server. \emph{SmartCue Basic} has no radio: one actuator, pace set by rolling the cue or by taps, and an optional screw-on laser rangefinder for the distances of the shot. A \emph{headset} worn at eye level, with a camera and a motion sensor, sees the shot geometry that a cue cannot. On synthetic strokes the detector names every fault and every pace level right, reads the cue speed at impact to 2.4\unit{\%}, and switches sharply at its thresholds. Shot geometry sets a hard limit: a pot allows only 0.01 to 0.24\dg\ of cue heading, so the rangefinder (1 to 5\dg\ of error) cannot check the aim and the headset (0.22\dg) only on short shots; the aim stays the player's, and the cue makes the delivery follow it. Parts cost about \$140 for one SmartCue and \$43 per unit at a thousand, without the cue itself; Basic \$94 and \$22. A bench prototype of about \$160 and seven tests decide the open points. All numbers are estimates from simple models, with the assumptions stated (section~\ref{sec:assumptions}).
+\end{abstract}
+
+\noindent\textbf{Use of this work.} The text and figures are licensed under CC BY 4.0, the scripts under the MIT licence. Labels like B188 refer to the project's decision log; they are introduced in the spec \texttt{SmartCue.md} beside this paper or in the project's history.
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+A snooker cue is a tapered wooden stick of about 1.45\unit{m} and 0.47\unit{kg}, usually in two parts joined at three quarters of its length, with a leather tip of 9 to 10\unit{mm}~\cite{cuestick}. The cue action that coaches teach to novices is a sequence: address the cue ball, feather a few times along the line of the shot, draw the cue back, pause, deliver it smoothly through the ball, and follow through. The common faults are a cue that moves sideways in the delivery, no pause at the back, a delivery that slows before the ball, a raised butt, a short follow-through, a grip that is too tight, and the wrong pace. A coach sees these; a novice practising alone does not.
+
+The cue can sense all of them from its own motion, if it carries an accelerometer and a gyroscope that sample fast enough to catch the impact. It can also answer: a linear resonant actuator (LRA), the part that makes a phone buzz, in the grip under the player's hand. The rule we keep throughout is that the cue tells the player \emph{what to do next}: how to hold it, when to deliver, how hard, and after the shot which one thing to change. It never buzzes during the delivery, where it would disturb the shot.
+
+Three designs came out of that idea (Fig.~\ref{fig:designs}):
+\begin{description}[style=nextline]
+\item[SmartCue] The full cue: motion sensor, two LRAs at the ends of the hand band (or one axial LRA), pressure and touch sensing under a silicone grip sleeve, Bluetooth Low Energy (BLE) to a phone app with diagrams; in clubs a device per table, numbered cue racks and a club server.
+\item[SmartCue Basic] No radio, no app: motion sensor, one LRA, pace set on the cue itself. It coaches one shot at a time, a cue ball to hit and one object ball to pot. An optional laser rangefinder screws onto the butt end.
+\item[Headset] A camera and a motion sensor on a headband at eye level, worn with a SmartCue: it sees the balls, the pocket and the cue line, which the cue cannot.
+\end{description}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/designs.pdf}
+\caption{The three designs. (a) SmartCue: sensors and two LRAs in the butt, BLE to a phone app, and in clubs a table device and a cue rack per table. (b) SmartCue Basic: one LRA, no radio, an optional rangefinder on the butt end. (c) The headset at eye level, with the phone in a pocket doing the image work.}
+\label{fig:designs}
+\end{figure}
+
+Sections~\ref{sec:stroke} to~\ref{sec:butt} describe what the three designs share: the stroke and its detector, the haptic patterns, pace, and the butt. Sections~\ref{sec:smartcue} to~\ref{sec:headset} describe each design, section~\ref{sec:geometry} the shot geometry that limits what any of them can check, section~\ref{sec:cost} battery life and cost, section~\ref{sec:proto} the prototypes and tests, and section~\ref{sec:open} the risks.
+
+\section{The stroke and its detector}
+\label{sec:stroke}
+\subsection{Phases and faults}
+The firmware follows each shot as a sequence of phases, from the signal along the cue axis (Table~\ref{tab:phases}). The faults are ranked by their weight for a novice (Table~\ref{tab:faults}); after a shot the cue names only the largest one.
+
+\begin{table}[H]\centering\small
+\caption{Stroke phases and how the firmware recognises them.}
+\label{tab:phases}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Phase & Detected by \\
+\midrule
+Address & Cue still and near horizontal after being picked up \\
+Feathering & Small axial oscillations, about 1 to 3\unit{Hz} and a few cm; their mean heading becomes the line \\
+Backswing & Steady negative axial speed \\
+Pause & Axial speed below 0.03\unit{m/s}; its duration timed \\
+Delivery & Positive axial acceleration \\
+Impact & Axial acceleration spike over 10\unit{g}, under 1\unit{ms} \\
+Follow-through & Travel after the spike until the cue stops \\
+Rest & Cue still or lifted off the line; the summary is given \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Faults in order of priority, and what senses them.}
+\label{tab:faults}
+\begin{tabularx}{\linewidth}{rlL}
+\toprule
+\# & Fault & Sensed by \\
+\midrule
+1 & Cue moves sideways in the delivery & Gyro yaw against the line held while feathering \\
+2 & No pause at the back & Axial speed near zero, timed \\
+3 & Slowing before the ball & Peak speed of the delivery against the speed at impact \\
+4 & Cue raised too much & Pitch from gravity in the accelerometer \\
+5 & Short follow-through & Axial travel after impact \\
+6 & Grip too tight & Pressure strips under the sleeve (SmartCue) \\
+7 & Hand too far forward or back & Touch electrodes along the hand band (SmartCue) \\
+8 & Cue rolled off its top line & Roll from gravity in the accelerometer \\
+9 & Wrong pace & Cue speed at impact against the level's speed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Yaw is measured only relative to the feathering line and over about 2\unit{s}, so gyro drift does not matter and no magnetometer is needed; the brass joint would disturb one anyway. The motion sensor is an LSM6DSO32X~\cite{lsm6dso32x}: an accelerometer to $\pm32$\unit{g} and a gyroscope to 2000\dg/s, at 104\unit{Hz} while idle and 3.33\unit{kHz} during a stroke.
+
+\subsection{A stroke model}
+\label{sec:model}
+Recorded strokes are not yet available, so the detector was built and tested on synthetic ones, made by the script \texttt{make\_stroke.py}. A stroke is built as accelerations, phase by phase: address, three feathering strokes, a backswing to the length for the pace, the pause, a delivery at constant acceleration to the cue speed of the pace, the impact as a 1\unit{ms} half-sine that takes off the speed the ball carries away, the follow-through and rest. Sensor noise (0.03\unit{m/s$^2$} and 0.15\dg/s per sample), random biases up to 0.2\unit{m/s$^2$} and 1\dg/s, and the 32\unit{g} range are added. Faults are injected one at a time: yaw 0.3\dg\ at impact (good: 0.03\dg), no pause, a peak speed 1.3 times the impact speed at 70\unit{\%} of the delivery, the butt raised 15\dg\ (good: 5\dg), a follow-through of 0.3 of good, and a pace of 0.75 and 1.3 of the target. Fig.~\ref{fig:stroke} shows a good stroke and two faulty ones.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/stroke.pdf}
+\caption{Synthetic strokes at pace level 3, without noise. Top: axial acceleration, with the impact clipped at the sensor's 32\unit{g}. Middle: axial speed; the stroke that slows before the ball peaks early and arrives at the same speed. Bottom: yaw; the sideways stroke ends at 0.3\dg, the good one at 0.03\dg, against the threshold of 0.1\dg.}
+\label{fig:stroke}
+\end{figure}
+
+\subsection{The detector}
+Table~\ref{tab:detector} gives the steps. The key one is the speed at impact: integrated from the middle of the pause, where the cue is known to be still, with the sensor bias taken again from the middle half of the pause (a zero-velocity update), so the integration runs over only about 0.35\unit{s}. At levels 2 to 5 the impact spike exceeds the 32\unit{g} range and is clipped; the speed is read before the spike and the follow-through is integrated backwards from rest, so the clipping does no harm.
+
+\begin{table}[H]\centering\small
+\caption{Steps of the phase detector.}
+\label{tab:detector}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Step & How \\
+\midrule
+Offsets & Mean of the first 0.4\unit{s} of address: removes gravity along the cue and the biases; pitch from the gravity direction \\
+Impact & First sample over 10\unit{g} \\
+Pause & Speed within 0.03\unit{m/s} just before the delivery; under 0.25\unit{s} is ``no pause'' \\
+Speed at impact & Integrated from mid-pause with the bias from the middle half of the pause; without a pause, from address \\
+Slowing down & Impact speed under 0.9 of the delivery's peak speed \\
+Sideways & Yaw over the delivery over 0.1\dg \\
+Follow-through & Integrated backwards from rest, past the clipped spike; under 0.6 of the expected length for the speed \\
+Pace & Impact speed against the level's speed: under 0.85 soft, over 1.15 hard \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Over 50 strokes per fault and level (8 cases, 5 levels, 2000 strokes) the detector named every fault and every pace right, with no false alarms; the speed at impact came out within 2.4\unit{\%}.
+
+\subsection{How sharp are the thresholds?}
+A fault well clear of its threshold says little about the borderline. We therefore swept the size of each fault, 50 strokes per size over all levels (Fig.~\ref{fig:sweep}, Table~\ref{tab:sweep}). Every fault is named by half the strokes at about its threshold, the band from 10 to 90\unit{\%} is narrow, and a good stroke never raises a fault.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/sweep.pdf}
+\caption{Share of synthetic strokes in which each fault is named, against the size of the fault (4 strokes per level and size here; the table uses 10). Grey: the threshold; green dashed: the size of a good stroke.}
+\label{fig:sweep}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Sweep of each fault's size, 50 strokes per size.}
+\label{tab:sweep}
+\begin{tabularx}{\linewidth}{Lllll}
+\toprule
+Fault & Threshold & Named by half at & 10--90\unit{\%} over & False alarm at good \\
+\midrule
+Sideways (yaw at impact) & 0.1\dg & 0.097\dg & 0.083--0.115\dg & 0\unit{\%} at 0.03\dg \\
+No pause & 0.25\unit{s} & 0.22\unit{s} & 0.16--0.24\unit{s} & 0\unit{\%} at 0.4\unit{s} \\
+Slowing (peak over impact speed) & 1.11 & 1.11 & 1.10--1.12 & 0\unit{\%} at 1.0 \\
+Cue raised & 10\dg & 10.1\dg & 9.1--11.0\dg & 0\unit{\%} at 5\dg \\
+Short follow-through (of good) & 0.6 & 0.62 & 0.57--0.64 & 0\unit{\%} at 1.0 \\
+Soft (of target speed) & 0.85 & 0.85 & 0.83--0.87 & 0\unit{\%} at 1.0 \\
+Hard (of target speed) & 1.15 & 1.15 & 1.13--1.17 & 0\unit{\%} at 1.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two findings came out of the sweep. First, the sideways threshold was 0.8\dg\ until the shot geometry (section~\ref{sec:geometry}) showed that a pot allows only 0.01 to 0.24\dg\ of cue heading; at 0.1\dg\ the gyro still resolves it. Whether a good player's natural yaw stays under 0.1\dg\ is for the first bench test. Second, the measured pause is longer than the real one, by about 0.08\unit{s} at level 1 and 0.01\unit{s} at level 5: the slow start of a soft delivery stays under the ``still'' speed. A pause threshold per level, or a still speed scaled with the level, waits for recorded strokes.
+
+An early version of the model took the acceleration as the second derivative of sampled positions; that smeared the speed step at impact and read up to 11\unit{\%} fast at level 1. Building the strokes from accelerations removed it. Synthetic strokes test the detector's logic, not its thresholds: those come from real strokes of novices and good players.
+
+\section{Haptics: the next action}
+\label{sec:haptics}
+\subsection{When the cue speaks}
+A buzz during the delivery would disturb the shot, so the cue only signals before the stroke and between phases (Table~\ref{tab:moments}). In Learn mode all signals are on; in Practice only the after-shot pattern and the pace result; in Silent none, and the strokes are only logged.
+
+\begin{table}[H]\centering\small
+\caption{When the cue signals, and what.}
+\label{tab:moments}
+\begin{tabularx}{\linewidth}{lLL}
+\toprule
+Moment & Signal & Meaning \\
+\midrule
+Address & Hold guidance until the grip is right & How to hold the cue \\
+Address & The pace rhythm, about 1.5\unit{s} & How hard this shot is \\
+Feathering & One soft tick & Line steady and cue level: start the backswing \\
+Back of the backswing & One crisp tick once the backswing is long enough for the pace and the pause long enough & Deliver now \\
+Delivery & None & \\
+About 0.5\unit{s} after the shot & Pattern of the one largest fault, then the pace result & What to change next \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hold}
+Under the silicone sleeve of SmartCue, thin-film pressure strips measure how hard the hand grips and touch electrodes where it sits. Too tight a grip gives a soft steady buzz that fades as the pressure drops into the band; the band is taught once in the app, from a relaxed and a tight hold. A hand too far back gives pulses in the front LRA, to follow; too far forward, pulses in the rear LRA; a tick says the hand is in the zone. A rolled cue gives front and rear in turn, a wobble, until the top line is up again.
+
+\subsection{Patterns}
+Every signal is a list of amplitude steps of 5\unit{ms} per channel, played in the real-time playback mode of a DRV2605L haptic driver~\cite{drv2605l} (\texttt{make\_haptics.py}). After the shot there are five stroke patterns, few enough to learn in a session: one long smooth pulse for a good stroke, a double tap for sideways, a triple tap for no pause, a fading ramp for slowing before the ball (follow through), and a rising ramp for a raised cue (get the butt down). The pace result follows: the rear LRA for too hard (hold back), the front for too soft (push on), both briefly for right. Fig.~\ref{fig:haptics} shows the two-LRA set.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/haptics.pdf}
+\caption{Haptic patterns of the two-LRA layout: amplitude of the rear LRA up, of the front LRA down, over time.}
+\label{fig:haptics}
+\end{figure}
+
+Three layouts carry the same messages:
+\begin{itemize}
+\item \textbf{Two coin LRAs}, 10\unit{mm}, at 90 and 192\unit{mm} from the butt end, at the ends of the hand band: direction by side.
+\item \textbf{One axial LRA} (B191), lengthwise in the bore: driven asymmetrically, a fast stroke one way and a slow return, it gives a felt pull forward or back. The patterns are the same with the sides as pulls. It avoids the open question whether a hand tells a front from a rear buzz through stiff ebony, and saves a driver; but the pull is not yet checked, and no lengthwise LRA was found priced.
+\item \textbf{One coin LRA} (Basic): direction by rhythm and length. Too hard: one heavy buzz of 300\unit{ms}; too soft: four taps of 20\unit{ms}; right: one tick of 30\unit{ms}; rolled: one smooth swell of 600\unit{ms}.
+\end{itemize}
+
+The script checks every pattern against assumed limits of touch: pulses of at least 20\unit{ms}, gaps of at least 60\unit{ms} on one LRA, amplitude at least 0.1, and the patterns within each group (after-shot, pace result, hold) different in pulse count, side or shape. All three layouts pass; planted problems in a control run were all reported. The after-shot sequence takes at most about 1\unit{s}. The buzz per shot, in full-drive seconds of one LRA, is 1.30\unit{s} in Learn and 0.46\unit{s} in Practice for two LRAs, 0.75 and 0.30 for the axial one, 0.43 and 0.28 for Basic, all within the battery budget of section~\ref{sec:cost}.
+
+\section{Pace}
+\label{sec:pace}
+The target pace is a level from 1 to 5, set by the travel of a centre-hit cue ball on the cloth without cushions (Table~\ref{tab:pace}, Fig.~\ref{fig:pace}). With a rolling resistance of 0.010, a tip-ball restitution of 0.75 and a 142\unit{g} ball, the cue ball leaves at 1.34 times the cue speed. A smooth delivery of 0.35\unit{s} from the pause sets the backswing for each level.
+
+\begin{table}[H]\centering\small
+\caption{Pace levels (\texttt{make\_budget.py}).}
+\label{tab:pace}
+\begin{tabular}{rlrrr}
+\toprule
+Level & Cue ball travels & Cue ball & Cue at impact & Backswing \\
+\midrule
+1 & 0.5\unit{m} & 0.44\unit{m/s} & 0.33\unit{m/s} & 57\unit{mm} \\
+2 & 1.8\unit{m} (half the table) & 0.83\unit{m/s} & 0.62\unit{m/s} & 108\unit{mm} \\
+3 & 3.6\unit{m} (one length) & 1.18\unit{m/s} & 0.88\unit{m/s} & 153\unit{mm} \\
+4 & 7.2\unit{m} (two lengths) & 1.66\unit{m/s} & 1.24\unit{m/s} & 217\unit{mm} \\
+5 & Power & 5.37\unit{m/s} & 4.00\unit{m/s} & 300\unit{mm} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\linewidth]{fig/pace.pdf}
+\caption{Cue speed at impact, cue-ball speed and backswing per pace level.}
+\label{fig:pace}
+\end{figure}
+
+At address the cue plays a rhythm whose rate and strength rise with the level: 40\unit{ms} pulses every 600\unit{ms} at amplitude 0.3 for level 1, up to every 200\unit{ms} at 0.9 for level 5. The ``deliver now'' tick comes when the backswing has the length for the level. Levels 1 and 2 both give three pulses in 1.5\unit{s} and differ only in rate and amplitude; whether a novice tells them apart is for a test with players.
+
+\section{The butt}
+\label{sec:butt}
+All electronics sit in a 16\unit{mm} bore, 12 to 232\unit{mm} from the butt end, in the rear part of a 3/4-jointed cue (Fig.~\ref{fig:cut1},~\ref{fig:cut2}). The shaft is a normal ash shaft with a 9.5\unit{mm} tip, so the novice learns the real feel and deflection. In the SmartCue, from the butt end: a cap with USB-C and an LED ring (0--12\unit{mm}), a 14500 Li-ion cell of 900\unit{mAh} (12--64), the rear LRA (84--96), a sled with the circuit board (100--184), the front LRA (186--198) and a brass slug at the bottom (218--232). The wall is 6.8\unit{mm} at the butt end and 4.1\unit{mm} at its thinnest under the sleeve. The board sled is potted in foam; a rubber bumper protects the butt end. The cue wakes on motion from the sensor's interrupt and sleeps after 5\unit{minutes} still, at about 6\unit{\textmu A}.
+
+\paragraph{Mass and balance.} The bore removes 49\unit{g} of ebony; the parts and the grip flex add 55\unit{g} in place of the 25\unit{g} lead weight of a plain cue; the flush sleeve weighs about what its recess removes. A brass slug at the bottom of the bore is solved for the plain cue's balance (Table~\ref{tab:mass}).
+
+\begin{table}[H]\centering\small
+\caption{Mass and balance per variant (\texttt{make\_budget.py}).}
+\label{tab:mass}
+\begin{tabular}{lrrr}
+\toprule
+Variant & Mass & Balance from the butt & Slug \\
+\midrule
+Plain cue (model) & 467\unit{g} & 389\unit{mm} & \\
+SmartCue & 472\unit{g} & 389\unit{mm} & 23\unit{g} \\
+SmartCue, ESP32-C3 & 472\unit{g} & 389\unit{mm} & 22\unit{g} \\
+SmartCue, axial LRA & 473\unit{g} & 389\unit{mm} & 27\unit{g} \\
+Basic & 474\unit{g} & 389\unit{mm} & 36\unit{g} \\
+Basic + rangefinder & 460\unit{g} & 383\unit{mm} & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the rangefinder the 22\unit{g} extension behind the butt end takes the place of the slug and moves the balance 6\unit{mm} back.
+
+\paragraph{The grip.} A snooker cue has a bare wooden butt, so any sleeve marks this one out as a training cue: high-contrast silicone, signal yellow with black markings, 60 to 220\unit{mm} from the butt end and 1\unit{mm} thick, set flush in a recess turned into the butt. A ``hold here'' zone with finger marks lies over the touch electrodes and between the two LRAs; a stripe along the top, aligned with the sensor's axes, keeps the cue from rolling and gives the sensor its reference; ``SmartCue -- TRAINING'' runs along the butt, and the LED ring at the cap shows battery, connection and mode. It is not meant for competition, and the marking says so at a glance.
+
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{fig/smartcue_butt.pdf}\\[2mm]
+\includegraphics[width=\linewidth]{fig/smartcue_axial_butt.pdf}
+\caption{Longitudinal sections of the butt, to scale (\texttt{make\_cutaway.py}). Top: SmartCue with two coin LRAs. Bottom: SmartCue with one axial LRA. Yellow: the silicone sleeve; orange line: the grip flex with pressure strips and touch electrodes.}
+\label{fig:cut1}
+\end{sidewaysfigure}
+
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{fig/basic_butt.pdf}\\[2mm]
+\includegraphics[width=\linewidth]{fig/basic_rf_butt.pdf}
+\caption{Longitudinal sections of the butt of SmartCue Basic, to scale. Top: Basic, one LRA, no grip flex. Bottom: Basic with the screw-on laser rangefinder behind the butt end and no slug.}
+\label{fig:cut2}
+\end{sidewaysfigure}
+
+\section{SmartCue}
+\label{sec:smartcue}
+\subsection{Electronics}
+The SmartCue's board carries an nRF52832 microcontroller with BLE~\cite{nrf52832}, the motion sensor, a charger, a fuel gauge and two DRV2605L drivers. An ESP32-C3~\cite{esp32c3} is the alternative (B186): it has Wi-Fi besides BLE, which a club's cue rack can use for logs and firmware updates while the cue charges. In play it draws more (assumed 5\unit{mA} idle and 25\unit{mA} in a stroke, against 1.3 and 4.5\unit{mA}), so Learn drops from about 160 to about 70 hours per charge, still weeks of practice. Its 13.2 by 16.6\unit{mm} module is too wide for the bore, so the bare chip goes on the cue's own board with a chip antenna. In clubs the ESP32-C3, at home either.
+
+\subsection{Cameras and a screen}
+Sensors in the cue see little of the table: the butt is 1.0 to 1.2\unit{m} behind the cue ball, behind the bridge hand, where a ball spans under 3\dg. Cameras beside the table see what the cue cannot: aim, ball positions, where the tip strikes, head, stance and the result. A phone on a small stand at the far end of the table, on the line of the shot and facing the player, comes first; a side camera and one overhead are options. The cue sends its phases over BLE with its own clock; the app lines them up with the video by the impact spike, checked by the click of the impact in the phone's microphone. The phone or tablet shows the diagrams, cast to a TV where there is one: a top view of the shot line and cue-ball path, the stroke plot (speed over time, sideways deviation, pause), a ball diagram of where the tip struck, a clip with the phases marked, the next correction beside its haptic pattern, and drills and trends. Video stays on the device.
+
+\subsection{Clubs: many tables, many novices}
+\label{sec:club}
+A club with several tables and many novices changes the radio question (Fig.~\ref{fig:club}). In play the cue stays on BLE: a few hundred bytes per shot, where Wi-Fi in the cue would cost several times the battery. Each table has a device and a numbered cue rack: a cue taken from rack 3 connects to table 3's device, without pairing by the players. Players log in by a QR code on the table device; the cue does not know who holds it. A club server gives the coach a view of all tables and each player's progress, and the cues are pooled. Wi-Fi in the cue is used only while it charges in the rack.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/club.pdf}
+\caption{A club: per table a device and a numbered cue rack, the cues on BLE to their table's device, a club server over Wi-Fi.}
+\label{fig:club}
+\end{figure}
+
+The table device can be a tablet, a small ESP32 box with the overhead camera, or a second-hand phone (B192). An iPhone 14 Pro, refurbished for roughly \$285 to \$485, brings a good camera and a LiDAR sensor~\cite{iphone14pro}. Its LiDAR is a sparse direct time-of-flight sensor, a grid of dots rather than an image, which cannot resolve balls at table distance but fixes the plane and height of the table for the overhead view. In the cue such a sensor would be useless: from the butt it would see the player's own bridge hand. The phone's long, Taptic-style actuator is what suggested the axial LRA of section~\ref{sec:haptics}.
+
+\section{SmartCue Basic}
+\label{sec:basic}
+\subsection{One shot at a time}
+SmartCue Basic (B188) keeps the butt, the motion sensor, one coin LRA, the LED ring and USB-C, with a low-power STM32L0-class microcontroller~\cite{stm32l031}, and leaves out the radio, the grip flex, cameras and the app. It coaches one shot at a time, a cue ball to hit and one object ball to pot: a straight delivery along the line chosen while feathering, at the pace the shot needs (Table~\ref{tab:basic}).
+
+\begin{table}[H]\centering\small
+\caption{Signals of SmartCue Basic.}
+\label{tab:basic}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Moment & Signal \\
+\midrule
+Address & Roll warning, one swell, until the top line is up; the pace rhythm for the chosen level \\
+Feathering & Soft tick: line steady, cue level \\
+Back of the backswing & ``Deliver now'' tick at the backswing for the level, after the pause \\
+After the shot & Stroke pattern, then the pace result: a tick right, a heavy buzz too hard, four taps too soft \\
+Two taps on the butt & Missed (nothing: potted); the cue counts pots per stroke fault \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The pace level is set on the cue in one of two ways, both in the firmware: rolling the cue at address, the top line as pointer, 30\dg\ per level with a tick per step and the level on the LED ring; or tapping the butt one to five times with the palm (B189), with the same ticks back. Over USB-C the cue shows up as a small drive with a log of its strokes. Without a radio it needs EMC testing but no radio approval.
+
+\subsection{Laser rangefinder}
+\label{sec:rangefinder}
+An optional laser rangefinder (B190) points out of the butt end before the shot. The player, standing over the cue ball, points the butt at the object ball, then at the pocket; the gyro gives the angle between, so the cue knows both distances and the cut angle. From them it sets the pace level itself and signals how full to hit the object ball, from 1 (full) to 5 (thin), as that many pulses of 120\unit{ms}. The smallest module found measures 49 by 25 by 13\unit{mm} (a 40\unit{m} module with a red class~2 laser under 1\unit{mW}), too wide for the bore, so it becomes a screw-on extension in the butt-extension socket, 56\unit{mm} long and about 22\unit{g}. Class 2 at waist height across a hall means it must point down at the table only. Distances come to about 0.3\unit{\%}, good for pace; the aim check is out of reach (section~\ref{sec:geometry}).
+
+\section{Headset}
+\label{sec:headset}
+The headset (B193) puts a camera and a motion sensor at the bridge of the nose, on a headband or a glasses frame, worn with a SmartCue. The phone in a pocket does the image work, or the headset does it on board. It replaces the table camera for novices: it belongs to the player, not to the table, and sees the shot from where the player sees it (Table~\ref{tab:headset}).
+
+\begin{table}[H]\centering\small
+\caption{What the headset sees.}
+\label{tab:headset}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Sees & How \\
+\midrule
+Shot geometry: distances, cut angle, pace level & Ball size: a 52.5\unit{mm} ball spans 43 pixels at 1\unit{m} (2.3\unit{\%} of the distance per pixel); cushions and pockets fix the table \\
+Gross aim errors on short shots & Cue line against the ghost-ball line in one image, to about 0.22\dg \\
+Head still or not & Its motion sensor \\
+Sighting & Whether the cue runs under the dominant eye \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+It does not see elbow and stance from the side; the cue's sensor covers the elbow's effect on the line. Feedback stays on the cue, with at most a few spoken words through an open earpiece between shots. With an assumed 400\unit{mAh} cell, streaming video over Wi-Fi to the phone takes about 0.7\unit{W} and lasts 1.8\unit{hours}; detecting on the headset and sending only results takes about 0.35\unit{W} and lasts 3.6\unit{hours}. Video is processed on the device and not stored, and a light shows when the camera is on. The cue and the headset are synchronised by the click of the impact in the headset's microphone against the impact spike of the cue.
+
+\section{Shot geometry: what can be checked}
+\label{sec:geometry}
+A cue senses its own heading, not the target. How precisely must it be aimed? With the ghost-ball picture of Fig.~\ref{fig:geosketch}, the object ball's centre may miss the pocket line by an assumed 20\unit{mm}, which allows a small error $\Delta\varphi = \arctan(20\unit{mm}/d_2)$ in the object ball's direction. A cue-ball heading error $\Delta\theta$ over the distance $d_1$ shifts the contact point by about $d_1\Delta\theta$, which turns the object ball by about $d_1\Delta\theta/(2R\cos c)$ for a cut angle $c$ and ball radius $R$, so the tolerance on the cue heading is
+\begin{equation}
+\Delta\theta \approx \frac{2R\cos c\;\Delta\varphi}{d_1}.
+\end{equation}
+Table~\ref{tab:aim} and Fig.~\ref{fig:geometry} give the result (\texttt{make\_geometry.py}): from 0.24\dg\ for a short straight shot down to 0.01\dg\ for a long thin cut. The cue speed each shot needs, for the object ball to roll 0.3\unit{m} past the pocket with a ball-ball restitution of 0.93, mostly falls in levels 2 to 4.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{fig/geometry_sketch.pdf}
+\caption{Shot geometry: the cue ball must reach the ghost ball, touching the object ball on the line to the pocket.}
+\label{fig:geosketch}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Aim tolerance of the cue heading, and the pace level the shot needs.}
+\label{tab:aim}
+\begin{tabular}{llccc}
+\toprule
+Cue ball to object ball & Object ball to pocket & Cut 0\dg & Cut 30\dg & Cut 60\dg \\
+\midrule
+0.5\unit{m} & 0.5\unit{m} & 0.24\dg, level 2 & 0.21\dg, 2 & 0.12\dg, 3 \\
+1.0\unit{m} & 1.0\unit{m} & 0.06\dg, 2 & 0.05\dg, 2 & 0.03\dg, 4 \\
+2.0\unit{m} & 2.0\unit{m} & 0.02\dg, 3 & 0.01\dg, 3 & 0.01\dg, 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{fig/geometry.pdf}
+\caption{Aim tolerance of the cue heading for three shots, against the aim error of the rangefinder and of the headset, over the distance from cue ball to object ball.}
+\label{fig:geometry}
+\end{figure}
+
+A check of the aim must be better than these numbers. The rangefinder is pointed from the hand, about 4\unit{cm} off the cue ball's vertical, and the gyro drifts by 0.2 to 1\dg\ between measuring and the shot: 1 to 5\dg\ of error, far off. The headset finds ball centres to about a pixel of a 70\dg, 1000-pixel camera and the cue line to about 0.2\dg: 0.22\dg, which catches only gross errors on short shots. Aim stays the player's. What the cue can do is make the delivery follow the aim: its sideways threshold of 0.1\dg\ sits within the tolerance of most short and middle shots, and the gyro resolves it. Distances and the cut angle, which set the pace, are within reach of both: 0.3\unit{\%} for the rangefinder, 2.3\unit{\%} per pixel at 1\unit{m} for the headset.
+
+\section{Battery life and cost}
+\label{sec:cost}
+\subsection{Battery}
+At 90 shots per hour, 6\unit{s} of fast sampling per shot, 80\unit{mA} for one LRA at full drive and 85\unit{\%} of the cell usable, a charge lasts (Fig.~\ref{fig:battcost}): SmartCue about 160 hours of practice in Learn, 275 in Practice and 430 in Silent; with the ESP32-C3 70, 85 and 96; with the axial LRA as SmartCue; Basic 325, 565 and 1378; Basic with the rangefinder, two readings of about 1\unit{s} at 120\unit{mA} per shot, 92, 104 and 117. Asleep the cue draws less than the cell's own self-discharge. A charge lasts weeks to months of normal practice; a smaller cell could save weight. The headset, at 1.8 to 3.6 hours, needs charging after every session.
+
+\subsection{Parts cost}
+Prices come from distributor listings found by web search on 5 December 2026 (\texttt{prices.md}), not from live quotes, and should be checked before ordering (\texttt{make\_cost.py}). Table~\ref{tab:cost} gives the electronics and fittings without the cue blank, which we estimate at \$60 for one and \$30 at a thousand. The LRAs cost more than guessed, \$2.80 to \$3.83 each at a thousand. The rangefinder module was found priced only as a 100\unit{m} part, \$62.50.
+
+\begin{table}[H]\centering\small
+\caption{Parts cost per design, without the cue blank. Estimated share: the part of the cost at 1000 that rests on estimates rather than listings.}
+\label{tab:cost}
+\begin{tabular}{lrrr}
+\toprule
+Design & One unit & Per unit at 1000 & Estimated share \\
+\midrule
+SmartCue & \$140 & \$43 & 29\unit{\%} \\
+SmartCue, ESP32-C3 & \$140 & \$42 & 30\unit{\%} \\
+SmartCue, axial LRA & \$129 & \$40 & 32\unit{\%} \\
+Basic & \$94 & \$22 & 43\unit{\%} \\
+Basic + rangefinder & \$171 & \$67 & 22\unit{\%} \\
+Headset, streaming & \$57 & \$22 & 77\unit{\%} \\
+Headset prototype & \$33 & \$24 & 34\unit{\%} \\
+Headset, on-device detection & \$65 & \$33 & 36\unit{\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig/battery_cost.pdf}
+\caption{Left: hours of practice per charge in Learn and Practice mode. Right: parts cost for one unit and per unit at a thousand, without the cue blank.}
+\label{fig:battcost}
+\end{figure}
+
+\section{Prototypes and tests}
+\label{sec:proto}
+\subsection{Bench prototype}
+A bench prototype (B184) puts off-the-shelf boards on a cheap 3/4-jointed cue, in a 3D-printed sleeve clamped to the butt: a Seeed XIAO ESP32S3 board, an LSM6DSO32 breakout on SPI (I2C at 400\unit{kHz} is too slow for 3.3\unit{kHz} of 12-byte samples), two DRV2605L breakouts, one on each of the two I2C buses because the driver has a fixed address, two 10\unit{mm} coin LRAs pressed against the wood through a thin elastomer pad at 90 and 192\unit{mm} from the butt end, a 10 by 10\unit{mm} wideband LRA as a stand-in for the axial one, and two force-sensing strips under a 1\unit{mm} silicone strip. The firmware runs the detector of section~\ref{sec:stroke} with thresholds from a settings file, keeps each stroke window of 4 to 6\unit{s} (about 160\unit{kB}) in memory and sends it to a phone or laptop over BLE after the shot, and plays the patterns from the three pattern files. A coach's note (good, fault, pot or miss) goes with each stroke.
+
+\subsection{Headset prototype}
+The headset prototype (B194) is a XIAO ESP32S3 Sense board with its camera and microphone on a headband at the bridge of the nose, with a motion sensor. It records video to a memory card (640 by 480 pixels at 15 to 30 frames per second), head motion at 104 to 416\unit{Hz} and sound. Detection of balls, cue and table runs off-line on a laptop first; live streaming to the phone only after that works. Both prototypes together cost about \$160 in parts.
+
+\subsection{Tests}
+Table~\ref{tab:tests} lists the tests, ordered by what the design rests on.
+
+\begin{table}[H]\centering\small
+\caption{Tests with the prototypes.}
+\label{tab:tests}
+\begin{tabularx}{\linewidth}{lLL}
+\toprule
+Test & What & Pass \\
+\midrule
+T1 Strokes & 20 novices and 5 good players, 50 strokes each, with coached notes & Natural yaw, pause, acceleration and follow-through per group; the detector's thresholds set from them \\
+T2 Front or rear & Random front or rear pulses through the ebony butt, blind, 40 per player & 90\unit{\%} right, or the two-sided signals go (rhythm only) \\
+T3 Axial pull & Asymmetric drive of the wideband LRA, forward or back, 40 per player & 80\unit{\%} right, or the axial LRA is dropped \\
+T4 Grip pressure & Strips under 1\unit{mm} silicone: relaxed and tight hold, 10 players & Hold bands apart by twice their spread \\
+T5 Shot geometry & Headset video of set-ups at 0.5 to 2\unit{m}, cuts of 0, 30 and 60\dg, measured with a tape & Distance within 5\unit{\%}, cut within 5\dg \\
+T6 Sync & Impact click against the motion sensor's spike & Within 5\unit{ms} \\
+T7 Currents & Cue and headset, per mode, with a logging supply & Against the battery model \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Risks and open questions}
+\label{sec:open}
+\begin{itemize}
+\item \textbf{Real strokes.} Every threshold comes from synthetic strokes. The largest unknown is whether a good player's natural yaw stays under 0.1\dg; if not, the sideways threshold must rise, and with it the share of missed pots the cue can explain (T1).
+\item \textbf{Front or rear.} Two LRAs 10\unit{cm} apart in stiff ebony may feel the same to the hand. If so, the two-sided signals go and direction is carried by rhythm, as in Basic, or by the axial LRA's pull (T2, T3).
+\item \textbf{Grip pressure} through 1\unit{mm} of silicone may not separate a relaxed from a tight hold (T4).
+\item \textbf{Pause per level.} The measured pause depends on the pace; the threshold may need to be set per level.
+\item \textbf{Pace rhythm.} Levels 1 and 2 differ only in rate and strength.
+\item \textbf{Aim.} No design checks the aim within a pot's tolerance; the headset catches gross errors on short shots.
+\item \textbf{Headset power.} 1.8 to 3.6 hours per charge; on-board detection is the way to a full session.
+\item \textbf{Rangefinder.} Class~2 at waist height in a hall full of people: pointing down only, and its 22\unit{g} moves the balance 6\unit{mm}.
+\item \textbf{Cost.} Up to 43\unit{\%} of the cost at a thousand rests on estimates (board, assembly, sleeve, machining).
+\end{itemize}
+
+\section{Assumptions}
+\label{sec:assumptions}
+\begin{table}[H]\centering\small
+\caption{Assumed values.}
+\label{tab:assumptions}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Quantity & Value \\
+\midrule
+Plain cue & 1448\unit{mm}, 467\unit{g}, balance 389\unit{mm}; ash 690 and ebony 1100\unit{kg/m$^3$}; 25\unit{g} lead weight \\
+Ball & 52.5\unit{mm}, 142\unit{g} \\
+Cloth and impact & Rolling resistance 0.010; tip-ball restitution 0.75; ball-ball restitution 0.93 \\
+Delivery & 0.35\unit{s} from the pause at constant acceleration; longest backswing 300\unit{mm} \\
+Good stroke & Yaw 0.03\dg\ at impact; butt raised 5\dg; pause 0.4\unit{s}; follow-through 0.10\unit{m} + 0.05\unit{s} times the cue speed \\
+Sensor & Noise 0.03\unit{m/s$^2$} and 0.15\dg/s per sample; biases up to 0.2\unit{m/s$^2$} and 1\dg/s; range 32\unit{g} \\
+Touch & Pulse at least 20\unit{ms}, gap at least 60\unit{ms}, amplitude at least 0.1 \\
+Currents & One LRA at full drive 80\unit{mA}; nRF52832 1.3\unit{mA} idle and 4.5\unit{mA} in a stroke; ESP32-C3 5 and 25\unit{mA}; STM32L0 0.3 and 2.0\unit{mA}; asleep 6\unit{\textmu A} \\
+Use & 90 shots per hour, 6\unit{s} of fast sampling per shot, 85\unit{\%} of the cell usable \\
+Pot & Object-ball centre within 20\unit{mm} of the pocket line; ball rolls 0.3\unit{m} past the pocket \\
+Rangefinder & Hand 4\unit{cm} off the cue ball; gyro drift 0.2 to 1\dg; range error 3\unit{mm} \\
+Headset camera & 70\dg\ over 1000 pixels; ball centre to 1 pixel; cue line to 0.2\dg \\
+Headset power & 400\unit{mAh}; 0.7\unit{W} streaming, 0.35\unit{W} detecting on board \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Scripts}
+\label{sec:scripts}
+Beside this paper: the spec \texttt{SmartCue.md}, the price list \texttt{prices.md}, the prototype notes \texttt{prototype.md}, the scripts in \texttt{tools/} that compute every number and figure, and the haptic pattern files in \texttt{data/}; the scripts need Python 3 with NumPy and Matplotlib, and \texttt{rsvg-convert} for the sections of the butt.
+\begin{itemize}
+\item \texttt{make\_budget.py}: plain cue, variants, mass, balance, slug, battery, headset power, pace levels.
+\item \texttt{make\_cutaway.py}: sections of the butt as SVG.
+\item \texttt{make\_stroke.py}: synthetic strokes and the phase detector; \texttt{STROKE\_SEEDS=50} for the full run, \texttt{STROKE\_SWEEP=1} for the sweep, \texttt{STROKE\_CASE='decelerate,1,0'} for one case.
+\item \texttt{make\_haptics.py}: haptic patterns for the three layouts, their checks, and the pattern files in \texttt{data/}: \texttt{haptic\_two\_coin.csv}, \texttt{haptic\_axial.csv}, \texttt{haptic\_basic.csv}.
+\item \texttt{make\_geometry.py}: aim tolerance, aim error of rangefinder and headset, needed cue speed.
+\item \texttt{make\_cost.py}: parts cost per design.
+\item \texttt{make\_figures.py}: the figures of this paper.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{cuestick} Wikipedia, ``Cue stick'', \url{https://en.wikipedia.org/wiki/Cue_stick}, read December 2026.
+\bibitem{lsm6dso32x} STMicroelectronics, LSM6DSO32X, iNEMO inertial module with machine learning core, datasheet.
+\bibitem{drv2605l} Texas Instruments, DRV2605L, haptic driver for ERM and LRA with built-in library and smart-loop architecture, datasheet.
+\bibitem{nrf52832} Nordic Semiconductor, nRF52832, product specification.
+\bibitem{esp32c3} Espressif Systems, ESP32-C3 series, datasheet.
+\bibitem{stm32l031} STMicroelectronics, STM32L031x4/x6, ultra-low-power 32-bit MCU, datasheet.
+\bibitem{iphone14pro} Apple, iPhone 14 Pro, technical specifications.
+\end{thebibliography}
+
+\end{document}

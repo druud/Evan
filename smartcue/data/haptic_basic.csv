@@ -1,0 +1,2613 @@
+pattern,t_ms,lra
+ready,0,0.40
+ready,5,0.40
+ready,10,0.40
+ready,15,0.40
+deliver,0,1.00
+deliver,5,1.00
+deliver,10,1.00
+deliver,15,1.00
+good,0,0.00
+good,5,0.00
+good,10,0.01
+good,15,0.01
+good,20,0.02
+good,25,0.03
+good,30,0.04
+good,35,0.06
+good,40,0.08
+good,45,0.09
+good,50,0.11
+good,55,0.13
+good,60,0.16
+good,65,0.18
+good,70,0.20
+good,75,0.23
+good,80,0.25
+good,85,0.28
+good,90,0.31
+good,95,0.34
+good,100,0.36
+good,105,0.39
+good,110,0.42
+good,115,0.45
+good,120,0.47
+good,125,0.50
+good,130,0.52
+good,135,0.54
+good,140,0.57
+good,145,0.59
+good,150,0.61
+good,155,0.62
+good,160,0.64
+good,165,0.66
+good,170,0.67
+good,175,0.68
+good,180,0.69
+good,185,0.69
+good,190,0.70
+good,195,0.70
+good,200,0.70
+good,205,0.70
+good,210,0.69
+good,215,0.69
+good,220,0.68
+good,225,0.67
+good,230,0.66
+good,235,0.64
+good,240,0.62
+good,245,0.61
+good,250,0.59
+good,255,0.57
+good,260,0.54
+good,265,0.52
+good,270,0.50
+good,275,0.47
+good,280,0.45
+good,285,0.42
+good,290,0.39
+good,295,0.36
+good,300,0.34
+good,305,0.31
+good,310,0.28
+good,315,0.25
+good,320,0.23
+good,325,0.20
+good,330,0.18
+good,335,0.16
+good,340,0.13
+good,345,0.11
+good,350,0.09
+good,355,0.08
+good,360,0.06
+good,365,0.04
+good,370,0.03
+good,375,0.02
+good,380,0.01
+good,385,0.01
+good,390,0.00
+good,395,0.00
+wobble,0,0.90
+wobble,5,0.90
+wobble,10,0.90
+wobble,15,0.90
+wobble,20,0.90
+wobble,25,0.90
+wobble,30,0.90
+wobble,35,0.90
+wobble,40,0.90
+wobble,45,0.90
+wobble,50,0.00
+wobble,55,0.00
+wobble,60,0.00
+wobble,65,0.00
+wobble,70,0.00
+wobble,75,0.00
+wobble,80,0.00
+wobble,85,0.00
+wobble,90,0.00
+wobble,95,0.00
+wobble,100,0.00
+wobble,105,0.00
+wobble,110,0.00
+wobble,115,0.00
+wobble,120,0.00
+wobble,125,0.00
+wobble,130,0.00
+wobble,135,0.00
+wobble,140,0.00
+wobble,145,0.00
+wobble,150,0.90
+wobble,155,0.90
+wobble,160,0.90
+wobble,165,0.90
+wobble,170,0.90
+wobble,175,0.90
+wobble,180,0.90
+wobble,185,0.90
+wobble,190,0.90
+wobble,195,0.90
+no pause,0,0.90
+no pause,5,0.90
+no pause,10,0.90
+no pause,15,0.90
+no pause,20,0.90
+no pause,25,0.90
+no pause,30,0.90
+no pause,35,0.90
+no pause,40,0.00
+no pause,45,0.00
+no pause,50,0.00
+no pause,55,0.00
+no pause,60,0.00
+no pause,65,0.00
+no pause,70,0.00
+no pause,75,0.00
+no pause,80,0.00
+no pause,85,0.00
+no pause,90,0.00
+no pause,95,0.00
+no pause,100,0.00
+no pause,105,0.00
+no pause,110,0.00
+no pause,115,0.00
+no pause,120,0.90
+no pause,125,0.90
+no pause,130,0.90
+no pause,135,0.90
+no pause,140,0.90
+no pause,145,0.90
+no pause,150,0.90
+no pause,155,0.90
+no pause,160,0.00
+no pause,165,0.00
+no pause,170,0.00
+no pause,175,0.00
+no pause,180,0.00
+no pause,185,0.00
+no pause,190,0.00
+no pause,195,0.00
+no pause,200,0.00
+no pause,205,0.00
+no pause,210,0.00
+no pause,215,0.00
+no pause,220,0.00
+no pause,225,0.00
+no pause,230,0.00
+no pause,235,0.00
+no pause,240,0.90
+no pause,245,0.90
+no pause,250,0.90
+no pause,255,0.90
+no pause,260,0.90
+no pause,265,0.90
+no pause,270,0.90
+no pause,275,0.90
+decelerate,0,0.99
+decelerate,5,0.98
+decelerate,10,0.97
+decelerate,15,0.96
+decelerate,20,0.94
+decelerate,25,0.93
+decelerate,30,0.92
+decelerate,35,0.91
+decelerate,40,0.89
+decelerate,45,0.88
+decelerate,50,0.87
+decelerate,55,0.86
+decelerate,60,0.84
+decelerate,65,0.83
+decelerate,70,0.82
+decelerate,75,0.81
+decelerate,80,0.79
+decelerate,85,0.78
+decelerate,90,0.77
+decelerate,95,0.76
+decelerate,100,0.74
+decelerate,105,0.73
+decelerate,110,0.72
+decelerate,115,0.71
+decelerate,120,0.69
+decelerate,125,0.68
+decelerate,130,0.67
+decelerate,135,0.66
+decelerate,140,0.64
+decelerate,145,0.63
+decelerate,150,0.62
+decelerate,155,0.61
+decelerate,160,0.59
+decelerate,165,0.58
+decelerate,170,0.57
+decelerate,175,0.56
+decelerate,180,0.54
+decelerate,185,0.53
+decelerate,190,0.52
+decelerate,195,0.51
+decelerate,200,0.49
+decelerate,205,0.48
+decelerate,210,0.47
+decelerate,215,0.46
+decelerate,220,0.44
+decelerate,225,0.43
+decelerate,230,0.42
+decelerate,235,0.41
+decelerate,240,0.39
+decelerate,245,0.38
+decelerate,250,0.37
+decelerate,255,0.36
+decelerate,260,0.34
+decelerate,265,0.33
+decelerate,270,0.32
+decelerate,275,0.31
+decelerate,280,0.29
+decelerate,285,0.28
+decelerate,290,0.27
+decelerate,295,0.26
+decelerate,300,0.24
+decelerate,305,0.23
+decelerate,310,0.22
+decelerate,315,0.21
+decelerate,320,0.19
+decelerate,325,0.18
+decelerate,330,0.17
+decelerate,335,0.16
+decelerate,340,0.14
+decelerate,345,0.13
+decelerate,350,0.12
+decelerate,355,0.11
+decelerate,360,0.09
+decelerate,365,0.08
+decelerate,370,0.07
+decelerate,375,0.06
+decelerate,380,0.04
+decelerate,385,0.03
+decelerate,390,0.02
+decelerate,395,0.01
+raised,0,0.01
+raised,5,0.02
+raised,10,0.03
+raised,15,0.04
+raised,20,0.06
+raised,25,0.07
+raised,30,0.08
+raised,35,0.09
+raised,40,0.11
+raised,45,0.12
+raised,50,0.13
+raised,55,0.14
+raised,60,0.16
+raised,65,0.17
+raised,70,0.18
+raised,75,0.19
+raised,80,0.21
+raised,85,0.22
+raised,90,0.23
+raised,95,0.24
+raised,100,0.26
+raised,105,0.27
+raised,110,0.28
+raised,115,0.29
+raised,120,0.31
+raised,125,0.32
+raised,130,0.33
+raised,135,0.34
+raised,140,0.36
+raised,145,0.37
+raised,150,0.38
+raised,155,0.39
+raised,160,0.41
+raised,165,0.42
+raised,170,0.43
+raised,175,0.44
+raised,180,0.46
+raised,185,0.47
+raised,190,0.48
+raised,195,0.49
+raised,200,0.51
+raised,205,0.52
+raised,210,0.53
+raised,215,0.54
+raised,220,0.56
+raised,225,0.57
+raised,230,0.58
+raised,235,0.59
+raised,240,0.61
+raised,245,0.62
+raised,250,0.63
+raised,255,0.64
+raised,260,0.66
+raised,265,0.67
+raised,270,0.68
+raised,275,0.69
+raised,280,0.71
+raised,285,0.72
+raised,290,0.73
+raised,295,0.74
+raised,300,0.76
+raised,305,0.77
+raised,310,0.78
+raised,315,0.79
+raised,320,0.81
+raised,325,0.82
+raised,330,0.83
+raised,335,0.84
+raised,340,0.86
+raised,345,0.87
+raised,350,0.88
+raised,355,0.89
+raised,360,0.91
+raised,365,0.92
+raised,370,0.93
+raised,375,0.94
+raised,380,0.96
+raised,385,0.97
+raised,390,0.98
+raised,395,0.99
+pace hard,0,1.00
+pace hard,5,1.00
+pace hard,10,1.00
+pace hard,15,1.00
+pace hard,20,1.00
+pace hard,25,1.00
+pace hard,30,1.00
+pace hard,35,1.00
+pace hard,40,1.00
+pace hard,45,1.00
+pace hard,50,1.00
+pace hard,55,1.00
+pace hard,60,1.00
+pace hard,65,1.00
+pace hard,70,1.00
+pace hard,75,1.00
+pace hard,80,1.00
+pace hard,85,1.00
+pace hard,90,1.00
+pace hard,95,1.00
+pace hard,100,1.00
+pace hard,105,1.00
+pace hard,110,1.00
+pace hard,115,1.00
+pace hard,120,1.00
+pace hard,125,1.00
+pace hard,130,1.00
+pace hard,135,1.00
+pace hard,140,1.00
+pace hard,145,1.00
+pace hard,150,1.00
+pace hard,155,1.00
+pace hard,160,1.00
+pace hard,165,1.00
+pace hard,170,1.00
+pace hard,175,1.00
+pace hard,180,1.00
+pace hard,185,1.00
+pace hard,190,1.00
+pace hard,195,1.00
+pace hard,200,1.00
+pace hard,205,1.00
+pace hard,210,1.00
+pace hard,215,1.00
+pace hard,220,1.00
+pace hard,225,1.00
+pace hard,230,1.00
+pace hard,235,1.00
+pace hard,240,1.00
+pace hard,245,1.00
+pace hard,250,1.00
+pace hard,255,1.00
+pace hard,260,1.00
+pace hard,265,1.00
+pace hard,270,1.00
+pace hard,275,1.00
+pace hard,280,1.00
+pace hard,285,1.00
+pace hard,290,1.00
+pace hard,295,1.00
+pace soft,0,0.80
+pace soft,5,0.80
+pace soft,10,0.80
+pace soft,15,0.80
+pace soft,20,0.00
+pace soft,25,0.00
+pace soft,30,0.00
+pace soft,35,0.00
+pace soft,40,0.00
+pace soft,45,0.00
+pace soft,50,0.00
+pace soft,55,0.00
+pace soft,60,0.00
+pace soft,65,0.00
+pace soft,70,0.00
+pace soft,75,0.00
+pace soft,80,0.80
+pace soft,85,0.80
+pace soft,90,0.80
+pace soft,95,0.80
+pace soft,100,0.00
+pace soft,105,0.00
+pace soft,110,0.00
+pace soft,115,0.00
+pace soft,120,0.00
+pace soft,125,0.00
+pace soft,130,0.00
+pace soft,135,0.00
+pace soft,140,0.00
+pace soft,145,0.00
+pace soft,150,0.00
+pace soft,155,0.00
+pace soft,160,0.80
+pace soft,165,0.80
+pace soft,170,0.80
+pace soft,175,0.80
+pace soft,180,0.00
+pace soft,185,0.00
+pace soft,190,0.00
+pace soft,195,0.00
+pace soft,200,0.00
+pace soft,205,0.00
+pace soft,210,0.00
+pace soft,215,0.00
+pace soft,220,0.00
+pace soft,225,0.00
+pace soft,230,0.00
+pace soft,235,0.00
+pace soft,240,0.80
+pace soft,245,0.80
+pace soft,250,0.80
+pace soft,255,0.80
+pace right,0,0.60
+pace right,5,0.60
+pace right,10,0.60
+pace right,15,0.60
+pace right,20,0.60
+pace right,25,0.60
+roll,0,0.00
+roll,5,0.00
+roll,10,0.00
+roll,15,0.00
+roll,20,0.01
+roll,25,0.01
+roll,30,0.01
+roll,35,0.02
+roll,40,0.02
+roll,45,0.03
+roll,50,0.04
+roll,55,0.04
+roll,60,0.05
+roll,65,0.06
+roll,70,0.07
+roll,75,0.08
+roll,80,0.09
+roll,85,0.10
+roll,90,0.11
+roll,95,0.12
+roll,100,0.13
+roll,105,0.14
+roll,110,0.15
+roll,115,0.17
+roll,120,0.18
+roll,125,0.19
+roll,130,0.20
+roll,135,0.22
+roll,140,0.23
+roll,145,0.24
+roll,150,0.26
+roll,155,0.27
+roll,160,0.28
+roll,165,0.30
+roll,170,0.31
+roll,175,0.32
+roll,180,0.33
+roll,185,0.35
+roll,190,0.36
+roll,195,0.37
+roll,200,0.38
+roll,205,0.39
+roll,210,0.40
+roll,215,0.41
+roll,220,0.42
+roll,225,0.43
+roll,230,0.44
+roll,235,0.45
+roll,240,0.46
+roll,245,0.46
+roll,250,0.47
+roll,255,0.48
+roll,260,0.48
+roll,265,0.49
+roll,270,0.49
+roll,275,0.49
+roll,280,0.50
+roll,285,0.50
+roll,290,0.50
+roll,295,0.50
+roll,300,0.50
+roll,305,0.50
+roll,310,0.50
+roll,315,0.50
+roll,320,0.49
+roll,325,0.49
+roll,330,0.49
+roll,335,0.48
+roll,340,0.48
+roll,345,0.47
+roll,350,0.46
+roll,355,0.46
+roll,360,0.45
+roll,365,0.44
+roll,370,0.43
+roll,375,0.42
+roll,380,0.41
+roll,385,0.40
+roll,390,0.39
+roll,395,0.38
+roll,400,0.37
+roll,405,0.36
+roll,410,0.35
+roll,415,0.33
+roll,420,0.32
+roll,425,0.31
+roll,430,0.30
+roll,435,0.28
+roll,440,0.27
+roll,445,0.26
+roll,450,0.24
+roll,455,0.23
+roll,460,0.22
+roll,465,0.20
+roll,470,0.19
+roll,475,0.18
+roll,480,0.17
+roll,485,0.15
+roll,490,0.14
+roll,495,0.13
+roll,500,0.12
+roll,505,0.11
+roll,510,0.10
+roll,515,0.09
+roll,520,0.08
+roll,525,0.07
+roll,530,0.06
+roll,535,0.05
+roll,540,0.04
+roll,545,0.04
+roll,550,0.03
+roll,555,0.02
+roll,560,0.02
+roll,565,0.01
+roll,570,0.01
+roll,575,0.01
+roll,580,0.00
+roll,585,0.00
+roll,590,0.00
+roll,595,0.00
+level 1,0,0.60
+level 1,5,0.60
+level 1,10,0.60
+level 1,15,0.60
+level 1,20,0.60
+level 1,25,0.60
+thickness 1,0,0.60
+thickness 1,5,0.60
+thickness 1,10,0.60
+thickness 1,15,0.60
+thickness 1,20,0.60
+thickness 1,25,0.60
+thickness 1,30,0.60
+thickness 1,35,0.60
+thickness 1,40,0.60
+thickness 1,45,0.60
+thickness 1,50,0.60
+thickness 1,55,0.60
+thickness 1,60,0.60
+thickness 1,65,0.60
+thickness 1,70,0.60
+thickness 1,75,0.60
+thickness 1,80,0.60
+thickness 1,85,0.60
+thickness 1,90,0.60
+thickness 1,95,0.60
+thickness 1,100,0.60
+thickness 1,105,0.60
+thickness 1,110,0.60
+thickness 1,115,0.60
+level 2,0,0.60
+level 2,5,0.60
+level 2,10,0.60
+level 2,15,0.60
+level 2,20,0.60
+level 2,25,0.60
+level 2,30,0.00
+level 2,35,0.00
+level 2,40,0.00
+level 2,45,0.00
+level 2,50,0.00
+level 2,55,0.00
+level 2,60,0.00
+level 2,65,0.00
+level 2,70,0.00
+level 2,75,0.00
+level 2,80,0.00
+level 2,85,0.00
+level 2,90,0.00
+level 2,95,0.00
+level 2,100,0.00
+level 2,105,0.00
+level 2,110,0.00
+level 2,115,0.00
+level 2,120,0.60
+level 2,125,0.60
+level 2,130,0.60
+level 2,135,0.60
+level 2,140,0.60
+level 2,145,0.60
+thickness 2,0,0.60
+thickness 2,5,0.60
+thickness 2,10,0.60
+thickness 2,15,0.60
+thickness 2,20,0.60
+thickness 2,25,0.60
+thickness 2,30,0.60
+thickness 2,35,0.60
+thickness 2,40,0.60
+thickness 2,45,0.60
+thickness 2,50,0.60
+thickness 2,55,0.60
+thickness 2,60,0.60
+thickness 2,65,0.60
+thickness 2,70,0.60
+thickness 2,75,0.60
+thickness 2,80,0.60
+thickness 2,85,0.60
+thickness 2,90,0.60
+thickness 2,95,0.60
+thickness 2,100,0.60
+thickness 2,105,0.60
+thickness 2,110,0.60
+thickness 2,115,0.60
+thickness 2,120,0.00
+thickness 2,125,0.00
+thickness 2,130,0.00
+thickness 2,135,0.00
+thickness 2,140,0.00
+thickness 2,145,0.00
+thickness 2,150,0.00
+thickness 2,155,0.00
+thickness 2,160,0.00
+thickness 2,165,0.00
+thickness 2,170,0.00
+thickness 2,175,0.00
+thickness 2,180,0.00
+thickness 2,185,0.00
+thickness 2,190,0.00
+thickness 2,195,0.00
+thickness 2,200,0.60
+thickness 2,205,0.60
+thickness 2,210,0.60
+thickness 2,215,0.60
+thickness 2,220,0.60
+thickness 2,225,0.60
+thickness 2,230,0.60
+thickness 2,235,0.60
+thickness 2,240,0.60
+thickness 2,245,0.60
+thickness 2,250,0.60
+thickness 2,255,0.60
+thickness 2,260,0.60
+thickness 2,265,0.60
+thickness 2,270,0.60
+thickness 2,275,0.60
+thickness 2,280,0.60
+thickness 2,285,0.60
+thickness 2,290,0.60
+thickness 2,295,0.60
+thickness 2,300,0.60
+thickness 2,305,0.60
+thickness 2,310,0.60
+thickness 2,315,0.60
+level 3,0,0.60
+level 3,5,0.60
+level 3,10,0.60
+level 3,15,0.60
+level 3,20,0.60
+level 3,25,0.60
+level 3,30,0.00
+level 3,35,0.00
+level 3,40,0.00
+level 3,45,0.00
+level 3,50,0.00
+level 3,55,0.00
+level 3,60,0.00
+level 3,65,0.00
+level 3,70,0.00
+level 3,75,0.00
+level 3,80,0.00
+level 3,85,0.00
+level 3,90,0.00
+level 3,95,0.00
+level 3,100,0.00
+level 3,105,0.00
+level 3,110,0.00
+level 3,115,0.00
+level 3,120,0.60
+level 3,125,0.60
+level 3,130,0.60
+level 3,135,0.60
+level 3,140,0.60
+level 3,145,0.60
+level 3,150,0.00
+level 3,155,0.00
+level 3,160,0.00
+level 3,165,0.00
+level 3,170,0.00
+level 3,175,0.00
+level 3,180,0.00
+level 3,185,0.00
+level 3,190,0.00
+level 3,195,0.00
+level 3,200,0.00
+level 3,205,0.00
+level 3,210,0.00
+level 3,215,0.00
+level 3,220,0.00
+level 3,225,0.00
+level 3,230,0.00
+level 3,235,0.00
+level 3,240,0.60
+level 3,245,0.60
+level 3,250,0.60
+level 3,255,0.60
+level 3,260,0.60
+level 3,265,0.60
+thickness 3,0,0.60
+thickness 3,5,0.60
+thickness 3,10,0.60
+thickness 3,15,0.60
+thickness 3,20,0.60
+thickness 3,25,0.60
+thickness 3,30,0.60
+thickness 3,35,0.60
+thickness 3,40,0.60
+thickness 3,45,0.60
+thickness 3,50,0.60
+thickness 3,55,0.60
+thickness 3,60,0.60
+thickness 3,65,0.60
+thickness 3,70,0.60
+thickness 3,75,0.60
+thickness 3,80,0.60
+thickness 3,85,0.60
+thickness 3,90,0.60
+thickness 3,95,0.60
+thickness 3,100,0.60
+thickness 3,105,0.60
+thickness 3,110,0.60
+thickness 3,115,0.60
+thickness 3,120,0.00
+thickness 3,125,0.00
+thickness 3,130,0.00
+thickness 3,135,0.00
+thickness 3,140,0.00
+thickness 3,145,0.00
+thickness 3,150,0.00
+thickness 3,155,0.00
+thickness 3,160,0.00
+thickness 3,165,0.00
+thickness 3,170,0.00
+thickness 3,175,0.00
+thickness 3,180,0.00
+thickness 3,185,0.00
+thickness 3,190,0.00
+thickness 3,195,0.00
+thickness 3,200,0.60
+thickness 3,205,0.60
+thickness 3,210,0.60
+thickness 3,215,0.60
+thickness 3,220,0.60
+thickness 3,225,0.60
+thickness 3,230,0.60
+thickness 3,235,0.60
+thickness 3,240,0.60
+thickness 3,245,0.60
+thickness 3,250,0.60
+thickness 3,255,0.60
+thickness 3,260,0.60
+thickness 3,265,0.60
+thickness 3,270,0.60
+thickness 3,275,0.60
+thickness 3,280,0.60
+thickness 3,285,0.60
+thickness 3,290,0.60
+thickness 3,295,0.60
+thickness 3,300,0.60
+thickness 3,305,0.60
+thickness 3,310,0.60
+thickness 3,315,0.60
+thickness 3,320,0.00
+thickness 3,325,0.00
+thickness 3,330,0.00
+thickness 3,335,0.00
+thickness 3,340,0.00
+thickness 3,345,0.00
+thickness 3,350,0.00
+thickness 3,355,0.00
+thickness 3,360,0.00
+thickness 3,365,0.00
+thickness 3,370,0.00
+thickness 3,375,0.00
+thickness 3,380,0.00
+thickness 3,385,0.00
+thickness 3,390,0.00
+thickness 3,395,0.00
+thickness 3,400,0.60
+thickness 3,405,0.60
+thickness 3,410,0.60
+thickness 3,415,0.60
+thickness 3,420,0.60
+thickness 3,425,0.60
+thickness 3,430,0.60
+thickness 3,435,0.60
+thickness 3,440,0.60
+thickness 3,445,0.60
+thickness 3,450,0.60
+thickness 3,455,0.60
+thickness 3,460,0.60
+thickness 3,465,0.60
+thickness 3,470,0.60
+thickness 3,475,0.60
+thickness 3,480,0.60
+thickness 3,485,0.60
+thickness 3,490,0.60
+thickness 3,495,0.60
+thickness 3,500,0.60
+thickness 3,505,0.60
+thickness 3,510,0.60
+thickness 3,515,0.60
+level 4,0,0.60
+level 4,5,0.60
+level 4,10,0.60
+level 4,15,0.60
+level 4,20,0.60
+level 4,25,0.60
+level 4,30,0.00
+level 4,35,0.00
+level 4,40,0.00
+level 4,45,0.00
+level 4,50,0.00
+level 4,55,0.00
+level 4,60,0.00
+level 4,65,0.00
+level 4,70,0.00
+level 4,75,0.00
+level 4,80,0.00
+level 4,85,0.00
+level 4,90,0.00
+level 4,95,0.00
+level 4,100,0.00
+level 4,105,0.00
+level 4,110,0.00
+level 4,115,0.00
+level 4,120,0.60
+level 4,125,0.60
+level 4,130,0.60
+level 4,135,0.60
+level 4,140,0.60
+level 4,145,0.60
+level 4,150,0.00
+level 4,155,0.00
+level 4,160,0.00
+level 4,165,0.00
+level 4,170,0.00
+level 4,175,0.00
+level 4,180,0.00
+level 4,185,0.00
+level 4,190,0.00
+level 4,195,0.00
+level 4,200,0.00
+level 4,205,0.00
+level 4,210,0.00
+level 4,215,0.00
+level 4,220,0.00
+level 4,225,0.00
+level 4,230,0.00
+level 4,235,0.00
+level 4,240,0.60
+level 4,245,0.60
+level 4,250,0.60
+level 4,255,0.60
+level 4,260,0.60
+level 4,265,0.60
+level 4,270,0.00
+level 4,275,0.00
+level 4,280,0.00
+level 4,285,0.00
+level 4,290,0.00
+level 4,295,0.00
+level 4,300,0.00
+level 4,305,0.00
+level 4,310,0.00
+level 4,315,0.00
+level 4,320,0.00
+level 4,325,0.00
+level 4,330,0.00
+level 4,335,0.00
+level 4,340,0.00
+level 4,345,0.00
+level 4,350,0.00
+level 4,355,0.00
+level 4,360,0.60
+level 4,365,0.60
+level 4,370,0.60
+level 4,375,0.60
+level 4,380,0.60
+level 4,385,0.60
+thickness 4,0,0.60
+thickness 4,5,0.60
+thickness 4,10,0.60
+thickness 4,15,0.60
+thickness 4,20,0.60
+thickness 4,25,0.60
+thickness 4,30,0.60
+thickness 4,35,0.60
+thickness 4,40,0.60
+thickness 4,45,0.60
+thickness 4,50,0.60
+thickness 4,55,0.60
+thickness 4,60,0.60
+thickness 4,65,0.60
+thickness 4,70,0.60
+thickness 4,75,0.60
+thickness 4,80,0.60
+thickness 4,85,0.60
+thickness 4,90,0.60
+thickness 4,95,0.60
+thickness 4,100,0.60
+thickness 4,105,0.60
+thickness 4,110,0.60
+thickness 4,115,0.60
+thickness 4,120,0.00
+thickness 4,125,0.00
+thickness 4,130,0.00
+thickness 4,135,0.00
+thickness 4,140,0.00
+thickness 4,145,0.00
+thickness 4,150,0.00
+thickness 4,155,0.00
+thickness 4,160,0.00
+thickness 4,165,0.00
+thickness 4,170,0.00
+thickness 4,175,0.00
+thickness 4,180,0.00
+thickness 4,185,0.00
+thickness 4,190,0.00
+thickness 4,195,0.00
+thickness 4,200,0.60
+thickness 4,205,0.60
+thickness 4,210,0.60
+thickness 4,215,0.60
+thickness 4,220,0.60
+thickness 4,225,0.60
+thickness 4,230,0.60
+thickness 4,235,0.60
+thickness 4,240,0.60
+thickness 4,245,0.60
+thickness 4,250,0.60
+thickness 4,255,0.60
+thickness 4,260,0.60
+thickness 4,265,0.60
+thickness 4,270,0.60
+thickness 4,275,0.60
+thickness 4,280,0.60
+thickness 4,285,0.60
+thickness 4,290,0.60
+thickness 4,295,0.60
+thickness 4,300,0.60
+thickness 4,305,0.60
+thickness 4,310,0.60
+thickness 4,315,0.60
+thickness 4,320,0.00
+thickness 4,325,0.00
+thickness 4,330,0.00
+thickness 4,335,0.00
+thickness 4,340,0.00
+thickness 4,345,0.00
+thickness 4,350,0.00
+thickness 4,355,0.00
+thickness 4,360,0.00
+thickness 4,365,0.00
+thickness 4,370,0.00
+thickness 4,375,0.00
+thickness 4,380,0.00
+thickness 4,385,0.00
+thickness 4,390,0.00
+thickness 4,395,0.00
+thickness 4,400,0.60
+thickness 4,405,0.60
+thickness 4,410,0.60
+thickness 4,415,0.60
+thickness 4,420,0.60
+thickness 4,425,0.60
+thickness 4,430,0.60
+thickness 4,435,0.60
+thickness 4,440,0.60
+thickness 4,445,0.60
+thickness 4,450,0.60
+thickness 4,455,0.60
+thickness 4,460,0.60
+thickness 4,465,0.60
+thickness 4,470,0.60
+thickness 4,475,0.60
+thickness 4,480,0.60
+thickness 4,485,0.60
+thickness 4,490,0.60
+thickness 4,495,0.60
+thickness 4,500,0.60
+thickness 4,505,0.60
+thickness 4,510,0.60
+thickness 4,515,0.60
+thickness 4,520,0.00
+thickness 4,525,0.00
+thickness 4,530,0.00
+thickness 4,535,0.00
+thickness 4,540,0.00
+thickness 4,545,0.00
+thickness 4,550,0.00
+thickness 4,555,0.00
+thickness 4,560,0.00
+thickness 4,565,0.00
+thickness 4,570,0.00
+thickness 4,575,0.00
+thickness 4,580,0.00
+thickness 4,585,0.00
+thickness 4,590,0.00
+thickness 4,595,0.00
+thickness 4,600,0.60
+thickness 4,605,0.60
+thickness 4,610,0.60
+thickness 4,615,0.60
+thickness 4,620,0.60
+thickness 4,625,0.60
+thickness 4,630,0.60
+thickness 4,635,0.60
+thickness 4,640,0.60
+thickness 4,645,0.60
+thickness 4,650,0.60
+thickness 4,655,0.60
+thickness 4,660,0.60
+thickness 4,665,0.60
+thickness 4,670,0.60
+thickness 4,675,0.60
+thickness 4,680,0.60
+thickness 4,685,0.60
+thickness 4,690,0.60
+thickness 4,695,0.60
+thickness 4,700,0.60
+thickness 4,705,0.60
+thickness 4,710,0.60
+thickness 4,715,0.60
+level 5,0,0.60
+level 5,5,0.60
+level 5,10,0.60
+level 5,15,0.60
+level 5,20,0.60
+level 5,25,0.60
+level 5,30,0.00
+level 5,35,0.00
+level 5,40,0.00
+level 5,45,0.00
+level 5,50,0.00
+level 5,55,0.00
+level 5,60,0.00
+level 5,65,0.00
+level 5,70,0.00
+level 5,75,0.00
+level 5,80,0.00
+level 5,85,0.00
+level 5,90,0.00
+level 5,95,0.00
+level 5,100,0.00
+level 5,105,0.00
+level 5,110,0.00
+level 5,115,0.00
+level 5,120,0.60
+level 5,125,0.60
+level 5,130,0.60
+level 5,135,0.60
+level 5,140,0.60
+level 5,145,0.60
+level 5,150,0.00
+level 5,155,0.00
+level 5,160,0.00
+level 5,165,0.00
+level 5,170,0.00
+level 5,175,0.00
+level 5,180,0.00
+level 5,185,0.00
+level 5,190,0.00
+level 5,195,0.00
+level 5,200,0.00
+level 5,205,0.00
+level 5,210,0.00
+level 5,215,0.00
+level 5,220,0.00
+level 5,225,0.00
+level 5,230,0.00
+level 5,235,0.00
+level 5,240,0.60
+level 5,245,0.60
+level 5,250,0.60
+level 5,255,0.60
+level 5,260,0.60
+level 5,265,0.60
+level 5,270,0.00
+level 5,275,0.00
+level 5,280,0.00
+level 5,285,0.00
+level 5,290,0.00
+level 5,295,0.00
+level 5,300,0.00
+level 5,305,0.00
+level 5,310,0.00
+level 5,315,0.00
+level 5,320,0.00
+level 5,325,0.00
+level 5,330,0.00
+level 5,335,0.00
+level 5,340,0.00
+level 5,345,0.00
+level 5,350,0.00
+level 5,355,0.00
+level 5,360,0.60
+level 5,365,0.60
+level 5,370,0.60
+level 5,375,0.60
+level 5,380,0.60
+level 5,385,0.60
+level 5,390,0.00
+level 5,395,0.00
+level 5,400,0.00
+level 5,405,0.00
+level 5,410,0.00
+level 5,415,0.00
+level 5,420,0.00
+level 5,425,0.00
+level 5,430,0.00
+level 5,435,0.00
+level 5,440,0.00
+level 5,445,0.00
+level 5,450,0.00
+level 5,455,0.00
+level 5,460,0.00
+level 5,465,0.00
+level 5,470,0.00
+level 5,475,0.00
+level 5,480,0.60
+level 5,485,0.60
+level 5,490,0.60
+level 5,495,0.60
+level 5,500,0.60
+level 5,505,0.60
+thickness 5,0,0.60
+thickness 5,5,0.60
+thickness 5,10,0.60
+thickness 5,15,0.60
+thickness 5,20,0.60
+thickness 5,25,0.60
+thickness 5,30,0.60
+thickness 5,35,0.60
+thickness 5,40,0.60
+thickness 5,45,0.60
+thickness 5,50,0.60
+thickness 5,55,0.60
+thickness 5,60,0.60
+thickness 5,65,0.60
+thickness 5,70,0.60
+thickness 5,75,0.60
+thickness 5,80,0.60
+thickness 5,85,0.60
+thickness 5,90,0.60
+thickness 5,95,0.60
+thickness 5,100,0.60
+thickness 5,105,0.60
+thickness 5,110,0.60
+thickness 5,115,0.60
+thickness 5,120,0.00
+thickness 5,125,0.00
+thickness 5,130,0.00
+thickness 5,135,0.00
+thickness 5,140,0.00
+thickness 5,145,0.00
+thickness 5,150,0.00
+thickness 5,155,0.00
+thickness 5,160,0.00
+thickness 5,165,0.00
+thickness 5,170,0.00
+thickness 5,175,0.00
+thickness 5,180,0.00
+thickness 5,185,0.00
+thickness 5,190,0.00
+thickness 5,195,0.00
+thickness 5,200,0.60
+thickness 5,205,0.60
+thickness 5,210,0.60
+thickness 5,215,0.60
+thickness 5,220,0.60
+thickness 5,225,0.60
+thickness 5,230,0.60
+thickness 5,235,0.60
+thickness 5,240,0.60
+thickness 5,245,0.60
+thickness 5,250,0.60
+thickness 5,255,0.60
+thickness 5,260,0.60
+thickness 5,265,0.60
+thickness 5,270,0.60
+thickness 5,275,0.60
+thickness 5,280,0.60
+thickness 5,285,0.60
+thickness 5,290,0.60
+thickness 5,295,0.60
+thickness 5,300,0.60
+thickness 5,305,0.60
+thickness 5,310,0.60
+thickness 5,315,0.60
+thickness 5,320,0.00
+thickness 5,325,0.00
+thickness 5,330,0.00
+thickness 5,335,0.00
+thickness 5,340,0.00
+thickness 5,345,0.00
+thickness 5,350,0.00
+thickness 5,355,0.00
+thickness 5,360,0.00
+thickness 5,365,0.00
+thickness 5,370,0.00
+thickness 5,375,0.00
+thickness 5,380,0.00
+thickness 5,385,0.00
+thickness 5,390,0.00
+thickness 5,395,0.00
+thickness 5,400,0.60
+thickness 5,405,0.60
+thickness 5,410,0.60
+thickness 5,415,0.60
+thickness 5,420,0.60
+thickness 5,425,0.60
+thickness 5,430,0.60
+thickness 5,435,0.60
+thickness 5,440,0.60
+thickness 5,445,0.60
+thickness 5,450,0.60
+thickness 5,455,0.60
+thickness 5,460,0.60
+thickness 5,465,0.60
+thickness 5,470,0.60
+thickness 5,475,0.60
+thickness 5,480,0.60
+thickness 5,485,0.60
+thickness 5,490,0.60
+thickness 5,495,0.60
+thickness 5,500,0.60
+thickness 5,505,0.60
+thickness 5,510,0.60
+thickness 5,515,0.60
+thickness 5,520,0.00
+thickness 5,525,0.00
+thickness 5,530,0.00
+thickness 5,535,0.00
+thickness 5,540,0.00
+thickness 5,545,0.00
+thickness 5,550,0.00
+thickness 5,555,0.00
+thickness 5,560,0.00
+thickness 5,565,0.00
+thickness 5,570,0.00
+thickness 5,575,0.00
+thickness 5,580,0.00
+thickness 5,585,0.00
+thickness 5,590,0.00
+thickness 5,595,0.00
+thickness 5,600,0.60
+thickness 5,605,0.60
+thickness 5,610,0.60
+thickness 5,615,0.60
+thickness 5,620,0.60
+thickness 5,625,0.60
+thickness 5,630,0.60
+thickness 5,635,0.60
+thickness 5,640,0.60
+thickness 5,645,0.60
+thickness 5,650,0.60
+thickness 5,655,0.60
+thickness 5,660,0.60
+thickness 5,665,0.60
+thickness 5,670,0.60
+thickness 5,675,0.60
+thickness 5,680,0.60
+thickness 5,685,0.60
+thickness 5,690,0.60
+thickness 5,695,0.60
+thickness 5,700,0.60
+thickness 5,705,0.60
+thickness 5,710,0.60
+thickness 5,715,0.60
+thickness 5,720,0.00
+thickness 5,725,0.00
+thickness 5,730,0.00
+thickness 5,735,0.00
+thickness 5,740,0.00
+thickness 5,745,0.00
+thickness 5,750,0.00
+thickness 5,755,0.00
+thickness 5,760,0.00
+thickness 5,765,0.00
+thickness 5,770,0.00
+thickness 5,775,0.00
+thickness 5,780,0.00
+thickness 5,785,0.00
+thickness 5,790,0.00
+thickness 5,795,0.00
+thickness 5,800,0.60
+thickness 5,805,0.60
+thickness 5,810,0.60
+thickness 5,815,0.60
+thickness 5,820,0.60
+thickness 5,825,0.60
+thickness 5,830,0.60
+thickness 5,835,0.60
+thickness 5,840,0.60
+thickness 5,845,0.60
+thickness 5,850,0.60
+thickness 5,855,0.60
+thickness 5,860,0.60
+thickness 5,865,0.60
+thickness 5,870,0.60
+thickness 5,875,0.60
+thickness 5,880,0.60
+thickness 5,885,0.60
+thickness 5,890,0.60
+thickness 5,895,0.60
+thickness 5,900,0.60
+thickness 5,905,0.60
+thickness 5,910,0.60
+thickness 5,915,0.60
+pace rhythm 1,0,0.30
+pace rhythm 1,5,0.30
+pace rhythm 1,10,0.30
+pace rhythm 1,15,0.30
+pace rhythm 1,20,0.30
+pace rhythm 1,25,0.30
+pace rhythm 1,30,0.30
+pace rhythm 1,35,0.30
+pace rhythm 1,40,0.00
+pace rhythm 1,45,0.00
+pace rhythm 1,50,0.00
+pace rhythm 1,55,0.00
+pace rhythm 1,60,0.00
+pace rhythm 1,65,0.00
+pace rhythm 1,70,0.00
+pace rhythm 1,75,0.00
+pace rhythm 1,80,0.00
+pace rhythm 1,85,0.00
+pace rhythm 1,90,0.00
+pace rhythm 1,95,0.00
+pace rhythm 1,100,0.00
+pace rhythm 1,105,0.00
+pace rhythm 1,110,0.00
+pace rhythm 1,115,0.00
+pace rhythm 1,120,0.00
+pace rhythm 1,125,0.00
+pace rhythm 1,130,0.00
+pace rhythm 1,135,0.00
+pace rhythm 1,140,0.00
+pace rhythm 1,145,0.00
+pace rhythm 1,150,0.00
+pace rhythm 1,155,0.00
+pace rhythm 1,160,0.00
+pace rhythm 1,165,0.00
+pace rhythm 1,170,0.00
+pace rhythm 1,175,0.00
+pace rhythm 1,180,0.00
+pace rhythm 1,185,0.00
+pace rhythm 1,190,0.00
+pace rhythm 1,195,0.00
+pace rhythm 1,200,0.00
+pace rhythm 1,205,0.00
+pace rhythm 1,210,0.00
+pace rhythm 1,215,0.00
+pace rhythm 1,220,0.00
+pace rhythm 1,225,0.00
+pace rhythm 1,230,0.00
+pace rhythm 1,235,0.00
+pace rhythm 1,240,0.00
+pace rhythm 1,245,0.00
+pace rhythm 1,250,0.00
+pace rhythm 1,255,0.00
+pace rhythm 1,260,0.00
+pace rhythm 1,265,0.00
+pace rhythm 1,270,0.00
+pace rhythm 1,275,0.00
+pace rhythm 1,280,0.00
+pace rhythm 1,285,0.00
+pace rhythm 1,290,0.00
+pace rhythm 1,295,0.00
+pace rhythm 1,300,0.00
+pace rhythm 1,305,0.00
+pace rhythm 1,310,0.00
+pace rhythm 1,315,0.00
+pace rhythm 1,320,0.00
+pace rhythm 1,325,0.00
+pace rhythm 1,330,0.00
+pace rhythm 1,335,0.00
+pace rhythm 1,340,0.00
+pace rhythm 1,345,0.00
+pace rhythm 1,350,0.00
+pace rhythm 1,355,0.00
+pace rhythm 1,360,0.00
+pace rhythm 1,365,0.00
+pace rhythm 1,370,0.00
+pace rhythm 1,375,0.00
+pace rhythm 1,380,0.00
+pace rhythm 1,385,0.00
+pace rhythm 1,390,0.00
+pace rhythm 1,395,0.00
+pace rhythm 1,400,0.00
+pace rhythm 1,405,0.00
+pace rhythm 1,410,0.00
+pace rhythm 1,415,0.00
+pace rhythm 1,420,0.00
+pace rhythm 1,425,0.00
+pace rhythm 1,430,0.00
+pace rhythm 1,435,0.00
+pace rhythm 1,440,0.00
+pace rhythm 1,445,0.00
+pace rhythm 1,450,0.00
+pace rhythm 1,455,0.00
+pace rhythm 1,460,0.00
+pace rhythm 1,465,0.00
+pace rhythm 1,470,0.00
+pace rhythm 1,475,0.00
+pace rhythm 1,480,0.00
+pace rhythm 1,485,0.00
+pace rhythm 1,490,0.00
+pace rhythm 1,495,0.00
+pace rhythm 1,500,0.00
+pace rhythm 1,505,0.00
+pace rhythm 1,510,0.00
+pace rhythm 1,515,0.00
+pace rhythm 1,520,0.00
+pace rhythm 1,525,0.00
+pace rhythm 1,530,0.00
+pace rhythm 1,535,0.00
+pace rhythm 1,540,0.00
+pace rhythm 1,545,0.00
+pace rhythm 1,550,0.00
+pace rhythm 1,555,0.00
+pace rhythm 1,560,0.00
+pace rhythm 1,565,0.00
+pace rhythm 1,570,0.00
+pace rhythm 1,575,0.00
+pace rhythm 1,580,0.00
+pace rhythm 1,585,0.00
+pace rhythm 1,590,0.00
+pace rhythm 1,595,0.00
+pace rhythm 1,600,0.30
+pace rhythm 1,605,0.30
+pace rhythm 1,610,0.30
+pace rhythm 1,615,0.30
+pace rhythm 1,620,0.30
+pace rhythm 1,625,0.30
+pace rhythm 1,630,0.30
+pace rhythm 1,635,0.30
+pace rhythm 1,640,0.00
+pace rhythm 1,645,0.00
+pace rhythm 1,650,0.00
+pace rhythm 1,655,0.00
+pace rhythm 1,660,0.00
+pace rhythm 1,665,0.00
+pace rhythm 1,670,0.00
+pace rhythm 1,675,0.00
+pace rhythm 1,680,0.00
+pace rhythm 1,685,0.00
+pace rhythm 1,690,0.00
+pace rhythm 1,695,0.00
+pace rhythm 1,700,0.00
+pace rhythm 1,705,0.00
+pace rhythm 1,710,0.00
+pace rhythm 1,715,0.00
+pace rhythm 1,720,0.00
+pace rhythm 1,725,0.00
+pace rhythm 1,730,0.00
+pace rhythm 1,735,0.00
+pace rhythm 1,740,0.00
+pace rhythm 1,745,0.00
+pace rhythm 1,750,0.00
+pace rhythm 1,755,0.00
+pace rhythm 1,760,0.00
+pace rhythm 1,765,0.00
+pace rhythm 1,770,0.00
+pace rhythm 1,775,0.00
+pace rhythm 1,780,0.00
+pace rhythm 1,785,0.00
+pace rhythm 1,790,0.00
+pace rhythm 1,795,0.00
+pace rhythm 1,800,0.00
+pace rhythm 1,805,0.00
+pace rhythm 1,810,0.00
+pace rhythm 1,815,0.00
+pace rhythm 1,820,0.00
+pace rhythm 1,825,0.00
+pace rhythm 1,830,0.00
+pace rhythm 1,835,0.00
+pace rhythm 1,840,0.00
+pace rhythm 1,845,0.00
+pace rhythm 1,850,0.00
+pace rhythm 1,855,0.00
+pace rhythm 1,860,0.00
+pace rhythm 1,865,0.00
+pace rhythm 1,870,0.00
+pace rhythm 1,875,0.00
+pace rhythm 1,880,0.00
+pace rhythm 1,885,0.00
+pace rhythm 1,890,0.00
+pace rhythm 1,895,0.00
+pace rhythm 1,900,0.00
+pace rhythm 1,905,0.00
+pace rhythm 1,910,0.00
+pace rhythm 1,915,0.00
+pace rhythm 1,920,0.00
+pace rhythm 1,925,0.00
+pace rhythm 1,930,0.00
+pace rhythm 1,935,0.00
+pace rhythm 1,940,0.00
+pace rhythm 1,945,0.00
+pace rhythm 1,950,0.00
+pace rhythm 1,955,0.00
+pace rhythm 1,960,0.00
+pace rhythm 1,965,0.00
+pace rhythm 1,970,0.00
+pace rhythm 1,975,0.00
+pace rhythm 1,980,0.00
+pace rhythm 1,985,0.00
+pace rhythm 1,990,0.00
+pace rhythm 1,995,0.00
+pace rhythm 1,1000,0.00
+pace rhythm 1,1005,0.00
+pace rhythm 1,1010,0.00
+pace rhythm 1,1015,0.00
+pace rhythm 1,1020,0.00
+pace rhythm 1,1025,0.00
+pace rhythm 1,1030,0.00
+pace rhythm 1,1035,0.00
+pace rhythm 1,1040,0.00
+pace rhythm 1,1045,0.00
+pace rhythm 1,1050,0.00
+pace rhythm 1,1055,0.00
+pace rhythm 1,1060,0.00
+pace rhythm 1,1065,0.00
+pace rhythm 1,1070,0.00
+pace rhythm 1,1075,0.00
+pace rhythm 1,1080,0.00
+pace rhythm 1,1085,0.00
+pace rhythm 1,1090,0.00
+pace rhythm 1,1095,0.00
+pace rhythm 1,1100,0.00
+pace rhythm 1,1105,0.00
+pace rhythm 1,1110,0.00
+pace rhythm 1,1115,0.00
+pace rhythm 1,1120,0.00
+pace rhythm 1,1125,0.00
+pace rhythm 1,1130,0.00
+pace rhythm 1,1135,0.00
+pace rhythm 1,1140,0.00
+pace rhythm 1,1145,0.00
+pace rhythm 1,1150,0.00
+pace rhythm 1,1155,0.00
+pace rhythm 1,1160,0.00
+pace rhythm 1,1165,0.00
+pace rhythm 1,1170,0.00
+pace rhythm 1,1175,0.00
+pace rhythm 1,1180,0.00
+pace rhythm 1,1185,0.00
+pace rhythm 1,1190,0.00
+pace rhythm 1,1195,0.00
+pace rhythm 1,1200,0.30
+pace rhythm 1,1205,0.30
+pace rhythm 1,1210,0.30
+pace rhythm 1,1215,0.30
+pace rhythm 1,1220,0.30
+pace rhythm 1,1225,0.30
+pace rhythm 1,1230,0.30
+pace rhythm 1,1235,0.30
+pace rhythm 2,0,0.45
+pace rhythm 2,5,0.45
+pace rhythm 2,10,0.45
+pace rhythm 2,15,0.45
+pace rhythm 2,20,0.45
+pace rhythm 2,25,0.45
+pace rhythm 2,30,0.45
+pace rhythm 2,35,0.45
+pace rhythm 2,40,0.00
+pace rhythm 2,45,0.00
+pace rhythm 2,50,0.00
+pace rhythm 2,55,0.00
+pace rhythm 2,60,0.00
+pace rhythm 2,65,0.00
+pace rhythm 2,70,0.00
+pace rhythm 2,75,0.00
+pace rhythm 2,80,0.00
+pace rhythm 2,85,0.00
+pace rhythm 2,90,0.00
+pace rhythm 2,95,0.00
+pace rhythm 2,100,0.00
+pace rhythm 2,105,0.00
+pace rhythm 2,110,0.00
+pace rhythm 2,115,0.00
+pace rhythm 2,120,0.00
+pace rhythm 2,125,0.00
+pace rhythm 2,130,0.00
+pace rhythm 2,135,0.00
+pace rhythm 2,140,0.00
+pace rhythm 2,145,0.00
+pace rhythm 2,150,0.00
+pace rhythm 2,155,0.00
+pace rhythm 2,160,0.00
+pace rhythm 2,165,0.00
+pace rhythm 2,170,0.00
+pace rhythm 2,175,0.00
+pace rhythm 2,180,0.00
+pace rhythm 2,185,0.00
+pace rhythm 2,190,0.00
+pace rhythm 2,195,0.00
+pace rhythm 2,200,0.00
+pace rhythm 2,205,0.00
+pace rhythm 2,210,0.00
+pace rhythm 2,215,0.00
+pace rhythm 2,220,0.00
+pace rhythm 2,225,0.00
+pace rhythm 2,230,0.00
+pace rhythm 2,235,0.00
+pace rhythm 2,240,0.00
+pace rhythm 2,245,0.00
+pace rhythm 2,250,0.00
+pace rhythm 2,255,0.00
+pace rhythm 2,260,0.00
+pace rhythm 2,265,0.00
+pace rhythm 2,270,0.00
+pace rhythm 2,275,0.00
+pace rhythm 2,280,0.00
+pace rhythm 2,285,0.00
+pace rhythm 2,290,0.00
+pace rhythm 2,295,0.00
+pace rhythm 2,300,0.00
+pace rhythm 2,305,0.00
+pace rhythm 2,310,0.00
+pace rhythm 2,315,0.00
+pace rhythm 2,320,0.00
+pace rhythm 2,325,0.00
+pace rhythm 2,330,0.00
+pace rhythm 2,335,0.00
+pace rhythm 2,340,0.00
+pace rhythm 2,345,0.00
+pace rhythm 2,350,0.00
+pace rhythm 2,355,0.00
+pace rhythm 2,360,0.00
+pace rhythm 2,365,0.00
+pace rhythm 2,370,0.00
+pace rhythm 2,375,0.00
+pace rhythm 2,380,0.00
+pace rhythm 2,385,0.00
+pace rhythm 2,390,0.00
+pace rhythm 2,395,0.00
+pace rhythm 2,400,0.00
+pace rhythm 2,405,0.00
+pace rhythm 2,410,0.00
+pace rhythm 2,415,0.00
+pace rhythm 2,420,0.00
+pace rhythm 2,425,0.00
+pace rhythm 2,430,0.00
+pace rhythm 2,435,0.00
+pace rhythm 2,440,0.00
+pace rhythm 2,445,0.00
+pace rhythm 2,450,0.00
+pace rhythm 2,455,0.00
+pace rhythm 2,460,0.00
+pace rhythm 2,465,0.00
+pace rhythm 2,470,0.00
+pace rhythm 2,475,0.00
+pace rhythm 2,480,0.00
+pace rhythm 2,485,0.00
+pace rhythm 2,490,0.00
+pace rhythm 2,495,0.00
+pace rhythm 2,500,0.45
+pace rhythm 2,505,0.45
+pace rhythm 2,510,0.45
+pace rhythm 2,515,0.45
+pace rhythm 2,520,0.45
+pace rhythm 2,525,0.45
+pace rhythm 2,530,0.45
+pace rhythm 2,535,0.45
+pace rhythm 2,540,0.00
+pace rhythm 2,545,0.00
+pace rhythm 2,550,0.00
+pace rhythm 2,555,0.00
+pace rhythm 2,560,0.00
+pace rhythm 2,565,0.00
+pace rhythm 2,570,0.00
+pace rhythm 2,575,0.00
+pace rhythm 2,580,0.00
+pace rhythm 2,585,0.00
+pace rhythm 2,590,0.00
+pace rhythm 2,595,0.00
+pace rhythm 2,600,0.00
+pace rhythm 2,605,0.00
+pace rhythm 2,610,0.00
+pace rhythm 2,615,0.00
+pace rhythm 2,620,0.00
+pace rhythm 2,625,0.00
+pace rhythm 2,630,0.00
+pace rhythm 2,635,0.00
+pace rhythm 2,640,0.00
+pace rhythm 2,645,0.00
+pace rhythm 2,650,0.00
+pace rhythm 2,655,0.00
+pace rhythm 2,660,0.00
+pace rhythm 2,665,0.00
+pace rhythm 2,670,0.00
+pace rhythm 2,675,0.00
+pace rhythm 2,680,0.00
+pace rhythm 2,685,0.00
+pace rhythm 2,690,0.00
+pace rhythm 2,695,0.00
+pace rhythm 2,700,0.00
+pace rhythm 2,705,0.00
+pace rhythm 2,710,0.00
+pace rhythm 2,715,0.00
+pace rhythm 2,720,0.00
+pace rhythm 2,725,0.00
+pace rhythm 2,730,0.00
+pace rhythm 2,735,0.00
+pace rhythm 2,740,0.00
+pace rhythm 2,745,0.00
+pace rhythm 2,750,0.00
+pace rhythm 2,755,0.00
+pace rhythm 2,760,0.00
+pace rhythm 2,765,0.00
+pace rhythm 2,770,0.00
+pace rhythm 2,775,0.00
+pace rhythm 2,780,0.00
+pace rhythm 2,785,0.00
+pace rhythm 2,790,0.00
+pace rhythm 2,795,0.00
+pace rhythm 2,800,0.00
+pace rhythm 2,805,0.00
+pace rhythm 2,810,0.00
+pace rhythm 2,815,0.00
+pace rhythm 2,820,0.00
+pace rhythm 2,825,0.00
+pace rhythm 2,830,0.00
+pace rhythm 2,835,0.00
+pace rhythm 2,840,0.00
+pace rhythm 2,845,0.00
+pace rhythm 2,850,0.00
+pace rhythm 2,855,0.00
+pace rhythm 2,860,0.00
+pace rhythm 2,865,0.00
+pace rhythm 2,870,0.00
+pace rhythm 2,875,0.00
+pace rhythm 2,880,0.00
+pace rhythm 2,885,0.00
+pace rhythm 2,890,0.00
+pace rhythm 2,895,0.00
+pace rhythm 2,900,0.00
+pace rhythm 2,905,0.00
+pace rhythm 2,910,0.00
+pace rhythm 2,915,0.00
+pace rhythm 2,920,0.00
+pace rhythm 2,925,0.00
+pace rhythm 2,930,0.00
+pace rhythm 2,935,0.00
+pace rhythm 2,940,0.00
+pace rhythm 2,945,0.00
+pace rhythm 2,950,0.00
+pace rhythm 2,955,0.00
+pace rhythm 2,960,0.00
+pace rhythm 2,965,0.00
+pace rhythm 2,970,0.00
+pace rhythm 2,975,0.00
+pace rhythm 2,980,0.00
+pace rhythm 2,985,0.00
+pace rhythm 2,990,0.00
+pace rhythm 2,995,0.00
+pace rhythm 2,1000,0.45
+pace rhythm 2,1005,0.45
+pace rhythm 2,1010,0.45
+pace rhythm 2,1015,0.45
+pace rhythm 2,1020,0.45
+pace rhythm 2,1025,0.45
+pace rhythm 2,1030,0.45
+pace rhythm 2,1035,0.45
+pace rhythm 3,0,0.60
+pace rhythm 3,5,0.60
+pace rhythm 3,10,0.60
+pace rhythm 3,15,0.60
+pace rhythm 3,20,0.60
+pace rhythm 3,25,0.60
+pace rhythm 3,30,0.60
+pace rhythm 3,35,0.60
+pace rhythm 3,40,0.00
+pace rhythm 3,45,0.00
+pace rhythm 3,50,0.00
+pace rhythm 3,55,0.00
+pace rhythm 3,60,0.00
+pace rhythm 3,65,0.00
+pace rhythm 3,70,0.00
+pace rhythm 3,75,0.00
+pace rhythm 3,80,0.00
+pace rhythm 3,85,0.00
+pace rhythm 3,90,0.00
+pace rhythm 3,95,0.00
+pace rhythm 3,100,0.00
+pace rhythm 3,105,0.00
+pace rhythm 3,110,0.00
+pace rhythm 3,115,0.00
+pace rhythm 3,120,0.00
+pace rhythm 3,125,0.00
+pace rhythm 3,130,0.00
+pace rhythm 3,135,0.00
+pace rhythm 3,140,0.00
+pace rhythm 3,145,0.00
+pace rhythm 3,150,0.00
+pace rhythm 3,155,0.00
+pace rhythm 3,160,0.00
+pace rhythm 3,165,0.00
+pace rhythm 3,170,0.00
+pace rhythm 3,175,0.00
+pace rhythm 3,180,0.00
+pace rhythm 3,185,0.00
+pace rhythm 3,190,0.00
+pace rhythm 3,195,0.00
+pace rhythm 3,200,0.00
+pace rhythm 3,205,0.00
+pace rhythm 3,210,0.00
+pace rhythm 3,215,0.00
+pace rhythm 3,220,0.00
+pace rhythm 3,225,0.00
+pace rhythm 3,230,0.00
+pace rhythm 3,235,0.00
+pace rhythm 3,240,0.00
+pace rhythm 3,245,0.00
+pace rhythm 3,250,0.00
+pace rhythm 3,255,0.00
+pace rhythm 3,260,0.00
+pace rhythm 3,265,0.00
+pace rhythm 3,270,0.00
+pace rhythm 3,275,0.00
+pace rhythm 3,280,0.00
+pace rhythm 3,285,0.00
+pace rhythm 3,290,0.00
+pace rhythm 3,295,0.00
+pace rhythm 3,300,0.00
+pace rhythm 3,305,0.00
+pace rhythm 3,310,0.00
+pace rhythm 3,315,0.00
+pace rhythm 3,320,0.00
+pace rhythm 3,325,0.00
+pace rhythm 3,330,0.00
+pace rhythm 3,335,0.00
+pace rhythm 3,340,0.00
+pace rhythm 3,345,0.00
+pace rhythm 3,350,0.00
+pace rhythm 3,355,0.00
+pace rhythm 3,360,0.00
+pace rhythm 3,365,0.00
+pace rhythm 3,370,0.00
+pace rhythm 3,375,0.00
+pace rhythm 3,380,0.00
+pace rhythm 3,385,0.00
+pace rhythm 3,390,0.00
+pace rhythm 3,395,0.00
+pace rhythm 3,400,0.60
+pace rhythm 3,405,0.60
+pace rhythm 3,410,0.60
+pace rhythm 3,415,0.60
+pace rhythm 3,420,0.60
+pace rhythm 3,425,0.60
+pace rhythm 3,430,0.60
+pace rhythm 3,435,0.60
+pace rhythm 3,440,0.00
+pace rhythm 3,445,0.00
+pace rhythm 3,450,0.00
+pace rhythm 3,455,0.00
+pace rhythm 3,460,0.00
+pace rhythm 3,465,0.00
+pace rhythm 3,470,0.00
+pace rhythm 3,475,0.00
+pace rhythm 3,480,0.00
+pace rhythm 3,485,0.00
+pace rhythm 3,490,0.00
+pace rhythm 3,495,0.00
+pace rhythm 3,500,0.00
+pace rhythm 3,505,0.00
+pace rhythm 3,510,0.00
+pace rhythm 3,515,0.00
+pace rhythm 3,520,0.00
+pace rhythm 3,525,0.00
+pace rhythm 3,530,0.00
+pace rhythm 3,535,0.00
+pace rhythm 3,540,0.00
+pace rhythm 3,545,0.00
+pace rhythm 3,550,0.00
+pace rhythm 3,555,0.00
+pace rhythm 3,560,0.00
+pace rhythm 3,565,0.00
+pace rhythm 3,570,0.00
+pace rhythm 3,575,0.00
+pace rhythm 3,580,0.00
+pace rhythm 3,585,0.00
+pace rhythm 3,590,0.00
+pace rhythm 3,595,0.00
+pace rhythm 3,600,0.00
+pace rhythm 3,605,0.00
+pace rhythm 3,610,0.00
+pace rhythm 3,615,0.00
+pace rhythm 3,620,0.00
+pace rhythm 3,625,0.00
+pace rhythm 3,630,0.00
+pace rhythm 3,635,0.00
+pace rhythm 3,640,0.00
+pace rhythm 3,645,0.00
+pace rhythm 3,650,0.00
+pace rhythm 3,655,0.00
+pace rhythm 3,660,0.00
+pace rhythm 3,665,0.00
+pace rhythm 3,670,0.00
+pace rhythm 3,675,0.00
+pace rhythm 3,680,0.00
+pace rhythm 3,685,0.00
+pace rhythm 3,690,0.00
+pace rhythm 3,695,0.00
+pace rhythm 3,700,0.00
+pace rhythm 3,705,0.00
+pace rhythm 3,710,0.00
+pace rhythm 3,715,0.00
+pace rhythm 3,720,0.00
+pace rhythm 3,725,0.00
+pace rhythm 3,730,0.00
+pace rhythm 3,735,0.00
+pace rhythm 3,740,0.00
+pace rhythm 3,745,0.00
+pace rhythm 3,750,0.00
+pace rhythm 3,755,0.00
+pace rhythm 3,760,0.00
+pace rhythm 3,765,0.00
+pace rhythm 3,770,0.00
+pace rhythm 3,775,0.00
+pace rhythm 3,780,0.00
+pace rhythm 3,785,0.00
+pace rhythm 3,790,0.00
+pace rhythm 3,795,0.00
+pace rhythm 3,800,0.60
+pace rhythm 3,805,0.60
+pace rhythm 3,810,0.60
+pace rhythm 3,815,0.60
+pace rhythm 3,820,0.60
+pace rhythm 3,825,0.60
+pace rhythm 3,830,0.60
+pace rhythm 3,835,0.60
+pace rhythm 3,840,0.00
+pace rhythm 3,845,0.00
+pace rhythm 3,850,0.00
+pace rhythm 3,855,0.00
+pace rhythm 3,860,0.00
+pace rhythm 3,865,0.00
+pace rhythm 3,870,0.00
+pace rhythm 3,875,0.00
+pace rhythm 3,880,0.00
+pace rhythm 3,885,0.00
+pace rhythm 3,890,0.00
+pace rhythm 3,895,0.00
+pace rhythm 3,900,0.00
+pace rhythm 3,905,0.00
+pace rhythm 3,910,0.00
+pace rhythm 3,915,0.00
+pace rhythm 3,920,0.00
+pace rhythm 3,925,0.00
+pace rhythm 3,930,0.00
+pace rhythm 3,935,0.00
+pace rhythm 3,940,0.00
+pace rhythm 3,945,0.00
+pace rhythm 3,950,0.00
+pace rhythm 3,955,0.00
+pace rhythm 3,960,0.00
+pace rhythm 3,965,0.00
+pace rhythm 3,970,0.00
+pace rhythm 3,975,0.00
+pace rhythm 3,980,0.00
+pace rhythm 3,985,0.00
+pace rhythm 3,990,0.00
+pace rhythm 3,995,0.00
+pace rhythm 3,1000,0.00
+pace rhythm 3,1005,0.00
+pace rhythm 3,1010,0.00
+pace rhythm 3,1015,0.00
+pace rhythm 3,1020,0.00
+pace rhythm 3,1025,0.00
+pace rhythm 3,1030,0.00
+pace rhythm 3,1035,0.00
+pace rhythm 3,1040,0.00
+pace rhythm 3,1045,0.00
+pace rhythm 3,1050,0.00
+pace rhythm 3,1055,0.00
+pace rhythm 3,1060,0.00
+pace rhythm 3,1065,0.00
+pace rhythm 3,1070,0.00
+pace rhythm 3,1075,0.00
+pace rhythm 3,1080,0.00
+pace rhythm 3,1085,0.00
+pace rhythm 3,1090,0.00
+pace rhythm 3,1095,0.00
+pace rhythm 3,1100,0.00
+pace rhythm 3,1105,0.00
+pace rhythm 3,1110,0.00
+pace rhythm 3,1115,0.00
+pace rhythm 3,1120,0.00
+pace rhythm 3,1125,0.00
+pace rhythm 3,1130,0.00
+pace rhythm 3,1135,0.00
+pace rhythm 3,1140,0.00
+pace rhythm 3,1145,0.00
+pace rhythm 3,1150,0.00
+pace rhythm 3,1155,0.00
+pace rhythm 3,1160,0.00
+pace rhythm 3,1165,0.00
+pace rhythm 3,1170,0.00
+pace rhythm 3,1175,0.00
+pace rhythm 3,1180,0.00
+pace rhythm 3,1185,0.00
+pace rhythm 3,1190,0.00
+pace rhythm 3,1195,0.00
+pace rhythm 3,1200,0.60
+pace rhythm 3,1205,0.60
+pace rhythm 3,1210,0.60
+pace rhythm 3,1215,0.60
+pace rhythm 3,1220,0.60
+pace rhythm 3,1225,0.60
+pace rhythm 3,1230,0.60
+pace rhythm 3,1235,0.60
+pace rhythm 4,0,0.75
+pace rhythm 4,5,0.75
+pace rhythm 4,10,0.75
+pace rhythm 4,15,0.75
+pace rhythm 4,20,0.75
+pace rhythm 4,25,0.75
+pace rhythm 4,30,0.75
+pace rhythm 4,35,0.75
+pace rhythm 4,40,0.00
+pace rhythm 4,45,0.00
+pace rhythm 4,50,0.00
+pace rhythm 4,55,0.00
+pace rhythm 4,60,0.00
+pace rhythm 4,65,0.00
+pace rhythm 4,70,0.00
+pace rhythm 4,75,0.00
+pace rhythm 4,80,0.00
+pace rhythm 4,85,0.00
+pace rhythm 4,90,0.00
+pace rhythm 4,95,0.00
+pace rhythm 4,100,0.00
+pace rhythm 4,105,0.00
+pace rhythm 4,110,0.00
+pace rhythm 4,115,0.00
+pace rhythm 4,120,0.00
+pace rhythm 4,125,0.00
+pace rhythm 4,130,0.00
+pace rhythm 4,135,0.00
+pace rhythm 4,140,0.00
+pace rhythm 4,145,0.00
+pace rhythm 4,150,0.00
+pace rhythm 4,155,0.00
+pace rhythm 4,160,0.00
+pace rhythm 4,165,0.00
+pace rhythm 4,170,0.00
+pace rhythm 4,175,0.00
+pace rhythm 4,180,0.00
+pace rhythm 4,185,0.00
+pace rhythm 4,190,0.00
+pace rhythm 4,195,0.00
+pace rhythm 4,200,0.00
+pace rhythm 4,205,0.00
+pace rhythm 4,210,0.00
+pace rhythm 4,215,0.00
+pace rhythm 4,220,0.00
+pace rhythm 4,225,0.00
+pace rhythm 4,230,0.00
+pace rhythm 4,235,0.00
+pace rhythm 4,240,0.00
+pace rhythm 4,245,0.00
+pace rhythm 4,250,0.00
+pace rhythm 4,255,0.00
+pace rhythm 4,260,0.00
+pace rhythm 4,265,0.00
+pace rhythm 4,270,0.00
+pace rhythm 4,275,0.00
+pace rhythm 4,280,0.00
+pace rhythm 4,285,0.00
+pace rhythm 4,290,0.00
+pace rhythm 4,295,0.00
+pace rhythm 4,300,0.75
+pace rhythm 4,305,0.75
+pace rhythm 4,310,0.75
+pace rhythm 4,315,0.75
+pace rhythm 4,320,0.75
+pace rhythm 4,325,0.75
+pace rhythm 4,330,0.75
+pace rhythm 4,335,0.75
+pace rhythm 4,340,0.00
+pace rhythm 4,345,0.00
+pace rhythm 4,350,0.00
+pace rhythm 4,355,0.00
+pace rhythm 4,360,0.00
+pace rhythm 4,365,0.00
+pace rhythm 4,370,0.00
+pace rhythm 4,375,0.00
+pace rhythm 4,380,0.00
+pace rhythm 4,385,0.00
+pace rhythm 4,390,0.00
+pace rhythm 4,395,0.00
+pace rhythm 4,400,0.00
+pace rhythm 4,405,0.00
+pace rhythm 4,410,0.00
+pace rhythm 4,415,0.00
+pace rhythm 4,420,0.00
+pace rhythm 4,425,0.00
+pace rhythm 4,430,0.00
+pace rhythm 4,435,0.00
+pace rhythm 4,440,0.00
+pace rhythm 4,445,0.00
+pace rhythm 4,450,0.00
+pace rhythm 4,455,0.00
+pace rhythm 4,460,0.00
+pace rhythm 4,465,0.00
+pace rhythm 4,470,0.00
+pace rhythm 4,475,0.00
+pace rhythm 4,480,0.00
+pace rhythm 4,485,0.00
+pace rhythm 4,490,0.00
+pace rhythm 4,495,0.00
+pace rhythm 4,500,0.00
+pace rhythm 4,505,0.00
+pace rhythm 4,510,0.00
+pace rhythm 4,515,0.00
+pace rhythm 4,520,0.00
+pace rhythm 4,525,0.00
+pace rhythm 4,530,0.00
+pace rhythm 4,535,0.00
+pace rhythm 4,540,0.00
+pace rhythm 4,545,0.00
+pace rhythm 4,550,0.00
+pace rhythm 4,555,0.00
+pace rhythm 4,560,0.00
+pace rhythm 4,565,0.00
+pace rhythm 4,570,0.00
+pace rhythm 4,575,0.00
+pace rhythm 4,580,0.00
+pace rhythm 4,585,0.00
+pace rhythm 4,590,0.00
+pace rhythm 4,595,0.00
+pace rhythm 4,600,0.75
+pace rhythm 4,605,0.75
+pace rhythm 4,610,0.75
+pace rhythm 4,615,0.75
+pace rhythm 4,620,0.75
+pace rhythm 4,625,0.75
+pace rhythm 4,630,0.75
+pace rhythm 4,635,0.75
+pace rhythm 4,640,0.00
+pace rhythm 4,645,0.00
+pace rhythm 4,650,0.00
+pace rhythm 4,655,0.00
+pace rhythm 4,660,0.00
+pace rhythm 4,665,0.00
+pace rhythm 4,670,0.00
+pace rhythm 4,675,0.00
+pace rhythm 4,680,0.00
+pace rhythm 4,685,0.00
+pace rhythm 4,690,0.00
+pace rhythm 4,695,0.00
+pace rhythm 4,700,0.00
+pace rhythm 4,705,0.00
+pace rhythm 4,710,0.00
+pace rhythm 4,715,0.00
+pace rhythm 4,720,0.00
+pace rhythm 4,725,0.00
+pace rhythm 4,730,0.00
+pace rhythm 4,735,0.00
+pace rhythm 4,740,0.00
+pace rhythm 4,745,0.00
+pace rhythm 4,750,0.00
+pace rhythm 4,755,0.00
+pace rhythm 4,760,0.00
+pace rhythm 4,765,0.00
+pace rhythm 4,770,0.00
+pace rhythm 4,775,0.00
+pace rhythm 4,780,0.00
+pace rhythm 4,785,0.00
+pace rhythm 4,790,0.00
+pace rhythm 4,795,0.00
+pace rhythm 4,800,0.00
+pace rhythm 4,805,0.00
+pace rhythm 4,810,0.00
+pace rhythm 4,815,0.00
+pace rhythm 4,820,0.00
+pace rhythm 4,825,0.00
+pace rhythm 4,830,0.00
+pace rhythm 4,835,0.00
+pace rhythm 4,840,0.00
+pace rhythm 4,845,0.00
+pace rhythm 4,850,0.00
+pace rhythm 4,855,0.00
+pace rhythm 4,860,0.00
+pace rhythm 4,865,0.00
+pace rhythm 4,870,0.00
+pace rhythm 4,875,0.00
+pace rhythm 4,880,0.00
+pace rhythm 4,885,0.00
+pace rhythm 4,890,0.00
+pace rhythm 4,895,0.00
+pace rhythm 4,900,0.75
+pace rhythm 4,905,0.75
+pace rhythm 4,910,0.75
+pace rhythm 4,915,0.75
+pace rhythm 4,920,0.75
+pace rhythm 4,925,0.75
+pace rhythm 4,930,0.75
+pace rhythm 4,935,0.75
+pace rhythm 4,940,0.00
+pace rhythm 4,945,0.00
+pace rhythm 4,950,0.00
+pace rhythm 4,955,0.00
+pace rhythm 4,960,0.00
+pace rhythm 4,965,0.00
+pace rhythm 4,970,0.00
+pace rhythm 4,975,0.00
+pace rhythm 4,980,0.00
+pace rhythm 4,985,0.00
+pace rhythm 4,990,0.00
+pace rhythm 4,995,0.00
+pace rhythm 4,1000,0.00
+pace rhythm 4,1005,0.00
+pace rhythm 4,1010,0.00
+pace rhythm 4,1015,0.00
+pace rhythm 4,1020,0.00
+pace rhythm 4,1025,0.00
+pace rhythm 4,1030,0.00
+pace rhythm 4,1035,0.00
+pace rhythm 4,1040,0.00
+pace rhythm 4,1045,0.00
+pace rhythm 4,1050,0.00
+pace rhythm 4,1055,0.00
+pace rhythm 4,1060,0.00
+pace rhythm 4,1065,0.00
+pace rhythm 4,1070,0.00
+pace rhythm 4,1075,0.00
+pace rhythm 4,1080,0.00
+pace rhythm 4,1085,0.00
+pace rhythm 4,1090,0.00
+pace rhythm 4,1095,0.00
+pace rhythm 4,1100,0.00
+pace rhythm 4,1105,0.00
+pace rhythm 4,1110,0.00
+pace rhythm 4,1115,0.00
+pace rhythm 4,1120,0.00
+pace rhythm 4,1125,0.00
+pace rhythm 4,1130,0.00
+pace rhythm 4,1135,0.00
+pace rhythm 4,1140,0.00
+pace rhythm 4,1145,0.00
+pace rhythm 4,1150,0.00
+pace rhythm 4,1155,0.00
+pace rhythm 4,1160,0.00
+pace rhythm 4,1165,0.00
+pace rhythm 4,1170,0.00
+pace rhythm 4,1175,0.00
+pace rhythm 4,1180,0.00
+pace rhythm 4,1185,0.00
+pace rhythm 4,1190,0.00
+pace rhythm 4,1195,0.00
+pace rhythm 4,1200,0.75
+pace rhythm 4,1205,0.75
+pace rhythm 4,1210,0.75
+pace rhythm 4,1215,0.75
+pace rhythm 4,1220,0.75
+pace rhythm 4,1225,0.75
+pace rhythm 4,1230,0.75
+pace rhythm 4,1235,0.75
+pace rhythm 5,0,0.90
+pace rhythm 5,5,0.90
+pace rhythm 5,10,0.90
+pace rhythm 5,15,0.90
+pace rhythm 5,20,0.90
+pace rhythm 5,25,0.90
+pace rhythm 5,30,0.90
+pace rhythm 5,35,0.90
+pace rhythm 5,40,0.00
+pace rhythm 5,45,0.00
+pace rhythm 5,50,0.00
+pace rhythm 5,55,0.00
+pace rhythm 5,60,0.00
+pace rhythm 5,65,0.00
+pace rhythm 5,70,0.00
+pace rhythm 5,75,0.00
+pace rhythm 5,80,0.00
+pace rhythm 5,85,0.00
+pace rhythm 5,90,0.00
+pace rhythm 5,95,0.00
+pace rhythm 5,100,0.00
+pace rhythm 5,105,0.00
+pace rhythm 5,110,0.00
+pace rhythm 5,115,0.00
+pace rhythm 5,120,0.00
+pace rhythm 5,125,0.00
+pace rhythm 5,130,0.00
+pace rhythm 5,135,0.00
+pace rhythm 5,140,0.00
+pace rhythm 5,145,0.00
+pace rhythm 5,150,0.00
+pace rhythm 5,155,0.00
+pace rhythm 5,160,0.00
+pace rhythm 5,165,0.00
+pace rhythm 5,170,0.00
+pace rhythm 5,175,0.00
+pace rhythm 5,180,0.00
+pace rhythm 5,185,0.00
+pace rhythm 5,190,0.00
+pace rhythm 5,195,0.00
+pace rhythm 5,200,0.90
+pace rhythm 5,205,0.90
+pace rhythm 5,210,0.90
+pace rhythm 5,215,0.90
+pace rhythm 5,220,0.90
+pace rhythm 5,225,0.90
+pace rhythm 5,230,0.90
+pace rhythm 5,235,0.90
+pace rhythm 5,240,0.00
+pace rhythm 5,245,0.00
+pace rhythm 5,250,0.00
+pace rhythm 5,255,0.00
+pace rhythm 5,260,0.00
+pace rhythm 5,265,0.00
+pace rhythm 5,270,0.00
+pace rhythm 5,275,0.00
+pace rhythm 5,280,0.00
+pace rhythm 5,285,0.00
+pace rhythm 5,290,0.00
+pace rhythm 5,295,0.00
+pace rhythm 5,300,0.00
+pace rhythm 5,305,0.00
+pace rhythm 5,310,0.00
+pace rhythm 5,315,0.00
+pace rhythm 5,320,0.00
+pace rhythm 5,325,0.00
+pace rhythm 5,330,0.00
+pace rhythm 5,335,0.00
+pace rhythm 5,340,0.00
+pace rhythm 5,345,0.00
+pace rhythm 5,350,0.00
+pace rhythm 5,355,0.00
+pace rhythm 5,360,0.00
+pace rhythm 5,365,0.00
+pace rhythm 5,370,0.00
+pace rhythm 5,375,0.00
+pace rhythm 5,380,0.00
+pace rhythm 5,385,0.00
+pace rhythm 5,390,0.00
+pace rhythm 5,395,0.00
+pace rhythm 5,400,0.90
+pace rhythm 5,405,0.90
+pace rhythm 5,410,0.90
+pace rhythm 5,415,0.90
+pace rhythm 5,420,0.90
+pace rhythm 5,425,0.90
+pace rhythm 5,430,0.90
+pace rhythm 5,435,0.90
+pace rhythm 5,440,0.00
+pace rhythm 5,445,0.00
+pace rhythm 5,450,0.00
+pace rhythm 5,455,0.00
+pace rhythm 5,460,0.00
+pace rhythm 5,465,0.00
+pace rhythm 5,470,0.00
+pace rhythm 5,475,0.00
+pace rhythm 5,480,0.00
+pace rhythm 5,485,0.00
+pace rhythm 5,490,0.00
+pace rhythm 5,495,0.00
+pace rhythm 5,500,0.00
+pace rhythm 5,505,0.00
+pace rhythm 5,510,0.00
+pace rhythm 5,515,0.00
+pace rhythm 5,520,0.00
+pace rhythm 5,525,0.00
+pace rhythm 5,530,0.00
+pace rhythm 5,535,0.00
+pace rhythm 5,540,0.00
+pace rhythm 5,545,0.00
+pace rhythm 5,550,0.00
+pace rhythm 5,555,0.00
+pace rhythm 5,560,0.00
+pace rhythm 5,565,0.00
+pace rhythm 5,570,0.00
+pace rhythm 5,575,0.00
+pace rhythm 5,580,0.00
+pace rhythm 5,585,0.00
+pace rhythm 5,590,0.00
+pace rhythm 5,595,0.00
+pace rhythm 5,600,0.90
+pace rhythm 5,605,0.90
+pace rhythm 5,610,0.90
+pace rhythm 5,615,0.90
+pace rhythm 5,620,0.90
+pace rhythm 5,625,0.90
+pace rhythm 5,630,0.90
+pace rhythm 5,635,0.90
+pace rhythm 5,640,0.00
+pace rhythm 5,645,0.00
+pace rhythm 5,650,0.00
+pace rhythm 5,655,0.00
+pace rhythm 5,660,0.00
+pace rhythm 5,665,0.00
+pace rhythm 5,670,0.00
+pace rhythm 5,675,0.00
+pace rhythm 5,680,0.00
+pace rhythm 5,685,0.00
+pace rhythm 5,690,0.00
+pace rhythm 5,695,0.00
+pace rhythm 5,700,0.00
+pace rhythm 5,705,0.00
+pace rhythm 5,710,0.00
+pace rhythm 5,715,0.00
+pace rhythm 5,720,0.00
+pace rhythm 5,725,0.00
+pace rhythm 5,730,0.00
+pace rhythm 5,735,0.00
+pace rhythm 5,740,0.00
+pace rhythm 5,745,0.00
+pace rhythm 5,750,0.00
+pace rhythm 5,755,0.00
+pace rhythm 5,760,0.00
+pace rhythm 5,765,0.00
+pace rhythm 5,770,0.00
+pace rhythm 5,775,0.00
+pace rhythm 5,780,0.00
+pace rhythm 5,785,0.00
+pace rhythm 5,790,0.00
+pace rhythm 5,795,0.00
+pace rhythm 5,800,0.90
+pace rhythm 5,805,0.90
+pace rhythm 5,810,0.90
+pace rhythm 5,815,0.90
+pace rhythm 5,820,0.90
+pace rhythm 5,825,0.90
+pace rhythm 5,830,0.90
+pace rhythm 5,835,0.90
+pace rhythm 5,840,0.00
+pace rhythm 5,845,0.00
+pace rhythm 5,850,0.00
+pace rhythm 5,855,0.00
+pace rhythm 5,860,0.00
+pace rhythm 5,865,0.00
+pace rhythm 5,870,0.00
+pace rhythm 5,875,0.00
+pace rhythm 5,880,0.00
+pace rhythm 5,885,0.00
+pace rhythm 5,890,0.00
+pace rhythm 5,895,0.00
+pace rhythm 5,900,0.00
+pace rhythm 5,905,0.00
+pace rhythm 5,910,0.00
+pace rhythm 5,915,0.00
+pace rhythm 5,920,0.00
+pace rhythm 5,925,0.00
+pace rhythm 5,930,0.00
+pace rhythm 5,935,0.00
+pace rhythm 5,940,0.00
+pace rhythm 5,945,0.00
+pace rhythm 5,950,0.00
+pace rhythm 5,955,0.00
+pace rhythm 5,960,0.00
+pace rhythm 5,965,0.00
+pace rhythm 5,970,0.00
+pace rhythm 5,975,0.00
+pace rhythm 5,980,0.00
+pace rhythm 5,985,0.00
+pace rhythm 5,990,0.00
+pace rhythm 5,995,0.00
+pace rhythm 5,1000,0.90
+pace rhythm 5,1005,0.90
+pace rhythm 5,1010,0.90
+pace rhythm 5,1015,0.90
+pace rhythm 5,1020,0.90
+pace rhythm 5,1025,0.90
+pace rhythm 5,1030,0.90
+pace rhythm 5,1035,0.90
+pace rhythm 5,1040,0.00
+pace rhythm 5,1045,0.00
+pace rhythm 5,1050,0.00
+pace rhythm 5,1055,0.00
+pace rhythm 5,1060,0.00
+pace rhythm 5,1065,0.00
+pace rhythm 5,1070,0.00
+pace rhythm 5,1075,0.00
+pace rhythm 5,1080,0.00
+pace rhythm 5,1085,0.00
+pace rhythm 5,1090,0.00
+pace rhythm 5,1095,0.00
+pace rhythm 5,1100,0.00
+pace rhythm 5,1105,0.00
+pace rhythm 5,1110,0.00
+pace rhythm 5,1115,0.00
+pace rhythm 5,1120,0.00
+pace rhythm 5,1125,0.00
+pace rhythm 5,1130,0.00
+pace rhythm 5,1135,0.00
+pace rhythm 5,1140,0.00
+pace rhythm 5,1145,0.00
+pace rhythm 5,1150,0.00
+pace rhythm 5,1155,0.00
+pace rhythm 5,1160,0.00
+pace rhythm 5,1165,0.00
+pace rhythm 5,1170,0.00
+pace rhythm 5,1175,0.00
+pace rhythm 5,1180,0.00
+pace rhythm 5,1185,0.00
+pace rhythm 5,1190,0.00
+pace rhythm 5,1195,0.00
+pace rhythm 5,1200,0.90
+pace rhythm 5,1205,0.90
+pace rhythm 5,1210,0.90
+pace rhythm 5,1215,0.90
+pace rhythm 5,1220,0.90
+pace rhythm 5,1225,0.90
+pace rhythm 5,1230,0.90
+pace rhythm 5,1235,0.90
+pace rhythm 5,1240,0.00
+pace rhythm 5,1245,0.00
+pace rhythm 5,1250,0.00
+pace rhythm 5,1255,0.00
+pace rhythm 5,1260,0.00
+pace rhythm 5,1265,0.00
+pace rhythm 5,1270,0.00
+pace rhythm 5,1275,0.00
+pace rhythm 5,1280,0.00
+pace rhythm 5,1285,0.00
+pace rhythm 5,1290,0.00
+pace rhythm 5,1295,0.00
+pace rhythm 5,1300,0.00
+pace rhythm 5,1305,0.00
+pace rhythm 5,1310,0.00
+pace rhythm 5,1315,0.00
+pace rhythm 5,1320,0.00
+pace rhythm 5,1325,0.00
+pace rhythm 5,1330,0.00
+pace rhythm 5,1335,0.00
+pace rhythm 5,1340,0.00
+pace rhythm 5,1345,0.00
+pace rhythm 5,1350,0.00
+pace rhythm 5,1355,0.00
+pace rhythm 5,1360,0.00
+pace rhythm 5,1365,0.00
+pace rhythm 5,1370,0.00
+pace rhythm 5,1375,0.00
+pace rhythm 5,1380,0.00
+pace rhythm 5,1385,0.00
+pace rhythm 5,1390,0.00
+pace rhythm 5,1395,0.00
+pace rhythm 5,1400,0.90
+pace rhythm 5,1405,0.90
+pace rhythm 5,1410,0.90
+pace rhythm 5,1415,0.90
+pace rhythm 5,1420,0.90
+pace rhythm 5,1425,0.90
+pace rhythm 5,1430,0.90
+pace rhythm 5,1435,0.90

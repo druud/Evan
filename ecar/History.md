@@ -1,0 +1,28 @@
+# History of ecar (technical decisions)
+
+Newest last. Labels like A10 mark options and decisions; `[A10]` marks where a label is introduced (some labels were introduced in unpublished project documents).
+
+## 2026
+- Concept: full battery-electric conversion of existing cars; engine, gearbox, driveshafts, fuel system and exhaust removed; four identical direct-drive outer-rotor motors, one in each wheel, on the car's own knuckles.
+- Vans studied first (Ford Transit Mk I, VW Transporter T3–T6); Transit dropped, Transporters parked. Cars chosen instead.
+- Motor peak torque capped at 800 Nm (3 s), 780 Nm (10 s), ~350 Nm continuous, 60 kW per wheel; 16" wheels with 225/60 R16 tyres.
+- Wheel unit: static centre (hollow spindle, spider, stator in 2 axial rows, segmented multi-3-phase windings, water-cooled, no rotary joints); rotating can with magnets and bolted inboard cover; static centre slides out on a guide fixture.
+- Air gap kept open by three layers: passive bearing arrangement, active gap correction through the segmented windings, mechanical stop ring.
+- Braking hierarchy: regeneration → 50 kW liquid-cooled brake resistor in the body → fail-safe winding short-circuit → friction brake. Friction brake moved from a ring on the inboard face into the stator bore.
+- First platform: Renault Grand Espace IV (2002–2015), max. 5 seats; second: Audi A6 Avant C7 quattro (2011–2018). Grand Espace III considered and dropped.
+- Battery 70 kWh gross (~63 usable); 95 kWh as later option. Working assumption: new modules with their own R100 certificate count for approval.
+- Thermal battery (PCM, ~55 °C) for cold climates; electric compressor turns the AC into a heat pump.
+- Test cars on bought Protean Pd18 motors with 225/50 R18 XL tyres.
+- Approval route: the Netherlands first, RDW individual approval.
+- Concept paper and cutaway drawing published (ecar, ecar/wheel-motor.svg).
+- From 28 Nov 2026 every option or decision gets a label (A01…ZZ99).
+- A05 brake heat check: an enclosed drum inside the motor would reach ~800–900 °C in a friction-only fade test. [A10] enclosed water-cooled disc brake chosen over [A09] the drum (cooled plates ~230 °C).
+- [A22] Reuse: keep the donor car's parts wherever they still do the job; buy missing parts cheaply (salvaged EV parts). Chosen: [A23] OEM brake hydraulics with an electric vacuum pump, [A24] OEM rims on the rotor, [A25] salvaged non-safety EV parts, [A26] salvaged battery modules (approval to confirm), [A27] base version without extras, [A28] 2-motor base version next to the 4-motor concept.
+- [A29] Conversion as a kit per model family that any general garage can install. Chosen: [A30] mobile HV technician for commissioning (pilot) → [A31] HV-qualified partner garages (series), [A32] exchange wheel units, [A33] battery packs always built centrally, [A34] pre-tested engine-bay power module, [A35] kit dossier per model family for approval.
+- [A20] No patents; everything published openly as prior art. [A36] Design rules to stay clear of third-party patents (see Plan.md, Openness). [A37] Licences: CC BY 4.0 (documents), CERN-OHL-P v2 (hardware), MIT (code).
+- Paper and cutaway updated to the disc brake, reuse, kit and open publication.
+- A44 viability study (range levers, e-axle versus in-wheel). Chosen: [A44] front e-axle + 2 rear in-wheel motors (Espace IV); two e-axles on the A6 quattro; [A45] front e-axle only as base version (replaces A28); [A46] four in-wheel motors dropped. Viability measures chosen: [A47] aero kit, [A48] low-rolling-resistance tyres, [A49] mass cuts, [A50] denser battery modules (~+20 % range together); [A51] geared/axial-flux alternatives in the rear motor tender; [A52] lighter, more aerodynamic donor cars as platform criterion (A6 saloon variant).
+- Rear wheel unit: ~400–500 Nm peak, ~40 kW, ≤ 20 kg target; front OEM brakes kept, A10 cassette rear-only. Plan, paper, cutaway and analyses updated.
+- Paper rewritten as a shared journey (inventor, AI tool, reader): new chapter on the path from four in-wheel motors to the current layout, with the failed and dropped ideas [A57]; four-motor concept and current layout compared side by side wherever there are numbers [A58].
+- Paper title broadened to "Evan: electrifying passenger cars using in-wheel motors and e-axles"; README and Plan updated to the journey paper.
+- A63 study of a hydrogen range extender (2nd-generation Hyundai NEXO fuel cell system). [A65] No hydrogen in Evan: few filling stations and stalled hydrogen car numbers in the Netherlands, a separate approval route (UN R134), and the battery space it would take; [A64] a later hydrogen option not chosen.
