@@ -64,8 +64,8 @@
 
 \title{\textbf{Clear glass by focused sound:\\ultrasound from the edges of a car windscreen}\\[4pt]\large A candidate system, the journey to it, and a test-rig design}
 \author{Evan project}
-\newcommand{\DraftNo}{58}% incremented per publication round
-\date{3 December 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
+\newcommand{\DraftNo}{59}% incremented per publication round
+\date{5 December 2026 (Draft~\DraftNo)\\[8ex] {\small\copyright\ 2026 Ruud H.G. van Tol and contributors. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
 
 \begin{document}
 \maketitle
@@ -92,7 +92,7 @@ We set out to answer three questions:
 \item How can we test this cheaply and convincingly?
 \end{enumerate}
 
-Section~\ref{sec:result} gives the answer first: the candidate system we arrived at, and what it does and does not reach. Sections~\ref{sec:water} to~\ref{sec:design} then retrace the journey that led to it, including the paths we left; section~\ref{sec:approval} covers the rules and section~\ref{sec:rig} a test rig to check it all. This paper is written as a journey that we take together. ``We'' are the inventor, who set the direction and made the decisions; an AI tool, which did most of the searching, calculating and drafting; and you, the reader, invited to check the numbers, find the mistakes and build on the result. It is a side study of the Evan project, which converts existing cars to electric drive; the windscreen problem is the same for any car. Options and decisions carry the project's labels (for example A79) so that they can be traced in its plan and history.
+Section~\ref{sec:result} gives the answer first: the candidate system we arrived at, and what it does and does not reach. Sections~\ref{sec:water} to~\ref{sec:design} then retrace the journey that led to it, including the paths we left; section~\ref{sec:approval} covers the rules and section~\ref{sec:rig} a test rig to check it all. This paper is written as a journey that we take together. ``We'' are the inventor, who set the direction and made the decisions; an AI tool, which did most of the searching, calculating and drafting; and you, the reader, invited to check the numbers, find the mistakes and build on the result. It is one of the Evan projects, next to the conversion of existing cars to electric drive; the windscreen problem is the same for any car. Options and decisions carry the project's labels (for example A79) so that they can be traced in its plan and history.
 
 %-------------------------------------------------------------
 \SecBreak
@@ -276,7 +276,7 @@ Its weaknesses are the openings for an alternative: wear and smearing, the unwip
 \SecBreak
 \Head{3.5}{\section{The candidates}\label{sec:candidates}}
 \Head{2.5}{\subsection{Coatings}}
-\FirstPar{Water-repellent coatings, such as silicone-polymer glass treatments~\cite{wprainx}, raise the contact angle and, more importantly, can lower the hysteresis. They cost almost nothing to apply and use no power, but they wear: wipers, car washes, sand and ice abrade them, so they need renewing. Superhydrophobic surfaces, with textured layers, would let even small drops roll off at low speed (Table~\ref{tab:surfaces}), but such layers tend to be fragile and may scatter light, which a windscreen cannot accept. A coating is therefore the base layer of any wiperless scheme rather than a solution by itself.}
+\FirstPar{Water-repellent coatings, such as silicone-polymer glass treatments~\cite{wprainx}, raise the contact angle and, more importantly, can lower the hysteresis. They cost almost nothing to apply and use no power, but they wear: wipers, car washes, sand and ice abrade them, so they need renewing. Superhydrophobic surfaces, with textured layers, would let even small drops roll off at low speed (Table~\ref{tab:surfaces}), but such layers tend to be fragile and may scatter light, which a windscreen cannot accept. A coating is therefore the base layer of any scheme that wipes less, rather than a solution by itself.}
 
 \Head{2.5}{\subsection{The car's airflow and air blades}}
 \FirstPar{At speed the flow over the windscreen does work for free (Figure~\ref{fig:shedding}). It pushes drops upwards and over the roof, but only above some 50--90\unit{km/h} for millimetre drops, and it does nothing at a standstill. An air blade, a thin jet blown up the glass from a slot at its base, extends this to low speeds. A slot 1.2\unit{m} long and 1\unit{mm} wide at 40--60\unit{m/s} needs 50--70\unit{l/s} of air and about 50--160\unit{W} of air power (perhaps two to three times that at the fan). That is affordable, but the jet slows and spreads within some tens of centimetres, so a tall windscreen may need a second slot, and the hiss of the jet will be heard inside.}
@@ -434,7 +434,7 @@ Heating & ice and mist & hundreds of W & cannot clear rain \\
 \item \textbf{The car's own wiper and washer}, unchanged (B59), kept for dirt, insects, snow and the approval rules, and used far less often, so that the blade lasts longer and the car is quieter; it passes under the bottom row of speakers (section~\ref{sec:partner}).
 \end{enumerate}
 
-Even if the wiper stays, the combination has value: fewer wipes, a clearer view in the corners, cleaner sensor windows and a quieter car. A wiperless car is the end of that road, not its start.
+With the wiper staying, the combination has value: fewer wipes, a clearer view in the corners, cleaner sensor windows and a quieter car. A wiperless car was where this study started; it is no longer the goal.
 
 %-------------------------------------------------------------
 \SecBreak
@@ -858,7 +858,7 @@ Laminate & loss factor 0.05--0.2 & \ref{sec:design} \\
 \item \textbf{Focused-array level}: with 66 speakers of 7 by 7 elements the field model reaches 165\unit{dB} at rated drive, non-linear loss included, counting the reflection from the glass; that unpins drops of about 1.2 to 1.7\unit{mm} and more with steady sound on our assumed coating, 1.0 to 1.6\unit{mm} with bursts. A 1\unit{mm} drop needs 2 to 8\unit{dB} more with steady sound, up to 6\unit{dB} with bursts of a single focus and about 2 to 8\unit{dB} with four foci in turn: from a coating of low hysteresis, a superhydrophobic surface, a higher frequency, a standing wave, or more and stronger elements; the rig measures the real loss, the reflection and the force.
 \item \textbf{Glass and bonds}: long-term vibration of a laminated, bonded safety part; the windscreen is also a structural part of many car bodies.
 \item \textbf{Dirt, snow and ice}: probably beyond the new methods; a wiper or washer stays.
-\item \textbf{Rules}: the EU originals of Annex~III and Article~39, the implementing acts of Regulation (EU) 2019/2144 and UN Regulation No~43 are still to be read; a wiperless car needs new performance-based rules.
+\item \textbf{Rules}: the EU originals of Annex~III and Article~39, the implementing acts of Regulation (EU) 2019/2144 and UN Regulation No~43 are still to be read; a wiperless car, the study's first goal, would need new performance-based rules.
 \item \textbf{Prior art and patents}: ultrasonic and surface-wave windscreen clearing is patented (for example~\cite{echo1,echo2,echo3}); designs must be checked against claims in force.
 \item \textbf{Sources}: several references below were seen only through search summaries and still have to be read.
 \end{enumerate}
