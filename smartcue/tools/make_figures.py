@@ -12,6 +12,8 @@ import make_stroke as st
 import make_haptics as hp
 import make_geometry as ge
 import make_cost as co
+import make_insole as ins
+import make_scan as sc
 
 OI = {"orange": "#E69F00", "sky": "#56B4E9", "green": "#009E73", "yellow": "#F0E442",
       "blue": "#0072B2", "red": "#D55E00", "purple": "#CC79A7", "black": "#000000"}
@@ -80,43 +82,41 @@ def cutaways():
                         os.path.join(FIG, svg + ".svg")], check=True)
         print("wrote fig/%s.pdf" % svg)
 
-class Quiet:
+class Quiet:                        # nominal stroke: middle of every range, no noise
     def uniform(self, a, z):
-        return 0.0
+        return (a + z) / 2
 
     def normal(self, a, z, n):
         return np.zeros(n)
 
-def true_accel(fault, size=None):   # axial acceleration without noise, bias, tilt or clipping
-    full = st.FULL_G
-    st.FULL_G = 1e6
-    f_ax, _, _, g_yaw, tr = st.synth(fault, 3, Quiet(), size)
-    st.FULL_G = full
-    return f_ax + st.G * np.sin(np.radians(tr["pitch"])), g_yaw
+def true_accel(fault, size=None):   # axial acceleration and yaw without noise, bias, tilt or clipping
+    *_, tr = st.synth(fault, 3, Quiet(), size)
+    return tr["acc"], tr["yaw"]
 
 def stroke():
     fig, axs = plt.subplots(3, 1, figsize=(7.2, 4.8), sharex=True)
     for fault, colour, ls, name in (("good", OI["blue"], "-", "good stroke"),
                                     ("decelerate", OI["red"], "--", "slowing before the ball")):
-        a, g_yaw = true_accel(fault)
+        a, yaw = true_accel(fault)
         t = np.arange(len(a)) * st.DT
         clip = st.FULL_G * st.G
         axs[0].plot(t, np.clip(a, -clip, clip), color=colour, ls=ls, lw=0.8, label=name)
         axs[1].plot(t, np.cumsum(a) * st.DT, color=colour, ls=ls, lw=0.8, label=name)
-        axs[2].plot(t, np.cumsum(g_yaw) * st.DT, color=colour, ls=ls, lw=0.8, label=name)
-    _, g_yaw = true_accel("wobble")
-    t = np.arange(len(g_yaw)) * st.DT
-    axs[2].plot(t, np.cumsum(g_yaw) * st.DT, color=OI["orange"], ls=":", lw=1.2,
-                label="sideways, 0.3 deg")
+        axs[2].plot(t, yaw, color=colour, ls=ls, lw=0.8, label=name)
+    for fault, colour, ls, name in (("wobble", OI["orange"], ":", "sideways in the delivery"),
+                                    ("off line", OI["purple"], "-.", "off the line in the backswing")):
+        _, yaw = true_accel(fault)
+        t = np.arange(len(yaw)) * st.DT
+        axs[2].plot(t, yaw, color=colour, ls=ls, lw=1.2, label=name)
     axs[2].axhline(st.YAW_MAX, color="grey", lw=0.6)
-    axs[2].text(0.05, st.YAW_MAX + 0.015, "threshold 0.1 deg", fontsize=7)
+    axs[2].text(4.45, st.YAW_MAX + 0.015, "threshold 0.1 deg", fontsize=7)
     a, _ = true_accel("good")
     t_imp = np.argmin(a) * st.DT
     edges = [0.0, st.T_ADDR]
     edges.append(edges[-1] + st.FEATHER_N / st.FEATHER_F)
     edges.append(edges[-1] + st.T_STILL)
-    edges.append(edges[-1] + st.T_BACK)
-    edges.append(edges[-1] + st.T_PAUSE)
+    edges.append(edges[-1] + np.mean(st.T_BACK))
+    edges.append(edges[-1] + np.mean(st.T_PAUSE))
     edges += [t_imp, t_imp + 0.9]
     names = ["address", "feathering", "", "backswing", "pause", "delivery", "follow-through"]
     for ax in axs:
@@ -140,25 +140,18 @@ def sweep():
     seeds = 4
     fig, axs = plt.subplots(2, 3, figsize=(7.2, 4.0))
     for ax, (fault, (sizes, unit, thr, good)) in zip(axs.flat, st.SWEEP.items()):
-        rates = {}
-        for z in sizes:
-            got = []
-            for level in st.LEVELS:
-                for seed in range(seeds):
-                    r, _ = st.run_case(fault, level, seed, float(z))
-                    got.append(r["pace"] if "pace" == fault else fault in r["faults"])
-            rates[float(z)] = got
+        rates = st.sweep_rates(fault, sizes, seeds)
         zs = list(rates)
         if "pace" == fault:
             for name, colour, mk in (("soft", OI["sky"], "o"), ("hard", OI["red"], "s")):
-                ax.plot(zs, [100 * np.mean([name == g for g in rates[z]]) for z in zs],
-                        color=colour, marker=mk, ms=2.5, lw=0.8, label=name)
-            ax.axvline(0.85, color="grey", lw=0.6)
-            ax.axvline(1.15, color="grey", lw=0.6)
+                ax.plot(zs, [100 * np.mean([name == g for g in rates[z] if "-" != g]) for z in zs],
+                        color=colour, marker=mk, ms=1.5, lw=0.8, label=name)
+            ax.axvline(st.PACE_BAND[0], color="grey", lw=0.6)
+            ax.axvline(st.PACE_BAND[1], color="grey", lw=0.6)
             ax.legend(fontsize=7)
         else:
             ax.plot(zs, [100 * np.mean(rates[z]) for z in zs], color=OI["blue"], marker="o",
-                    ms=2.5, lw=0.8)
+                    ms=1.5, lw=0.8)
             ax.axvline(thr, color="grey", lw=0.6)
         ax.axvline(good, color=OI["green"], lw=0.8, ls="--")
         ax.set_title(fault)
@@ -192,11 +185,11 @@ def haptics():
     save(fig, "haptics.pdf")
 
 def pace():
-    levels, ratio = b.pace(b.plain()[0])
+    levels, ratio = b.pace(b.smartcue()[1][0])
     ks = list(levels)
     fig, ax = plt.subplots(figsize=(4.6, 2.6))
     ax.plot(ks, [levels[k][2] for k in ks], color=OI["blue"], marker="o",
-            label="cue at impact m/s")
+            label="cue at impact m/s, band \"right\"")
     ax.plot(ks, [levels[k][1] for k in ks], color=OI["green"], marker="s",
             label="cue ball m/s")
     ax2 = ax.twinx()
@@ -204,12 +197,15 @@ def pace():
              label="backswing mm")
     ax.set_xlabel("pace level")
     ax.set_ylabel("m/s")
-    ax.set_ylim(0, 6.5)
+    ax.set_ylim(0, 3.6)
+    ax2.set_ylim(0, 360)
     ax2.set_ylabel("backswing mm")
     for k in ks:
-        d = levels[k][0]
-        ax.text(k, levels[k][1] + 0.25, "power" if d is None else "%.1f m" % d, fontsize=7,
-                ha="center")
+        ax.fill_between([k - 0.12, k + 0.12], levels[k][2] * b.PACE_BAND[0],
+                        levels[k][2] * b.PACE_BAND[1], color=OI["blue"], alpha=0.18, lw=0)
+        ax.text(k + 0.14, levels[k][2] * b.PACE_BAND[0] - 0.05,
+                "%.0f m" % levels[k][0] + ("+" if b.N_LEVELS == k else ""), fontsize=7,
+                ha="left", va="top", color=TEXT_DARK["green"])
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, fontsize=7, loc="upper left")
@@ -268,7 +264,7 @@ def geometry():
     save(fig, "geometry.pdf")
 
 def battery_cost():
-    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.8))
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 0.9 + 0.2 * max(len(b.VARIANTS), len(co.BOM))))
     names = list(b.VARIANTS)
     y = np.arange(len(names))
     for k, (mode, colour, hatch) in enumerate((("Learn", OI["blue"], ""),
@@ -319,6 +315,118 @@ def club():
             "In the rack the cues charge and sync over Wi-Fi.", fontsize=7, va="center")
     save(fig, "club.pdf")
 
+def insole():
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1, 1.5]})
+    a = axs[0]
+    a.set_aspect("equal")
+    a.axis("off")
+    t = np.linspace(0, 2 * np.pi, 200)
+    a.fill(0.42 * np.cos(t) * (1 + 0.15 * np.sin(t)), 1.35 * np.sin(t), fc="#eeeeee", ec="black",
+           lw=0.6)
+    zones = [("heel", 0.0, -0.95, -0.95), ("ball, inner", 0.17, 0.55, 0.62),
+             ("ball, outer", -0.2, 0.42, 0.3), ("toe", 0.14, 1.05, 1.1)]   # medial side right
+    for name, x, y, ly in zones:
+        a.add_patch(Circle((x, y), 0.12, fc=OI["orange"], ec="black", lw=0.5))
+        a.text(0.62, ly, name, fontsize=7, va="center")
+        a.plot([x + 0.12, 0.6], [y, ly], color="grey", lw=0.4)
+    a.add_patch(Rectangle((0.08, -0.15), 0.2, 0.2, fc=OI["red"], ec="black", lw=0.5))
+    a.text(0.62, -0.05, "LRA under the arch", fontsize=7, va="center", color=TEXT_DARK["red"])
+    a.plot([0.28, 0.6], [-0.05, -0.05], color="grey", lw=0.4)
+    a.add_patch(Rectangle((-0.58, -1.45), 0.25, 0.35, fc=OI["yellow"], ec="black", lw=0.5))
+    a.text(-0.6, -1.52, "pod, outside of the heel counter", fontsize=7, va="top")
+    a.set_xlim(-0.65, 2.0)
+    a.set_ylim(-1.8, 1.5)
+    a.set_title("(a) left insole, from above")
+    a = axs[1]
+    rises = np.linspace(0.0, 0.2, 50)
+    fast = [100 * ins.COVER * ins.load_change(r, ins.RISE_T[0], ins.COM_SHARE[1]) for r in rises]
+    slow = [100 * ins.COVER * ins.load_change(r, ins.RISE_T[1], ins.COM_SHARE[0]) for r in rises]
+    a.fill_between(100 * rises, slow, fast, color=OI["blue"], alpha=0.3, lw=0,
+                   label="change on the four zones")
+    a.plot(100 * rises, fast, color=OI["blue"], lw=0.8)
+    a.plot(100 * rises, slow, color=OI["blue"], lw=0.8)
+    noise = 100 * ins.NOISE * ins.FS_ZONE * np.sqrt(2 * len(ins.ZONES)) / (ins.M_BODY * ins.G) \
+        / np.sqrt(ins.WIN_N)
+    a.axhspan(0, noise, color=OI["sky"], alpha=0.35, lw=0, label="noise, 1 sigma")
+    a.axhline(100 * ins.STAY_MAX, color="grey", lw=0.8)
+    a.text(1, 100 * ins.STAY_MAX + 0.4, "threshold %.1f %%" % (100 * ins.STAY_MAX), fontsize=7)
+    a.set_xlabel("head rises, cm, in %.1f-%.1f s" % ins.RISE_T)
+    a.set_ylabel("% of body weight")
+    a.set_title("(b) getting up on the shot")
+    a.legend(fontsize=7, loc="upper left")
+    a.grid(alpha=0.3)
+    fig.tight_layout()
+    save(fig, "insole.pdf")
+
+def places():
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    a = axs[0]
+    a.set_aspect("equal")
+    a.axis("off")
+    a.add_patch(Circle((0, 0), 1.0, fc="#eeeeee", ec="black", lw=0.6))
+    a.add_patch(Circle((0, 0), 16 / 28, fc="white", ec="black", lw=0.5))
+    a.text(0, 0, "bore:\nboard,\nrear and\nfront LRA", fontsize=6.5, ha="center", va="center")
+    for name, ang in (("top", 90), ("right", 0), ("bottom", 270), ("left", 180)):
+        th = np.radians(np.linspace(ang - 22, ang + 22, 30))
+        a.fill(np.concatenate([1.0 * np.cos(th), 1.12 * np.cos(th[::-1])]),
+               np.concatenate([1.0 * np.sin(th), 1.12 * np.sin(th[::-1])]),
+               fc=OI["orange"], ec="black", lw=0.5)
+        r = 1.32
+        a.text(r * np.cos(np.radians(ang)), r * np.sin(np.radians(ang)), name, fontsize=7.5,
+               ha="center", va="center")
+    th = np.radians(np.linspace(60, 30, 20))
+    a.annotate("", xy=(1.55 * np.cos(th[-1]), 1.55 * np.sin(th[-1])),
+               xytext=(1.55 * np.cos(th[0]), 1.55 * np.sin(th[0])),
+               arrowprops=dict(arrowstyle="->", color=TEXT_DARK["blue"], lw=0.9,
+                               connectionstyle="arc3,rad=-0.3"))
+    a.text(1.25, 1.35, "roll: around", fontsize=7, color=TEXT_DARK["blue"])
+    a.text(0, -1.75, "piezo patches under the sleeve", fontsize=7, ha="center",
+           color=TEXT_DARK["orange"])
+    a.set_xlim(-1.9, 2.1)
+    a.set_ylim(-1.95, 1.75)
+    a.set_title("(a) butt, seen from its end")
+    a = axs[1]
+    a.set_aspect("equal")
+    a.axis("off")
+    t = np.linspace(0, 2 * np.pi, 200)
+    a.fill(0.42 * np.cos(t) * (1 + 0.15 * np.sin(t)), 1.35 * np.sin(t), fc="#eeeeee", ec="black",
+           lw=0.6)
+    spots = [("big toe", 0.2, 1.08, 1.25), ("toes 2-4", -0.05, 1.12, 0.95),
+             ("little toe", -0.27, 0.95, 0.65), ("arch, LRA", 0.18, -0.05, 0.0),
+             ("heel", 0.0, -1.05, -0.75)]   # left foot, medial side right
+    for name, x, y, ly in spots:
+        a.add_patch(Circle((x, y), 0.1, fc=OI["red"], ec="black", lw=0.5))
+        a.text(0.65, ly, name, fontsize=7, va="center", color=TEXT_DARK["red"])
+        a.plot([x + 0.1, 0.63], [y, ly], color="grey", lw=0.4)
+    a.add_patch(Rectangle((-0.2, -0.85), 0.4, 0.45, fc=OI["yellow"], ec="black", lw=0.5))
+    a.text(0.65, -1.2, "heel shell: battery, board\n(inlay sole, B205)", fontsize=7, va="center")
+    a.plot([0.2, 0.63], [-0.62, -1.15], color="grey", lw=0.4)
+    a.set_xlim(-0.65, 2.3)
+    a.set_ylim(-1.6, 1.5)
+    a.set_title("(b) left foot, five places")
+    fig.tight_layout()
+    save(fig, "places.pdf")
+
+def scan():
+    r = np.linspace(15, 250, 200)
+    fig, ax = plt.subplots(figsize=(5.6, 2.9))
+    styles = [(OI["red"], "-"), (OI["blue"], "--"), (OI["green"], ":")]
+    for (name, (d, t)), (c, ls) in zip(sc.MAGNETS.items(), styles):
+        m = sc.moment(d, t)
+        ax.plot(r, [sc.field(m, x) for x in r], color=c, ls=ls, label=name)
+    ax.axhline(sc.EARTH, color="grey", lw=0.8)
+    ax.text(160, sc.EARTH * 1.15, "Earth's field", fontsize=7)
+    ax.axhline(sc.DETECT, color="black", lw=0.8, ls="-.")
+    ax.text(160, sc.DETECT * 1.15, "a find (10 x noise)", fontsize=7)
+    ax.axvspan(sc.R_CUE + sc.GAP[0], sc.R_CUE + sc.GAP[1], color=OI["yellow"], alpha=0.5, lw=0)
+    ax.text(sc.R_CUE + sc.GAP[1] + 2, 3000, "phone on\nthe butt", fontsize=7, va="top")
+    ax.set_yscale("log")
+    ax.set_xlabel("distance from the magnet, mm")
+    ax.set_ylabel("field, uT")
+    ax.legend(fontsize=7, loc="lower left")
+    ax.grid(alpha=0.3, which="both")
+    save(fig, "scan.pdf")
+
 def main():
     os.makedirs(FIG, exist_ok=True)
     designs()
@@ -331,6 +439,9 @@ def main():
     geometry()
     battery_cost()
     club()
+    insole()
+    places()
+    scan()
 
 if "__main__" == __name__:
     main()

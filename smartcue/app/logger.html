@@ -1,0 +1,354 @@
+<!doctype html>
+<!-- SmartCue logger (B197): Web Bluetooth page for the prototype firmware (../firmware/README.md).
+     Connects to the cue, shows events and results, plots each stroke window, saves one CSV per
+     stroke with the coach's note, sends settings, runs the T2 front-or-rear blind test.
+     Chrome or Edge on desktop or Android; opened from a file or over https. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartCue Logger</title>
+<style>
+:root { --bg: #fafafa; --fg: #1d1d1f; --mut: #6e6e73; --card: #fff; --line: #d2d2d7;
+        --ax: #0072b2; --up: #e69f00; --yaw: #009e73; --mark: #d55e00; --acc: #0072b2; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161618; --fg: #f2f2f2; --mut: #9a9aa0; --card: #222226; --line: #3a3a40;
+          --ax: #56b4e9; --up: #f0c040; --yaw: #3cc49a; --mark: #ff8a4c; --acc: #56b4e9; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+       font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 12px; }
+h1 { font-size: 20px; margin: 0; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, select, input { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+                        border-radius: 7px; padding: 6px 10px; }
+button { cursor: pointer; }
+button.on { background: var(--acc); color: #fff; border-color: var(--acc); }
+button:disabled { opacity: .45; cursor: default; }
+input[type=number] { width: 5.5em; }
+input[type=text] { flex: 1; min-width: 10em; }
+.mut { color: var(--mut); }
+#status { font-weight: 600; }
+#log { height: 140px; overflow: auto; font: 12px/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap;
+       background: var(--bg); border-radius: 6px; padding: 6px; margin: 0; }
+canvas { width: 100%; height: 300px; display: block; }
+.legend span { margin-right: 14px; font-size: 13px; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; }
+#result { font-weight: 600; }
+.big { font-size: 22px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SmartCue Logger</h1>
+
+  <section>
+    <div class="row">
+      <button id="connect">Connect</button>
+      <span id="status" class="mut">Not connected</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <div class="row">
+      <label>Level <select id="level"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      <label>Pause (s) <input id="pause" type="number" min="0.2" max="1" step="0.05" value="0.30"></label>
+      <button id="apply">Apply</button>
+      <button id="relaxed">Teach relaxed hold</button>
+      <button id="tight">Teach tight hold</button>
+      <button id="learn">Learn</button>
+      <button id="silent">Silent</button>
+    </div>
+    <p id="settings" class="mut" style="margin:8px 0 0">-</p>
+  </section>
+
+  <section>
+    <h2>Stroke <span id="sid" class="mut"></span></h2>
+    <p id="result" style="margin:0 0 6px">-</p>
+    <canvas id="plot"></canvas>
+    <div class="legend mut"><span><i style="background:var(--ax)"></i>axial (m/s&sup2;)</span><span><i style="background:var(--up)"></i>up &minus; g (m/s&sup2;)</span><span><i style="background:var(--yaw)"></i>yaw rate (deg/s)</span><span><i style="background:var(--mark)"></i>impact</span></div>
+    <div class="row" style="margin-top:8px">
+      <span class="mut">Coach:</span>
+      <span id="notes"></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="mut">Shot:</span>
+      <button data-shot="pot">Pot</button><button data-shot="miss">Miss</button>
+      <input id="note" type="text" placeholder="Note">
+      <button id="save" disabled>Save CSV</button>
+      <button id="resend" disabled>Resend</button>
+      <label class="mut"><input id="autosave" type="checkbox"> save each stroke on its next one</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>T2 front or rear (blind)</h2>
+    <div class="row">
+      <label>Player <input id="player" type="text" placeholder="Id" style="flex:0;min-width:6em;width:8em"></label>
+      <label>Trials <input id="trials" type="number" min="4" max="100" value="40"></label>
+      <button id="t2start">Start</button>
+      <button id="t2play" disabled>Play</button>
+      <button id="t2front" class="big" disabled>Front</button>
+      <button id="t2rear" class="big" disabled>Rear</button>
+      <span id="t2status" class="mut">-</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Events</h2>
+    <div class="row" style="margin-bottom:8px">
+      <input id="cmd" type="text" placeholder="Command, e.g. play deliver">
+      <button id="send">Send</button>
+    </div>
+    <pre id="log"></pre>
+  </section>
+</main>
+
+<script>
+"use strict";
+const SVC = "5c0e0001-6a1e-4b8e-9d3c-2f5a6b7c8d90";
+const EVT = "5c0e0002-6a1e-4b8e-9d3c-2f5a6b7c8d90";
+const WIN = "5c0e0003-6a1e-4b8e-9d3c-2f5a6b7c8d90";
+const CMD = "5c0e0004-6a1e-4b8e-9d3c-2f5a6b7c8d90";
+const NOTES = ["good", "wobble", "no pause", "decelerate", "raised", "short follow", "soft", "hard"];
+const T2_SIDE = { front: "pace soft", rear: "pace hard" };   // one-sided patterns of the two-coin set
+const $ = id => document.getElementById(id);
+
+let dev = null, cmdChar = null;
+let result = null;           // last result line, parsed
+let stroke = null;           // {id, n, fs, level, acc_lsb, gyr_lsb, buf, got, done, result, notes, shot}
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+function log(s) {
+  const el = $("log");
+  el.textContent += new Date().toLocaleTimeString() + "  " + s + "\n";
+  el.scrollTop = el.scrollHeight;
+}
+
+function parseLine(s) {      // "word k=v k=v" -> {_: word, k: v}
+  const out = { _: s.split(" ")[0] };
+  for (const m of s.matchAll(/(\w+)=(\S+)/g)) out[m[1]] = isNaN(+m[2]) ? m[2] : +m[2];
+  return out;
+}
+
+async function send(s) {
+  if (!cmdChar) return;
+  await cmdChar.writeValueWithResponse(enc.encode(s));
+  log("> " + s);
+}
+
+async function connect() {
+  try {
+    dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }] });
+    dev.addEventListener("gattserverdisconnected", () => {
+      $("status").textContent = "Disconnected"; cmdChar = null; $("connect").disabled = false;
+    });
+    const srv = await dev.gatt.connect();
+    const svc = await srv.getPrimaryService(SVC);
+    const evt = await svc.getCharacteristic(EVT);
+    const win = await svc.getCharacteristic(WIN);
+    cmdChar = await svc.getCharacteristic(CMD);
+    evt.addEventListener("characteristicvaluechanged", e => onEvent(dec.decode(e.target.value)));
+    win.addEventListener("characteristicvaluechanged", e => onChunk(e.target.value));
+    await evt.startNotifications();
+    await win.startNotifications();
+    $("status").textContent = "Connected to " + (dev.name || "SmartCue");
+    $("connect").disabled = true;
+    await send("settings");
+  } catch (err) {
+    $("status").textContent = "Error: " + err.message;
+  }
+}
+
+function onEvent(s) {
+  log(s);
+  const p = parseLine(s);
+  if ("settings" === p._) {
+    $("settings").textContent = s.slice(9);
+    $("level").value = p.level; $("pause").value = p.pause.toFixed(2);
+    $("learn").classList.toggle("on", "learn" === p.mode);
+    $("silent").classList.toggle("on", "silent" === p.mode);
+  } else if ("result" === p._) {
+    result = p;
+  } else if ("stroke" === p._) {
+    if (stroke && stroke.done && !stroke.saved && $("autosave").checked) save();
+    stroke = { ...p, buf: new Uint8Array(p.n * 12), got: 0, done: false, saved: false,
+               result: result && result.id === p.id ? result : null, notes: new Set(), shot: "" };
+    result = null;
+    $("note").value = "";
+    showStroke();
+  } else if ("sent" === p._ && stroke) {
+    stroke.done = stroke.got >= stroke.buf.length;
+    if (!stroke.done) log("window incomplete: " + stroke.got + " of " + stroke.buf.length + " bytes");
+    showStroke();
+  }
+}
+
+function onChunk(v) {
+  if (!stroke) return;
+  const off = v.getUint32(0, true);
+  const data = new Uint8Array(v.buffer, v.byteOffset + 4, v.byteLength - 4);
+  if (0 === off) stroke.got = 0;
+  if (off + data.length > stroke.buf.length) return;
+  stroke.buf.set(data, off);
+  if (off === stroke.got) stroke.got += data.length;
+}
+
+function series() {          // SI series from the raw window
+  const n = stroke.n, dv = new DataView(stroke.buf.buffer);
+  const raw = k => i => dv.getInt16(12 * i + 2 * k, true);
+  const out = { t: new Float32Array(n), acc: [0, 1, 2].map(() => new Float32Array(n)),
+                gyr: [0, 1, 2].map(() => new Float32Array(n)) };
+  for (let i = 0; i < n; i++) {
+    out.t[i] = i / stroke.fs;
+    for (let k = 0; k < 3; k++) {
+      out.acc[k][i] = raw(k)(i) * stroke.acc_lsb;
+      out.gyr[k][i] = raw(3 + k)(i) * stroke.gyr_lsb;
+    }
+  }
+  return out;
+}
+
+function showStroke() {
+  $("sid").textContent = stroke ? "#" + stroke.id + (stroke.done ? "" : " (receiving)") : "";
+  const r = stroke && stroke.result;
+  $("result").textContent = !stroke ? "-" : !r ? "No impact found"
+    : `${r.top}, pace ${r.pace}: ${r.v.toFixed(2)} m/s, pause ${r.pause.toFixed(2)} s, ` +
+      `follow ${(100 * r.follow).toFixed(0)} cm, butt ${r.pitch.toFixed(1)} deg, yaw ${r.yaw.toFixed(3)} deg`;
+  $("save").disabled = !(stroke && stroke.done);
+  $("resend").disabled = !stroke;
+  renderNotes();
+  draw();
+}
+
+function renderNotes() {
+  const box = $("notes");
+  box.innerHTML = "";
+  for (const n of NOTES) {
+    const b = document.createElement("button");
+    b.textContent = n;
+    b.className = stroke && stroke.notes.has(n) ? "on" : "";
+    b.disabled = !stroke;
+    b.onclick = () => { stroke.notes.has(n) ? stroke.notes.delete(n) : stroke.notes.add(n); renderNotes(); };
+    box.appendChild(b);
+  }
+  for (const b of document.querySelectorAll("[data-shot]")) {
+    b.className = stroke && stroke.shot === b.dataset.shot ? "on" : "";
+    b.disabled = !stroke;
+  }
+}
+
+function draw() {
+  const cv = $("plot"), dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext("2d");
+  g.scale(dpr, dpr);
+  g.clearRect(0, 0, w, h);
+  if (!stroke || !stroke.done) return;
+  const css = getComputedStyle(document.documentElement);
+  const col = k => css.getPropertyValue(k).trim();
+  const s = series(), n = stroke.n;
+  const ax = s.acc[0], up = s.acc[2].map(x => x - 9.81), yaw = s.gyr[2];
+  const pad = 34, lim = 5;                // m/s^2 and deg/s shown, larger values clipped
+  const X = i => pad + (w - pad - 6) * i / (n - 1), Y = v => h / 2 - (h / 2 - 8) * Math.max(-1, Math.min(1, v / lim));
+  g.strokeStyle = col("--line"); g.fillStyle = col("--mut"); g.font = "11px system-ui"; g.lineWidth = 1;
+  for (const v of [-lim, 0, lim]) { g.beginPath(); g.moveTo(pad, Y(v)); g.lineTo(w - 6, Y(v)); g.stroke(); g.fillText(v, 4, Y(v) + 4); }
+  for (let t = 0; t <= n / stroke.fs; t += 1) g.fillText(t + " s", X(t * stroke.fs) - 6, h - 2);
+  const step = Math.max(1, Math.floor(n / (2 * w)));
+  for (const [y, c] of [[up, "--up"], [yaw, "--yaw"], [ax, "--ax"]]) {
+    g.strokeStyle = col(c); g.lineWidth = 1.2; g.beginPath();
+    for (let i = 0; i < n; i += step) { const px = X(i), py = Y(y[i]); i ? g.lineTo(px, py) : g.moveTo(px, py); }
+    g.stroke();
+  }
+  if (stroke.result && stroke.result.impact >= 0) {
+    g.strokeStyle = col("--mark"); g.setLineDash([4, 3]); g.beginPath();
+    g.moveTo(X(stroke.result.impact), 0); g.lineTo(X(stroke.result.impact), h); g.stroke(); g.setLineDash([]);
+  }
+}
+
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function stamp() {
+  const d = new Date(), z = x => String(x).padStart(2, "0");
+  return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`;
+}
+
+function save() {
+  if (!stroke || !stroke.done) return;
+  const s = series(), r = stroke.result, lines = [];
+  lines.push(`# SmartCue stroke ${stroke.id}, level ${stroke.level}, fs ${stroke.fs} Hz`);
+  lines.push(`# result: ${r ? Object.entries(r).filter(([k]) => "_" !== k).map(([k, v]) => k + "=" + v).join(" ") : "none"}`);
+  lines.push(`# coach: ${[...stroke.notes].join(", ") || "-"}; shot: ${stroke.shot || "-"}; note: ${$("note").value.replace(/[\r\n]/g, " ")}`);
+  lines.push("t_s,acc_x,acc_y,acc_z,gyr_x,gyr_y,gyr_z");
+  for (let i = 0; i < stroke.n; i++)
+    lines.push([s.t[i].toFixed(6), ...s.acc.map(a => a[i].toFixed(4)), ...s.gyr.map(a => a[i].toFixed(3))].join(","));
+  download(`stroke_${stamp()}_${stroke.id}.csv`, lines.join("\n") + "\n");
+  stroke.saved = true;
+}
+
+// T2: random front or rear, the player answers without seeing the screen; the coach presses
+let t2 = null;               // {player, n, trials: [{side, answer}], cur}
+function t2Status() {
+  if (!t2) { $("t2status").textContent = "-"; return; }
+  const done = t2.trials.filter(x => x.answer).length, right = t2.trials.filter(x => x.answer === x.side).length;
+  $("t2status").textContent = `${done} of ${t2.n}, ${right} right` + (done === t2.n ? ` (${(100 * right / t2.n).toFixed(0)} %, pass at 90 %)` : "");
+}
+async function t2Play() {
+  const cur = t2.trials.find(x => !x.answer);
+  if (!cur) return;
+  await send("play " + T2_SIDE[cur.side]);
+  $("t2front").disabled = $("t2rear").disabled = false;
+}
+function t2Answer(a) {
+  const cur = t2.trials.find(x => !x.answer);
+  if (!cur) return;
+  cur.answer = a;
+  $("t2front").disabled = $("t2rear").disabled = true;
+  t2Status();
+  if (t2.trials.every(x => x.answer)) {
+    $("t2play").disabled = true;
+    const rows = ["trial,side,answer,right"].concat(t2.trials.map((x, i) => `${i + 1},${x.side},${x.answer},${+(x.side === x.answer)}`));
+    download(`t2_${t2.player || "player"}_${stamp()}.csv`, `# T2 front or rear, player ${t2.player || "-"}\n` + rows.join("\n") + "\n");
+  }
+}
+
+$("connect").onclick = connect;
+$("apply").onclick = async () => { await send("level " + $("level").value); await send("pause " + (+$("pause").value).toFixed(2)); };
+$("relaxed").onclick = () => send("teach relaxed");
+$("tight").onclick = () => send("teach tight");
+$("learn").onclick = () => send("mode learn");
+$("silent").onclick = () => send("mode silent");
+$("send").onclick = () => { const v = $("cmd").value.trim(); if (v) send(v); };
+$("cmd").onkeydown = e => { if ("Enter" === e.key) $("send").click(); };
+$("save").onclick = save;
+$("resend").onclick = () => send("send");
+for (const b of document.querySelectorAll("[data-shot]"))
+  b.onclick = () => { stroke.shot = stroke.shot === b.dataset.shot ? "" : b.dataset.shot; renderNotes(); };
+$("t2start").onclick = () => {
+  const n = Math.max(4, Math.min(100, +$("trials").value | 0));
+  t2 = { player: $("player").value.trim(), n,
+         trials: Array.from({ length: n }, () => ({ side: Math.random() < 0.5 ? "front" : "rear", answer: "" })) };
+  $("t2play").disabled = false;
+  $("t2front").disabled = $("t2rear").disabled = true;
+  t2Status();
+};
+$("t2play").onclick = t2Play;
+$("t2front").onclick = () => t2Answer("front");
+$("t2rear").onclick = () => t2Answer("rear");
+window.addEventListener("resize", draw);
+if (!navigator.bluetooth) $("status").textContent = "This browser has no Web Bluetooth: use Chrome or Edge";
+renderNotes();
+</script>
+</body>
+</html>

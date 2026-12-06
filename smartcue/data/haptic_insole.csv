@@ -1,0 +1,367 @@
+pattern,t_ms,left,right
+stance set,0,0.70,0.70
+stance set,5,0.70,0.70
+stance set,10,0.70,0.70
+stance set,15,0.70,0.70
+stance set,20,0.70,0.70
+stance set,25,0.70,0.70
+load left,0,0.70,0.00
+load left,5,0.70,0.00
+load left,10,0.70,0.00
+load left,15,0.70,0.00
+load left,20,0.70,0.00
+load left,25,0.70,0.00
+load left,30,0.70,0.00
+load left,35,0.70,0.00
+load left,40,0.00,0.00
+load left,45,0.00,0.00
+load left,50,0.00,0.00
+load left,55,0.00,0.00
+load left,60,0.00,0.00
+load left,65,0.00,0.00
+load left,70,0.00,0.00
+load left,75,0.00,0.00
+load left,80,0.00,0.00
+load left,85,0.00,0.00
+load left,90,0.00,0.00
+load left,95,0.00,0.00
+load left,100,0.00,0.00
+load left,105,0.00,0.00
+load left,110,0.00,0.00
+load left,115,0.00,0.00
+load left,120,0.00,0.00
+load left,125,0.00,0.00
+load left,130,0.00,0.00
+load left,135,0.00,0.00
+load left,140,0.00,0.00
+load left,145,0.00,0.00
+load left,150,0.00,0.00
+load left,155,0.00,0.00
+load left,160,0.00,0.00
+load left,165,0.00,0.00
+load left,170,0.00,0.00
+load left,175,0.00,0.00
+load left,180,0.00,0.00
+load left,185,0.00,0.00
+load left,190,0.00,0.00
+load left,195,0.00,0.00
+load left,200,0.70,0.00
+load left,205,0.70,0.00
+load left,210,0.70,0.00
+load left,215,0.70,0.00
+load left,220,0.70,0.00
+load left,225,0.70,0.00
+load left,230,0.70,0.00
+load left,235,0.70,0.00
+load left,240,0.00,0.00
+load left,245,0.00,0.00
+load left,250,0.00,0.00
+load left,255,0.00,0.00
+load left,260,0.00,0.00
+load left,265,0.00,0.00
+load left,270,0.00,0.00
+load left,275,0.00,0.00
+load left,280,0.00,0.00
+load left,285,0.00,0.00
+load left,290,0.00,0.00
+load left,295,0.00,0.00
+load left,300,0.00,0.00
+load left,305,0.00,0.00
+load left,310,0.00,0.00
+load left,315,0.00,0.00
+load left,320,0.00,0.00
+load left,325,0.00,0.00
+load left,330,0.00,0.00
+load left,335,0.00,0.00
+load left,340,0.00,0.00
+load left,345,0.00,0.00
+load left,350,0.00,0.00
+load left,355,0.00,0.00
+load left,360,0.00,0.00
+load left,365,0.00,0.00
+load left,370,0.00,0.00
+load left,375,0.00,0.00
+load left,380,0.00,0.00
+load left,385,0.00,0.00
+load left,390,0.00,0.00
+load left,395,0.00,0.00
+load left,400,0.70,0.00
+load left,405,0.70,0.00
+load left,410,0.70,0.00
+load left,415,0.70,0.00
+load left,420,0.70,0.00
+load left,425,0.70,0.00
+load left,430,0.70,0.00
+load left,435,0.70,0.00
+load right,0,0.00,0.70
+load right,5,0.00,0.70
+load right,10,0.00,0.70
+load right,15,0.00,0.70
+load right,20,0.00,0.70
+load right,25,0.00,0.70
+load right,30,0.00,0.70
+load right,35,0.00,0.70
+load right,40,0.00,0.00
+load right,45,0.00,0.00
+load right,50,0.00,0.00
+load right,55,0.00,0.00
+load right,60,0.00,0.00
+load right,65,0.00,0.00
+load right,70,0.00,0.00
+load right,75,0.00,0.00
+load right,80,0.00,0.00
+load right,85,0.00,0.00
+load right,90,0.00,0.00
+load right,95,0.00,0.00
+load right,100,0.00,0.00
+load right,105,0.00,0.00
+load right,110,0.00,0.00
+load right,115,0.00,0.00
+load right,120,0.00,0.00
+load right,125,0.00,0.00
+load right,130,0.00,0.00
+load right,135,0.00,0.00
+load right,140,0.00,0.00
+load right,145,0.00,0.00
+load right,150,0.00,0.00
+load right,155,0.00,0.00
+load right,160,0.00,0.00
+load right,165,0.00,0.00
+load right,170,0.00,0.00
+load right,175,0.00,0.00
+load right,180,0.00,0.00
+load right,185,0.00,0.00
+load right,190,0.00,0.00
+load right,195,0.00,0.00
+load right,200,0.00,0.70
+load right,205,0.00,0.70
+load right,210,0.00,0.70
+load right,215,0.00,0.70
+load right,220,0.00,0.70
+load right,225,0.00,0.70
+load right,230,0.00,0.70
+load right,235,0.00,0.70
+load right,240,0.00,0.00
+load right,245,0.00,0.00
+load right,250,0.00,0.00
+load right,255,0.00,0.00
+load right,260,0.00,0.00
+load right,265,0.00,0.00
+load right,270,0.00,0.00
+load right,275,0.00,0.00
+load right,280,0.00,0.00
+load right,285,0.00,0.00
+load right,290,0.00,0.00
+load right,295,0.00,0.00
+load right,300,0.00,0.00
+load right,305,0.00,0.00
+load right,310,0.00,0.00
+load right,315,0.00,0.00
+load right,320,0.00,0.00
+load right,325,0.00,0.00
+load right,330,0.00,0.00
+load right,335,0.00,0.00
+load right,340,0.00,0.00
+load right,345,0.00,0.00
+load right,350,0.00,0.00
+load right,355,0.00,0.00
+load right,360,0.00,0.00
+load right,365,0.00,0.00
+load right,370,0.00,0.00
+load right,375,0.00,0.00
+load right,380,0.00,0.00
+load right,385,0.00,0.00
+load right,390,0.00,0.00
+load right,395,0.00,0.00
+load right,400,0.00,0.70
+load right,405,0.00,0.70
+load right,410,0.00,0.70
+load right,415,0.00,0.70
+load right,420,0.00,0.70
+load right,425,0.00,0.70
+load right,430,0.00,0.70
+load right,435,0.00,0.70
+stay down,0,1.00,1.00
+stay down,5,1.00,1.00
+stay down,10,1.00,1.00
+stay down,15,1.00,1.00
+stay down,20,1.00,1.00
+stay down,25,1.00,1.00
+stay down,30,1.00,1.00
+stay down,35,1.00,1.00
+stay down,40,1.00,1.00
+stay down,45,1.00,1.00
+stay down,50,1.00,1.00
+stay down,55,1.00,1.00
+stay down,60,1.00,1.00
+stay down,65,1.00,1.00
+stay down,70,1.00,1.00
+stay down,75,1.00,1.00
+stay down,80,1.00,1.00
+stay down,85,1.00,1.00
+stay down,90,1.00,1.00
+stay down,95,1.00,1.00
+stay down,100,1.00,1.00
+stay down,105,1.00,1.00
+stay down,110,1.00,1.00
+stay down,115,1.00,1.00
+stay down,120,1.00,1.00
+stay down,125,1.00,1.00
+stay down,130,1.00,1.00
+stay down,135,1.00,1.00
+stay down,140,1.00,1.00
+stay down,145,1.00,1.00
+stay down,150,1.00,1.00
+stay down,155,1.00,1.00
+stay down,160,1.00,1.00
+stay down,165,1.00,1.00
+stay down,170,1.00,1.00
+stay down,175,1.00,1.00
+stay down,180,1.00,1.00
+stay down,185,1.00,1.00
+stay down,190,1.00,1.00
+stay down,195,1.00,1.00
+stay down,200,1.00,1.00
+stay down,205,1.00,1.00
+stay down,210,1.00,1.00
+stay down,215,1.00,1.00
+stay down,220,1.00,1.00
+stay down,225,1.00,1.00
+stay down,230,1.00,1.00
+stay down,235,1.00,1.00
+stay down,240,1.00,1.00
+stay down,245,1.00,1.00
+stay down,250,1.00,1.00
+stay down,255,1.00,1.00
+stay down,260,1.00,1.00
+stay down,265,1.00,1.00
+stay down,270,1.00,1.00
+stay down,275,1.00,1.00
+stay down,280,1.00,1.00
+stay down,285,1.00,1.00
+stay down,290,1.00,1.00
+stay down,295,1.00,1.00
+moved,0,0.90,0.90
+moved,5,0.90,0.90
+moved,10,0.90,0.90
+moved,15,0.90,0.90
+moved,20,0.90,0.90
+moved,25,0.90,0.90
+moved,30,0.90,0.90
+moved,35,0.90,0.90
+moved,40,0.90,0.90
+moved,45,0.90,0.90
+moved,50,0.90,0.90
+moved,55,0.90,0.90
+moved,60,0.00,0.00
+moved,65,0.00,0.00
+moved,70,0.00,0.00
+moved,75,0.00,0.00
+moved,80,0.00,0.00
+moved,85,0.00,0.00
+moved,90,0.00,0.00
+moved,95,0.00,0.00
+moved,100,0.00,0.00
+moved,105,0.00,0.00
+moved,110,0.00,0.00
+moved,115,0.00,0.00
+moved,120,0.00,0.00
+moved,125,0.00,0.00
+moved,130,0.00,0.00
+moved,135,0.00,0.00
+moved,140,0.00,0.00
+moved,145,0.00,0.00
+moved,150,0.00,0.00
+moved,155,0.00,0.00
+moved,160,0.90,0.90
+moved,165,0.90,0.90
+moved,170,0.90,0.90
+moved,175,0.90,0.90
+moved,180,0.90,0.90
+moved,185,0.90,0.90
+moved,190,0.90,0.90
+moved,195,0.90,0.90
+moved,200,0.90,0.90
+moved,205,0.90,0.90
+moved,210,0.90,0.90
+moved,215,0.90,0.90
+still,0,0.00,0.00
+still,5,0.00,0.00
+still,10,0.01,0.01
+still,15,0.01,0.01
+still,20,0.02,0.02
+still,25,0.03,0.03
+still,30,0.04,0.04
+still,35,0.05,0.05
+still,40,0.06,0.06
+still,45,0.08,0.08
+still,50,0.10,0.10
+still,55,0.11,0.11
+still,60,0.13,0.13
+still,65,0.15,0.15
+still,70,0.17,0.17
+still,75,0.20,0.20
+still,80,0.22,0.22
+still,85,0.24,0.24
+still,90,0.26,0.26
+still,95,0.29,0.29
+still,100,0.31,0.31
+still,105,0.34,0.34
+still,110,0.36,0.36
+still,115,0.38,0.38
+still,120,0.40,0.40
+still,125,0.43,0.43
+still,130,0.45,0.45
+still,135,0.47,0.47
+still,140,0.49,0.49
+still,145,0.50,0.50
+still,150,0.52,0.52
+still,155,0.54,0.54
+still,160,0.55,0.55
+still,165,0.56,0.56
+still,170,0.57,0.57
+still,175,0.58,0.58
+still,180,0.59,0.59
+still,185,0.59,0.59
+still,190,0.60,0.60
+still,195,0.60,0.60
+still,200,0.60,0.60
+still,205,0.60,0.60
+still,210,0.59,0.59
+still,215,0.59,0.59
+still,220,0.58,0.58
+still,225,0.57,0.57
+still,230,0.56,0.56
+still,235,0.55,0.55
+still,240,0.54,0.54
+still,245,0.52,0.52
+still,250,0.50,0.50
+still,255,0.49,0.49
+still,260,0.47,0.47
+still,265,0.45,0.45
+still,270,0.43,0.43
+still,275,0.40,0.40
+still,280,0.38,0.38
+still,285,0.36,0.36
+still,290,0.34,0.34
+still,295,0.31,0.31
+still,300,0.29,0.29
+still,305,0.26,0.26
+still,310,0.24,0.24
+still,315,0.22,0.22
+still,320,0.20,0.20
+still,325,0.17,0.17
+still,330,0.15,0.15
+still,335,0.13,0.13
+still,340,0.11,0.11
+still,345,0.10,0.10
+still,350,0.08,0.08
+still,355,0.06,0.06
+still,360,0.05,0.05
+still,365,0.04,0.04
+still,370,0.03,0.03
+still,375,0.02,0.02
+still,380,0.01,0.01
+still,385,0.01,0.01
+still,390,0.00,0.00
+still,395,0.00,0.00

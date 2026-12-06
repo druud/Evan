@@ -35,12 +35,14 @@ T_SLEEVE  = 1.0                     # mm
 RHO_SIL   = 1150.0                  # kg/m^3
 
 # Use
-CAP_MAH   = 900.0 * 0.85            # 14500 cell, usable fraction
+CAP_MAH   = 800.0 * 0.85            # 14500 cell (the priced 800 mAh), usable fraction
 I_SLEEP   = 0.006                   # mA, MCU off, IMU wake-up interrupt on
 I_LRA     = 80.0                    # mA, one LRA and driver at full drive
 T_STROKE  = 6.0                     # s of stroke-mode sampling per shot
 SHOTS_H   = 90                      # shots per hour of practice
 S_PER_H   = 3600.0
+I_INSOLE  = 1.5                     # mA more in stroke mode as BLE central to two insole pods
+                                    # at 7.5 ms, assumed
 
 # Parts: (name, mass kg, start mm, end mm); masses and currents are estimates.
 # Each variant: parts without the slug, sleeve, currents (mA) idle and stroke,
@@ -69,8 +71,8 @@ VARIANTS = {
     },
     "SmartCue, axial LRA": {
         "parts": [CAP, CELL,
-                  ("PCB: nRF52832, IMU, charger, driver", 0.013, 72.0, 148.0),
-                  ("axial (X-axis) LRA",         0.006, 152.0, 184.0),
+                  ("PCB: nRF52832, IMU, charger, amplifier", 0.013, 72.0, 148.0),
+                  ("axial actuator, 10 x 32 mm, assumed", 0.006, 152.0, 184.0),
                   FLEX],
         "sleeve": True, "i_idle": 1.3, "i_stroke": 4.5,
         "buzz": {"Learn": 1.45, "Practice": 0.5, "Silent": 0.0}, "extra": 0.0,
@@ -102,16 +104,20 @@ HEADSET = {
     "detect on the headset, send results": 0.35,
 }
 
-# Pace: cue-ball travel on the cloth (no cushions) per level, cue speed and backswing
+# Pace: levels by cue speed at impact, spaced so that the pace bands of neighbours touch; ball
+# speed and travel on the cloth (no cushions) per level, backswing
 G_ACC     = 9.81
-MU_ROLL   = 0.010                   # rolling resistance of the cloth, assumed
+MU_ROLL   = 0.010                   # rolling: deceleration MU_ROLL * g, assumed
+MU_SLIDE  = 0.20                    # sliding ball-cloth friction, assumed
 F_ROLL    = 5 / 7                   # speed left when a centre-hit ball starts to roll
 M_BALL    = 0.142                   # kg
 E_TIP     = 0.75                    # tip-ball restitution, assumed
 T_DELIV   = 0.35                    # s from the pause to impact at constant acceleration
 L_BACK_MAX = 300.0                  # mm, longest backswing
-PACE = {1: 0.5, 2: 1.8, 3: 3.6, 4: 7.2}   # level: cue-ball travel, m
-V_CUE_POWER = 4.0                   # m/s, level 5
+PACE_BAND = (0.8, 1.2)              # measured over target speed counted "right"
+PACE_V1   = 0.40                    # m/s cue speed at level 1
+PACE_STEP = PACE_BAND[1] / PACE_BAND[0]   # speed ratio of neighbouring levels
+N_LEVELS  = 5                       # level 5 is open above: power shots
 BUZZ = VARIANTS["SmartCue"]["buzz"]
 
 def diameter(x):                    # mm: butt to joint, joint to pro taper, pro taper to tip
@@ -179,12 +185,12 @@ def smartcue(name="SmartCue"):      # compatible: plain, variant, bore mass, par
     sl_m = sleeve()[0] if VARIANTS[name]["sleeve"] else 0.0
     return plain(), (m, mx), bore_m, sum(p[1] for p in parts), sl_m
 
-def battery(name="SmartCue"):       # mode: (average mA, hours of practice)
+def battery(name="SmartCue", insoles=False):   # mode: (average mA, hours of practice)
     v = VARIANTS[name]
     f_stroke = SHOTS_H * T_STROKE / S_PER_H
     out = {}
     for mode, t_buzz in v["buzz"].items():
-        i = (v["i_idle"] * (1 - f_stroke) + v["i_stroke"] * f_stroke
+        i = (v["i_idle"] * (1 - f_stroke) + (v["i_stroke"] + insoles * I_INSOLE) * f_stroke
              + (I_LRA * t_buzz + v["extra"]) * SHOTS_H / S_PER_H)
         out[mode] = (i, CAP_MAH / i)
     return out
@@ -193,16 +199,30 @@ def headset():                      # mode: (mA, hours)
     return {k: (w / HEADSET_V * 1e3, HEADSET_MAH / (w / HEADSET_V * 1e3))
             for k, w in HEADSET.items()}
 
-def pace(m_cue):                    # level: (travel m, cue-ball m/s, cue m/s, backswing mm)
-    ratio = (1 + E_TIP) * m_cue / (m_cue + M_BALL)
+def slide(v0):                      # m a centre-hit ball slides before it rolls
+    return (1 - F_ROLL ** 2) * v0 ** 2 / (2 * MU_SLIDE * G_ACC)
+
+def v_start(d, v_end=0.0):          # m/s a centre-hit ball needs to have v_end after d m
+    v0 = math.sqrt((v_end ** 2 + 2 * MU_ROLL * G_ACC * d)
+                   / (F_ROLL ** 2 + 2 * MU_ROLL * G_ACC * slide(1.0)))
+    if d >= slide(v0):
+        return v0
+    return math.sqrt(v_end ** 2 + 2 * MU_SLIDE * G_ACC * d)   # still sliding at d
+
+def travel(v0):                     # m a centre-hit ball travels from v0 to rest
+    return slide(v0) + (F_ROLL * v0) ** 2 / (2 * MU_ROLL * G_ACC)
+
+def ratio(m_cue):                   # cue-ball speed over cue speed, centre hit
+    return (1 + E_TIP) * m_cue / (m_cue + M_BALL)
+
+def pace(m_cue):                    # level: (travel m, cue-ball m/s, cue m/s, backswing mm, s)
+    r = ratio(m_cue)
     out = {}
-    for level, d in PACE.items():
-        v_ball = math.sqrt(2 * MU_ROLL * G_ACC * d) / F_ROLL
-        out[level] = (d, v_ball, v_ball / ratio)
-    out[5] = (None, V_CUE_POWER * ratio, V_CUE_POWER)
-    for level, (d, v_ball, v_cue) in out.items():
-        out[level] = (d, v_ball, v_cue, min(L_BACK_MAX, v_cue * T_DELIV / 2 * 1e3))
-    return out, ratio
+    for level in range(1, N_LEVELS + 1):
+        v_cue = PACE_V1 * PACE_STEP ** (level - 1)
+        l_back = min(L_BACK_MAX, v_cue * T_DELIV / 2 * 1e3)
+        out[level] = (travel(v_cue * r), v_cue * r, v_cue, l_back, 2 * l_back * 1e-3 / v_cue)
+    return out, r
 
 def main():
     m_p, mx_p = plain()
@@ -224,16 +244,19 @@ def main():
         parts, _, _ = build(name)
         print("%s: %s" % (name, "; ".join("%s %.0f g %.0f-%.0f" % (p[0], p[1] * 1e3, p[2], p[3])
                                           for p in parts)))
+    print("SmartCue with insole pods: %s h" % " / ".join("%.0f" % h for _, h in
+                                                        battery("SmartCue", True).values()))
     print("Sleep: %.0f uA" % (I_SLEEP * 1e3))
     print("Headset (%.0f mAh usable):" % HEADSET_MAH)
     for k, (i, h) in headset().items():
         print("  %-38s %4.0f mA, %.1f h" % (k, i, h))
-    levels, ratio = pace(plain()[0])
-    print("Pace (cue-ball speed = %.2f x cue speed; delivery %.2f s):" % (ratio, T_DELIV))
-    for level, (d, v_ball, v_cue, l_back) in levels.items():
-        what = "power" if d is None else "%.1f m on the cloth" % d
-        print("  %d  %-18s cue ball %.2f m/s, cue %.2f m/s, backswing %3.0f mm"
-              % (level, what, v_ball, v_cue, l_back))
+    levels, r = pace(smartcue()[1][0])
+    print("Pace (SmartCue; cue-ball speed = %.2f x cue speed; levels %.2f x apart, \"right\" "
+          "%.0f-%.0f %% of the target):" % (r, PACE_STEP, 100 * PACE_BAND[0], 100 * PACE_BAND[1]))
+    for level, (d, v_ball, v_cue, l_back, t) in levels.items():
+        print("  %d  %5.1f m on the cloth, cue ball %.2f m/s, cue %.2f m/s, backswing %3.0f mm, "
+              "delivery %.2f s at %.2f g" % (level, d, v_ball, v_cue, l_back, t,
+                                            v_cue / t / G_ACC))
 
 if "__main__" == __name__:
     main()

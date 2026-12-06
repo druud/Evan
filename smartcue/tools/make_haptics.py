@@ -1,8 +1,10 @@
 # SmartCue haptic patterns per actuator layout: every signal as amplitude steps per channel,
 # checked against assumed perception limits and against the buzz budget of make_budget.py.
-# Layouts: two coin LRAs (rear, front), one axial LRA (signed: + pull forward, - pull back,
-# by asymmetric drive; 0-1 without sign is plain vibration), one coin LRA (Basic).
-# Writes ../data/haptic_<layout>.csv: pattern, t_ms, channels (amplitude).
+# Layouts: two coin LRAs (rear, front), one axial actuator (amplitude, and direction: +1 pull
+# forward, -1 pull back, 0 plain vibration; a pull needs an asymmetric waveform, so a waveform
+# driver, not the DRV2605L's amplitude steps), one coin LRA (Basic).
+# Writes ../data/haptic_<layout>.csv: pattern, t_ms, channels (amplitude; axial: and direction).
+# Env: HAPTIC_CONTROL=1 runs the checks on planted problems instead.
 import os
 import numpy as np
 import make_budget as b
@@ -12,6 +14,8 @@ TAP_MIN   = 20                      # ms, shortest pulse that is felt, assumed
 GAP_MIN   = 60                      # ms between pulses on one channel to feel them apart, assumed
 AMP_MIN   = 0.10                    # weakest amplitude that is felt, assumed
 LONG_MS   = 80                      # pulses from this length on feel long, assumed
+RATE_APART = 1.2                    # pulse periods this far apart feel different, assumed
+AMP_APART = 1.3                     # amplitudes this far apart feel different, assumed
 AFTER_MAX = 1000                    # ms, longest after-shot sequence
 AFTER_GAP = 300                     # ms between the stroke pattern and the pace result
 
@@ -50,12 +54,15 @@ STROKE = ["good", "wobble", "no pause", "decelerate", "raised"]
 PACE_R = ["pace hard", "pace soft", "pace right"]
 GROUPS = {
     "two coin": {"after-shot stroke": STROKE, "pace result": PACE_R,
-                 "hold": ["hand back", "hand forward", "roll", "in zone"]},
+                 "hold": ["hand back", "hand forward", "roll", "in zone"],
+                 "pace rhythm": ["pace rhythm %d" % n for n in range(1, 6)]},
     "axial":    {"after-shot stroke": STROKE, "pace result": PACE_R,
-                 "hold": ["hand back", "hand forward", "roll", "in zone"]},
+                 "hold": ["hand back", "hand forward", "roll", "in zone"],
+                 "pace rhythm": ["pace rhythm %d" % n for n in range(1, 6)]},
     "basic":    {"after-shot stroke": STROKE, "pace result": PACE_R,
                  "level and thickness": ["level %d" % n for n in range(1, 6)]
-                 + ["thickness %d" % n for n in range(1, 6)]},
+                 + ["thickness %d" % n for n in range(1, 6)],
+                 "pace rhythm": ["pace rhythm %d" % n for n in range(1, 6)]},
 }
 VARIANT = {"two coin": "SmartCue", "axial": "SmartCue, axial LRA", "basic": "Basic"}
 
@@ -101,10 +108,7 @@ def render(segments, layout):       # steps: (n, channels)
                 if c in side:
                     out[sl, j] = np.maximum(out[sl, j], e)
         elif "axial" == layout:
-            sign = {"RF": 1.0, "F": 1.0, "R": -1.0}[side]
-            out[sl, 0] = np.where(np.abs(e) > np.abs(out[sl, 0]), sign * e, out[sl, 0])
-            if "RF" != side:
-                out[sl, 0] = np.where(0 == out[sl, 0], 0.0, out[sl, 0])
+            out[sl, 0] = np.maximum(out[sl, 0], e)
         else:
             out[sl, 0] = np.maximum(out[sl, 0], e)
     return out
@@ -138,6 +142,18 @@ def signature(steps):               # what the hand tells apart: pulses, shape, 
         sig.append((len(ps), shape))
     return tuple(sig)
 
+def rate_amp(steps):                # mean pulse period ms (0: one pulse) and largest amplitude
+    ps = pulses(np.abs(steps).max(axis=1))
+    period = (ps[-1][0] - ps[0][0]) / (len(ps) - 1) if len(ps) > 1 else 0.0
+    return period, float(np.abs(steps).max())
+
+def alike(a, b, sig_a, sig_b):      # same pulses and shape, rate and amplitude close
+    if sig_a != sig_b:
+        return False
+    (pa, aa), (pb, ab) = rate_amp(a), rate_amp(b)
+    rate_close = (0 == pa == pb) or (pa and pb and max(pa, pb) / min(pa, pb) < RATE_APART)
+    return bool(rate_close and max(aa, ab) / min(aa, ab) < AMP_APART)
+
 def check(name, steps, problems, layout):
     for j in range(steps.shape[1]):
         ps = pulses(steps[:, j])
@@ -168,6 +184,25 @@ def axial_direction(segments):      # +1 forward pull, -1 back pull, 0 plain
         return -1
     return 0
 
+def check_group(layout, group, names, table, pats, problems):
+    sigs = {}
+    for name in names:
+        sig = signature(table[name])
+        if "axial" == layout:
+            sig = sig + (axial_direction(pats[name]),)
+        sigs[name] = sig
+    for i, x in enumerate(names):
+        for y in names[i + 1:]:
+            if alike(table[x], table[y], sigs[x], sigs[y]):
+                problems.append("%s %s: %s, %s feel alike %s" % (layout, group, x, y, sigs[x]))
+
+def direction(segments, n):         # axial: +1 pull forward, -1 pull back, 0 plain, per step
+    d = np.zeros(n)
+    for side, s, k, _, _ in segments:
+        if side in ("F", "R"):
+            d[s // STEP:(s + k) // STEP] = 1.0 if "F" == side else -1.0
+    return d
+
 def run(layout, here, problems):
     pats = patterns(layout)
     table = {name: render(seg, layout) for name, seg in pats.items()}
@@ -184,16 +219,7 @@ def run(layout, here, problems):
                                      " / ".join(str(len(pulses(steps[:, j])))
                                                 for j in range(steps.shape[1]))))
     for group, names in GROUPS[layout].items():
-        sigs = {}
-        for name in names:
-            sig = signature(table[name])
-            if "axial" == layout:
-                sig = sig + (axial_direction(pats[name]),)
-            sigs.setdefault(sig, []).append(name)
-        for sig, same in sigs.items():
-            if len(same) > 1:
-                problems.append("%s %s: %s feel alike %s"
-                                % (layout, group, ", ".join(same), sig))
+        check_group(layout, group, names, table, pats, problems)
     after = (max(len(table[s]) for s in STROKE) + max(len(table[s]) for s in PACE_R)) * STEP \
         + AFTER_GAP
     if after > AFTER_MAX:
@@ -228,17 +254,49 @@ def run(layout, here, problems):
     if practice > budget["Practice"]:
         problems.append("%s: Practice drive %.3f s > budget %.3f s"
                         % (layout, practice, budget["Practice"]))
-    cols = {"two coin": "rear,front", "axial": "axial", "basic": "lra"}[layout]
+    cols = {"two coin": "rear,front", "axial": "axial,dir", "basic": "lra"}[layout]
     path = os.path.join(here, "..", "data", "haptic_%s.csv" % layout.replace(" ", "_"))
     with open(path, "w") as f:
         f.write("pattern,t_ms,%s\n" % cols)
         for name, steps in table.items():
+            if "axial" == layout:
+                d = direction(pats.get(name, []), len(steps))
+                steps = np.column_stack([steps[:, 0], d])
             for i, row in enumerate(steps):
                 f.write("%s,%d,%s\n" % (name, i * STEP, ",".join("%.2f" % a for a in row)))
     print("wrote %s" % path)
 
+PLANTED = {                         # name: segments, each with one problem the checks must report
+    "short pulse":  [("RF", 0, 10, "flat", 0.8)],
+    "small gap":    [("RF", 0, 40, "flat", 0.8), ("RF", 80, 40, "flat", 0.8)],
+    "too weak":     [("RF", 0, 100, "flat", 0.05)],
+    "twin a":       [("RF", t, 40, "flat", 0.6) for t in (0, 300, 600)],
+    "twin b":       [("RF", t, 40, "flat", 0.65) for t in (0, 320, 640)],
+    "rate twin a":  [("RF", t, 40, "flat", 0.5) for t in (0, 500)],
+    "rate twin b":  [("RF", t, 40, "flat", 0.55) for t in (0, 450)],
+    "shape twin a": [("RF", 0, 300, "up", 0.9)],
+    "shape twin b": [("RF", 0, 250, "up", 1.0)],
+}
+
+def control():                      # the checks on planted problems: each must be reported
+    problems = []
+    table = {k: render(v, "two coin") for k, v in PLANTED.items()}
+    for name in ("short pulse", "small gap", "too weak"):
+        check(name, table[name], problems, "control")
+    for pair in (("twin a", "twin b"), ("rate twin a", "rate twin b"),
+                 ("shape twin a", "shape twin b")):
+        check_group("control", "pair", list(pair), table, PLANTED, problems)
+    problems = list(dict.fromkeys(problems))   # once per pattern, not per channel
+    planted = 6
+    print("Control: %d problems planted, %d reported" % (planted, len(problems)))
+    for p in problems:
+        print("  " + p)
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
+    if os.environ.get("HAPTIC_CONTROL"):
+        control()
+        return
     problems = []
     for layout in GROUPS:
         run(layout, here, problems)
